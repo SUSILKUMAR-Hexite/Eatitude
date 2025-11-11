@@ -20,6 +20,7 @@ pnpm-debug.log*
 .env.development.local
 .env.production.local
 .env.test.local
+.next
 
 # OS files
 .DS_Store
