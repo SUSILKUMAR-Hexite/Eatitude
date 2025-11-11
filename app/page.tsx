@@ -4,7 +4,7 @@ import OurStorySection from "./sections/OurStorySection";
 export default function Home() {
   return (
     <div className="">
-      <main className="flex flex-col justify-center items-center overflow-x-hidden">
+      <main className="flex flex-col justify-center items-center overflow-x-hidden px-6 py-4 min-w-[300px]">
         {/* <Image
           className="dark:invert"
           src="/next.svg"

@@ -2,7 +2,7 @@ import { CTA, MixedWords } from "../components";
 
 export const HeroSection = () => {
   return (
-    <section className="min-h-svh p-4 max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 lg:gap-8 relative ">
+    <section className="min-h-svh max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 lg:gap-8 relative ">
       <div className="light-ray"/>
       <MixedWords
         className="text-center font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10"

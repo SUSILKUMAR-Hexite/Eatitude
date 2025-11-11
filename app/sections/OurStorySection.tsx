@@ -3,23 +3,24 @@ import Image from "next/image";
 
 const OurStorySection = () => {
   return (
-    <section className="min-h-svh w-full p-4 max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative">
+    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative">
       <SectionLeading
         title={"Our Story"}
         subtitle={"The Journey That Defines Us"}
       />
-      <div className="flex flex-col my-4 mx-8 max-w-[500px] md:max-w-full gap-4 md:gap-8">
+      <div className="flex flex-col my-4 mx-0 md:mx-8 max-w-[500px] md:max-w-full gap-4">
       <article className="flex flex-col md:flex-row gap-8 md:gap-4 items-center">
         <figure className="w-60 md:w-80 min-w-60 md:min-w-80 aspect-square mb-6 md:mb-0 bubbles md:self-start">
           <Image
             src="/chef-holding-forks.png"
             alt="Chef Holding Forks"
             className="w-full h-full object-contain"
+            style={{filter: 'drop-shadow(2px 4px 6px rgba(0,0,0,.25)'}}
             width={400}
             height={400}
           />
         </figure>
-        <figcaption className="flex flex-col gap-4 md:gap-8">
+        <figcaption className="flex flex-col gap-4">
           <MixedWords
             className="leading-7 md:leading-10 text-sm md:text-base lg:text-lg"
             tag="p"
