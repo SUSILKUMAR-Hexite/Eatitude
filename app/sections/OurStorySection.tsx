@@ -22,7 +22,7 @@ const OurStorySection = () => {
         </figure>
         <figcaption className="flex flex-col gap-4">
           <MixedWords
-            className="leading-7 md:leading-10 text-sm md:text-base lg:text-lg"
+            className="leading-7 md:leading-8 text-sm md:text-base lg:text-lg"
             tag="p"
           >
             Chef Koushik S., fondly known as <span className="highlight">The Mad Chef</span>, found his love for
@@ -32,7 +32,7 @@ const OurStorySection = () => {
             creativity with business insight.
           </MixedWords>
           <MixedWords
-            className="leading-7 md:leading-10 text-sm md:text-base lg:text-lg"
+            className="leading-7 md:leading-8 text-sm md:text-base lg:text-lg"
             tag="p"
           >
             A defining moment came in 2003,
@@ -42,7 +42,7 @@ const OurStorySection = () => {
         </figcaption>
       </article>
       <MixedWords
-            className="leading-7 md:leading-10 text-sm md:text-base lg:text-lg"
+            className="leading-7 md:leading-8 text-sm md:text-base lg:text-lg"
             tag="p"
           >
             As an F&B consultant, Chef Koushik has worked with global kitchens, appeared in movies and top TV shows like <span className="highlight">MasterChef Tamil</span>,  <span className="highlight">Top Cooku Dupe Cooku</span>, and <span className="highlight">Cook With Comali</span>, and guided numerous brands toward scalable success.

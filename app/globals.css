@@ -116,8 +116,8 @@ body {
 
 @keyframes animate-txt{
   to{
-    --highlight-color: #1e2022;
-    text-shadow: 2px 2px 0px #1e20223b;
+    --highlight-color: #181a1b;
+    text-shadow: 2px 2px 0px #181a1b3a;
   }
 }
 
