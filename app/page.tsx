@@ -1,9 +1,10 @@
 import { HeroSection } from "./sections";
+import OurStorySection from "./sections/OurStorySection";
 
 export default function Home() {
   return (
     <div className="">
-      <main className="flex justify-center">
+      <main className="flex flex-col justify-center items-center overflow-x-hidden">
         {/* <Image
           className="dark:invert"
           src="/next.svg"
@@ -13,6 +14,7 @@ export default function Home() {
           priority
         /> */}
         <HeroSection />
+        <OurStorySection/>
       </main>
     </div>
   );

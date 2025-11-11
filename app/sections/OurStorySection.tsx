@@ -1,5 +1,60 @@
+import { MixedWords, SectionLeading } from "../components";
+import Image from "next/image";
+
 const OurStorySection = () => {
-    return <></>
-}
+  return (
+    <section className="min-h-svh w-full p-4 max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative">
+      <SectionLeading
+        title={"Our Story"}
+        subtitle={"The Journey That Defines Us"}
+      />
+      <div className="flex flex-col my-4 mx-8 max-w-[500px] md:max-w-full gap-4 md:gap-8">
+      <article className="flex flex-col md:flex-row gap-8 md:gap-4 items-center">
+        <figure className="w-60 md:w-80 min-w-60 md:min-w-80 aspect-square mb-6 md:mb-0 bubbles md:self-start">
+          <Image
+            src="/chef-holding-forks.png"
+            alt="Chef Holding Forks"
+            className="w-full h-full object-contain"
+            width={400}
+            height={400}
+          />
+        </figure>
+        <figcaption className="flex flex-col gap-4 md:gap-8">
+          <MixedWords
+            className="leading-7 md:leading-10 text-sm md:text-base lg:text-lg"
+            tag="p"
+          >
+            Chef Koushik S., fondly known as <span className="highlight">The Mad Chef</span>, found his love for
+            cooking at just five years old. A graduate of IHM Bangalore with
+            over 25 years in the F&B industry, he has built a reputation as one
+            of India’s most innovative food and beverage consultants, fusing
+            creativity with business insight.
+          </MixedWords>
+          <MixedWords
+            className="leading-7 md:leading-10 text-sm md:text-base lg:text-lg"
+            tag="p"
+          >
+            A defining moment came in 2003,
+            when <span className="highlight">Mukesh Ambani</span> introduced him as The Mad Chef to <span className="highlight">Amitabh
+            Bachchan</span>—setting the stage for a bold culinary journey.
+          </MixedWords>
+        </figcaption>
+      </article>
+      <MixedWords
+            className="leading-7 md:leading-10 text-sm md:text-base lg:text-lg"
+            tag="p"
+          >
+            As an F&B consultant, Chef Koushik has worked with global kitchens, appeared in movies and top TV shows like <span className="highlight">MasterChef Tamil</span>,  <span className="highlight">Top Cooku Dupe Cooku</span>, and <span className="highlight">Cook With Comali</span>, and guided numerous brands toward scalable success.
+          </MixedWords>
+          <MixedWords
+            className="leading-7 md:leading-10 text-sm md:text-base lg:text-lg"
+            tag="p"
+          >
+            Eatitude was founded to simplify the journey from food idea to profitable brand. Today, we’re a leading food and beverage consulting company helping local and global food and beverage businesses streamline operations, cut costs, and scale sustainably.
+          </MixedWords>
+      </div>
+    </section>
+  );
+};
 
 export default OurStorySection;
