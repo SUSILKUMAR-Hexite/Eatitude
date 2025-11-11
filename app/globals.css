@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --textColor: #e4e6e7;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0c0c0c;
+  color: var(--textColor);
+  font-family: var(--font-montserrat);
+}
+
+.testing {
+  border: 1px solid;
+}
+
+.leading {
+  text-align: center;
+}
+
+.secondary {
+  font-family: var(--font-poppins);
+}
+
+.primary {
+  font-family: var(--font-montserrat);
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes cta-rotate {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@property --percentage {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --highlight-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e4e6e7;
+}
+
+.flashy-cta {
+  --borderHeight: 0.1em;
+  --borderRadius: 2em;
+  --glowColor: #e27735;
+
+  border-radius: var(--borderRadius);
+  padding: var(--borderHeight);
+
+  &::before,
+  &::after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    background-size: 100% 100%;
+    background-position: 0px 0px;
+    background-image: conic-gradient(
+      from var(--angle) at 50% 50%,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 33%,
+      var(--glowColor) 50%,
+      rgba(0, 0, 0, 0) 66%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    border-radius: calc(var(--borderRadius) + var(--borderHeight));
+    animation: cta-rotate 2s infinite linear;
+  }
+
+  &:before {
+    @apply blur-2xl;
+  }
+
+  span {
+    border-radius: var(--borderRadius);
+    box-shadow: inset 1px 1px 2px #303436;
+    color: var(--textColor);
+    background: linear-gradient(
+      to bottom right,
+      rgb(12 12 12 / 80%),
+      rgb(24 26 27 / 80%)
+    );
+    text-shadow: 2px 2px 1px rgba(255, 255, 255, 0.15);
+    letter-spacing: 0.5px;
+  }
+}
+
+@keyframes animate-bg{
+  to{
+    --percentage: 100%;
+  }
+}
+
+@keyframes animate-txt{
+  to{
+    --highlight-color: #1e2022;
+    text-shadow: 2px 2px 0px #1e202241;
+  }
+}
+
+.mixed-words {
+  --intend: 0.25em;
+  --transitionDuration: 1s;
+  --delay: 1s;
+
+  & .highlight {
+    @apply relative inline-block z-1;
+
+    color: var(--highlight-color);
+    font-weight: inherit;
+    animation: animate-txt var(--transitionDuration)
+      ease var(--delay) forwards;
+
+    &::before {
+      content: "";
+      width: calc(100% + var(--intend));
+      height: 100%;
+      position: absolute;
+      background: linear-gradient(
+        to right,
+        #E96F24,
+        #E27735 var(--percentage),
+        transparent var(--percentage)
+      );
+      z-index: -1;
+      left: 50%;
+      transform: translateX(-50%) skewX(-10deg);
+      animation: animate-bg var(--transitionDuration)
+        ease-in forwards;
+    }
+  }
+
+  & .gradient-bold{
+    background: linear-gradient(
+        to right,
+        #E96F24,
+        #E27735
+      );
+    @apply bg-clip-text text-transparent
+  }
 }
