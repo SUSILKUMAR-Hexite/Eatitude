@@ -120,7 +120,7 @@ const AchievementsSection = () => {
   ];
 
   return (
-    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative">
+    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-8 relative">
       <SectionLeading title={"Achievements"} />
       <div>
         <ul className="flex flex-wrap gap-4">
