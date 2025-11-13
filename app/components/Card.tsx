@@ -2,7 +2,7 @@ export const Card = ({
   className,
   children,
 }: {
-  className: string;
+  className?: string;
   children: React.ReactNode;
 }) => {
   return <div className={`card ${className}`}>{children}</div>;

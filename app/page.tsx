@@ -1,5 +1,6 @@
 import { HeroSection } from "./sections";
 import AchievementsSection from "./sections/AchievementsSection";
+import OurServicesSection from "./sections/OurServicesSection";
 import OurStorySection from "./sections/OurStorySection";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
         <HeroSection />
         <OurStorySection/>
         <AchievementsSection/>
+        <OurServicesSection/>
       </main>
     </div>
   );

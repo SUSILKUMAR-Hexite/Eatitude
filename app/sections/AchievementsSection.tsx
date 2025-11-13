@@ -80,7 +80,7 @@ const AchievementCard = ({
   return (
     <Card className="p-6 flex gap-4 rounded-xl md:w-fit">
       <div
-        className="achievement-icon w-8 h-8"
+        className="achievement-icon w-6 h-6 lg:w-8 lg:h-8"
         aria-label={`${title} Icon`}
         dangerouslySetInnerHTML={{ __html: icon }}
         style={{ color: "#E96F24" }}

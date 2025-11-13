@@ -19,7 +19,7 @@ export const HeroSection = () => {
         strategies—delivering tailored solutions that make your food business
         stand out and grow.
       </p>
-      <CTA>Talk to Our F & B Experts</CTA>
+      <CTA>Talk to Our F&B Experts</CTA>
     </section>
   );
 };
