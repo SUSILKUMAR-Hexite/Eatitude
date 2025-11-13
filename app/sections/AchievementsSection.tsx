@@ -82,7 +82,7 @@ const AchievementCard = ({
       <div className="achievement-icon w-8 h-8" aria-label={`${title} Icon`} dangerouslySetInnerHTML={{__html: icon}} style={{color: '#E96F24'}}/>
       <div className="achievement-body flex flex-col flex-1 gap-4">
         <p className="text-sm md:text-base lg:text-lg font-semibold">{title}</p>
-        <span className="w-40 h-8 md:h-10 lg:h-12 mb-4 md:mb-6 lg:mb-8 text-3xl md:text-4xl lg:text-5xl font-bold" aria-label={`${stats}`} style={{'--achievement-count': stats} as React.CSSProperties}/>
+        <span className="w-40 h-8 md:h-10 mb-4 md:mb-6 text-3xl md:text-4xl font-bold" aria-label={`${stats}`} style={{'--achievement-count': stats} as React.CSSProperties}/>
       </div>
     </Card>
   );
