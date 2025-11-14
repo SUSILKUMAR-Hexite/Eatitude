@@ -39,8 +39,8 @@ const OurProcess = ({
   const { title, icon, subtitle } = ourProcessInfo;
 
   return (
-    <li className="relative">
-      <Card className="rounded-2xl p-5 lg:p-6 max-w-[400px]">
+    <li className="with-hovering-badge top-right relative w-full max-w-[450px]">
+      <Card className="rounded-2xl p-5 lg:p-6 h-full">
         <MixedWords
           className="font-bold text-lg md:text-xl lg:text-2xl leading-8 md:leading-10 mb-1 md:mb-2 lg:mb-3 uppercase ml-8"
           tag="h4"
@@ -95,12 +95,12 @@ export const OurProcessSection = () => {
   ];
 
   return (
-    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative">
+    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative our-process my-8">
       <SectionLeading
         title={"Our Process"}
         subtitle={"Turning Vision into Reality"}
       />
-      <ul className="with-hovering-badge top-right m-10 flex flex-col gap-16">
+      <ul className="w-full grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(250px,0.8fr))] gap-12 md:gap-16 mt-8 lg:mt-12 md:mt-16 pl-6 lg:pl-10 justify-center">
         {ourProcess.map((ourProcess: ourProcessInfoType) => (
           <OurProcess key={ourProcess.id} ourProcessInfo={ourProcess} />
         ))}

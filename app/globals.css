@@ -200,7 +200,19 @@ body {
 
 .with-hovering-badge {
   position: relative;
-  --intend: 3em;
+  --intend: 2.25em;
+
+  @media (min-width: 640px) {
+    --intend: 2.25em;
+  }
+
+  @media (min-width: 768px) {
+    --intend: 2.75em;
+  }
+
+  @media (min-width: 1024px) {
+    --intend: 3em;
+  }
 
   &.top-right {
     --mask: radial-gradient(var(--intend) at 0 0, #0000 98%, #000 99%);
@@ -238,7 +250,8 @@ body {
       rgb(12 12 12 / 80%),
       rgb(24 26 27 / 80%)
     );
-    --wh: 5em;
+
+    --wh: 3.5em;
     width: var(--wh);
     height: var(--wh);
     position: absolute;
@@ -246,6 +259,18 @@ body {
     border-radius: 50%;
     box-shadow: rgb(96, 96, 96) 1px 1px 2px inset,
       rgb(41, 26, 16) -1px -1px 1px inset;
+
+    @media (min-width: 640px) {
+      --wh: 3.5em;
+    }
+
+    @media (min-width: 768px) {
+      --wh: 4.5em;
+    }
+
+    @media (min-width: 1024px) {
+      --wh: 5em;
+    }
   }
 }
 
@@ -411,5 +436,13 @@ body {
     bottom: 6px;
     left: 3px;
     z-index: -1;
+  }
+}
+
+.our-process {
+  ul {
+    li:nth-child(even) {
+      justify-self: end;
+    }
   }
 }
