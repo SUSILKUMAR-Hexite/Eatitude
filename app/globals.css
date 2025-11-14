@@ -347,3 +347,16 @@ body {
   }
 
 }
+
+
+.leading-number{  
+  &::before{
+    content: attr(data-num);
+    position: absolute;
+    color: var(--textColor);
+    /* inset: 0; */
+    bottom: 6px;
+    left: 3px;
+    z-index: -1;
+  }
+}

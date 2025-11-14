@@ -5,7 +5,68 @@ const partnerWithSVG = `<svg width="100%" height="100%" viewBox="0 0 74 74" fill
 </svg>
 `;
 
+interface marqueeDataType {
+  id: string;
+  title: string;
+}
+
+const WhoWeServe = ({
+  marqueeData,
+  hidden = false,
+}: {
+  marqueeData: marqueeDataType[];
+  hidden?: boolean;
+}) => {
+  return (
+    <ul
+      className="flex min-w-full justify-around"
+      aria-label={hidden ? "hidden" : undefined}
+    >
+      {marqueeData.map(({ id, title }: { id: string; title: string }) => (
+        <li key={id}>
+          <span>{title}</span>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+const Marquee = ({
+  marqueeData,
+  isReverse = false,
+}: {
+  marqueeData: marqueeDataType[];
+  isReverse?: boolean;
+}) => {
+  return (
+    <div
+      className={`flex marquee ${
+        isReverse && `reverse`
+      } w-full max-w-fit overflow-hidden`}
+    >
+      <WhoWeServe marqueeData={marqueeData} />
+      <WhoWeServe marqueeData={marqueeData} hidden={true} />
+    </div>
+  );
+};
+
 export const WhoWeServeSection = () => {
+  const whoWeServe = [
+    { id: "345gdfgdfg1", title: "Food trucks" },
+    { id: "345gdfgdfg2", title: "Quick Service Restaurants (QSRs)" },
+    { id: "345gdfgdfg3", title: "Dark Kitchens" },
+    { id: "345gdfgdfg4", title: "Cafés" },
+    { id: "345gdfgdfg5", title: "Bistros" },
+    { id: "345gdfgdfg6", title: "Bars" },
+    { id: "345gdfgdfg7", title: "Pubs" },
+    { id: "345gdfgdfg8", title: "Restaurants" },
+    { id: "345gdfgdfg9", title: "Hotels" },
+    { id: "345gdfgdfg10", title: "Kiosks" },
+    { id: "345gdfgdfg11", title: "Five-Star Hotels" },
+  ];
+
+  const midIndex = whoWeServe.length / 2;
+
   return (
     <section className="min-h-svh max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 lg:gap-8 who-we-serve">
       <SectionLeading title={"Who We Serve"} />
@@ -37,84 +98,15 @@ export const WhoWeServeSection = () => {
           </div>
         </div>
         <div className="flex flex-col gap-8 py-10 flex-1 w-full max-w-2xs md:max-w-2xl overflow-hidden">
-          <div className="flex marquee w-full max-w-fit overflow-hidden">
-            <ul className="flex min-w-full justify-around">
-              <li>
-                <span>Food trucks</span>
-              </li>
-              <li>
-                <span>Quick Service Restaurants (QSRs)</span>
-              </li>
-              <li>
-                <span>Dark Kitchens</span>
-              </li>
-              <li>
-                <span>Cafés</span>
-              </li>
-              <li>
-                <span>Bistros</span>
-              </li>
-            </ul>
-            <ul className="flex min-w-full justify-around" aria-label="hidden">
-              <li>
-                <span>Food trucks</span>
-              </li>
-              <li>
-                <span>Quick Service Restaurants (QSRs)</span>
-              </li>
-              <li>
-                <span>Dark Kitchens</span>
-              </li>
-              <li>
-                <span>Cafés</span>
-              </li>
-              <li>
-                <span>Bistros</span>
-              </li>
-            </ul>
-          </div>
-          <div className="flex marquee reverse max-w-fit w-full overflow-hidden">
-            <ul className="flex min-w-full justify-around">
-              <li>
-                <span>Bars</span>
-              </li>
-              <li>
-                <span>Pubs</span>
-              </li>
-              <li>
-                <span>Restaurants</span>
-              </li>
-              <li>
-                <span>Hotels</span>
-              </li>
-              <li>
-                <span>Kiosks</span>
-              </li>
-              <li>
-                <span>Five-Star Hotels</span>
-              </li>
-            </ul>
-            <ul className="flex min-w-full justify-around" aria-label="hidden">
-              <li>
-                <span>Bars</span>
-              </li>
-              <li>
-                <span>Pubs</span>
-              </li>
-              <li>
-                <span>Restaurants</span>
-              </li>
-              <li>
-                <span>Hotels</span>
-              </li>
-              <li>
-                <span>Kiosks</span>
-              </li>
-              <li>
-                <span>Five-Star Hotels</span>
-              </li>
-            </ul>
-          </div>
+          {[whoWeServe.slice(0, midIndex), whoWeServe.slice(midIndex)].map(
+            (marqueeData: marqueeDataType[], index: number) => (
+              <Marquee
+                isReverse={index !== 0}
+                key={index}
+                marqueeData={marqueeData}
+              />
+            )
+          )}
         </div>
       </div>
       <MixedWords
@@ -127,8 +119,9 @@ export const WhoWeServeSection = () => {
         <span className="bold">
           restaurant business consulting, beverage development consulting
         </span>{" "}
-        and <span className="bold">restaurant branding services</span> across <span className="bold">concept creation, operations,</span>{" "}
-        and growth to ensure your venture runs efficiently and profitably.
+        and <span className="bold">restaurant branding services</span> across{" "}
+        <span className="bold">concept creation, operations,</span> and growth
+        to ensure your venture runs efficiently and profitably.
       </MixedWords>
     </section>
   );

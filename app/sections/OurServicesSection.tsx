@@ -131,7 +131,7 @@ export const OurServicesSection = () => {
         profitability.
       </p>
       <div>
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(290px,0.8fr))] gap-4 justify-center">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(290px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(290px,0.8fr))] gap-4 justify-center">
           {ourServices.map((ourService: ourServiceDataType) => (
             <OurServiceCard key={ourService.id} serviceData={ourService} />
           ))}
