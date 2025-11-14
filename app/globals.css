@@ -156,6 +156,10 @@ body {
     background: linear-gradient(to right, #e96f24, #e27735);
     @apply bg-clip-text text-transparent;
   }
+
+  & .bold{
+    @apply font-bold;
+  }
 }
 
 .light-ray {
@@ -285,7 +289,7 @@ body {
     li {
 
       span{
-        @apply relative inline-block z-1 whitespace-nowrap font-bold px-3 py-1.5 text-[#181A1B];
+        @apply relative inline-block z-1 whitespace-nowrap font-bold text-sm md:text-base px-3 py-1.5 text-[#181A1B];
     
         &::before {
           content: "";

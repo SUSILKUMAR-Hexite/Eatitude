@@ -22,10 +22,13 @@ export const WhoWeServeSection = () => {
         No matter the scale or style, Eatitude helps every food business find
         its edge.
       </p>
-      <div className="flex gap-4 my-4 items-center">
+      <div className="flex flex-col md:flex-row md:gap-6 mt-4 items-center">
         <div>
-          <p className="mb-4">We partner with</p>
-          <div className="w-fit p-4 bg-linear-to-b from-[#e5a178] to-[#a7653d] my-0 mx-auto">
+          <p className="mb-4 text-sm md:text-base">We partner with</p>
+          <div
+            className="w-fit p-4 bg-linear-to-b from-[#e5a178] to-[#a7653d] my-0 mx-auto"
+            style={{ borderRadius: "50%" }}
+          >
             <div
               className="w-10 h-10"
               dangerouslySetInnerHTML={{ __html: partnerWithSVG }}
@@ -33,7 +36,7 @@ export const WhoWeServeSection = () => {
             />
           </div>
         </div>
-        <div className="flex flex-col gap-8 py-10 flex-1 w-full max-w-2xl overflow-hidden">
+        <div className="flex flex-col gap-8 py-10 flex-1 w-full max-w-2xs md:max-w-2xl overflow-hidden">
           <div className="flex marquee w-full max-w-fit overflow-hidden">
             <ul className="flex min-w-full justify-around">
               <li>
@@ -114,6 +117,19 @@ export const WhoWeServeSection = () => {
           </div>
         </div>
       </div>
+      <MixedWords
+        className="leading-6 md:leading-8 text-xs md:text-sm lg:text-base max-w-[500px] md:max-w-3xl"
+        tag="p"
+      >
+        Our food and beverage consulting services are tailored to every business
+        model—startups, cloud kitchens, luxury hotel brands, and everything in
+        between. We bring together{" "}
+        <span className="bold">
+          restaurant business consulting, beverage development consulting
+        </span>{" "}
+        and <span className="bold">restaurant branding services</span> across <span className="bold">concept creation, operations,</span>{" "}
+        and growth to ensure your venture runs efficiently and profitably.
+      </MixedWords>
     </section>
   );
 };
