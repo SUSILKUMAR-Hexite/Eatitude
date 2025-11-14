@@ -100,7 +100,7 @@ export const OurProcessSection = () => {
         title={"Our Process"}
         subtitle={"Turning Vision into Reality"}
       />
-      <ul className="w-full grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(250px,0.8fr))] gap-12 md:gap-16 mt-8 lg:mt-12 md:mt-16 pl-6 lg:pl-10 justify-center">
+      <ul className="w-full grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(250px,0.8fr))] gap-12 md:gap-16 mt-8 md:mt-12 lg:mt-14 pl-6 lg:pl-10 justify-center">
         {ourProcess.map((ourProcess: ourProcessInfoType) => (
           <OurProcess key={ourProcess.id} ourProcessInfo={ourProcess} />
         ))}

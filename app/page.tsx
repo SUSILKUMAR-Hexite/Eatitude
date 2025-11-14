@@ -1,4 +1,4 @@
-import { HeroSection, OurStorySection, AchievementsSection, OurServicesSection, ResultSection, WhoWeServeSection, WhatWeDoSection, OurProcessSection} from "./sections";
+import { HeroSection, OurStorySection, AchievementsSection, OurServicesSection, ResultSection, WhoWeServeSection, WhatWeDoSection, OurProcessSection, CareersSection} from "./sections";
 
 export default function Home() {
   return (
@@ -12,6 +12,7 @@ export default function Home() {
         <WhoWeServeSection/>
         <WhatWeDoSection/>
         <OurProcessSection/>
+        <CareersSection/>
       </main>
     </div>
   );
