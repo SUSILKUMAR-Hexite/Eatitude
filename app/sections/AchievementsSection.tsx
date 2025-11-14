@@ -97,7 +97,7 @@ const AchievementCard = ({
   );
 };
 
-const AchievementsSection = () => {
+export const AchievementsSection = () => {
   const achievements = [
     { id: "45345345", icon: brandSVG, title: "Brands", stats: 350 },
     {
@@ -145,5 +145,3 @@ const AchievementsSection = () => {
     </section>
   );
 };
-
-export default AchievementsSection;

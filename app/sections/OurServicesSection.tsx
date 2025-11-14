@@ -51,7 +51,7 @@ const OurServiceCard = ({
 
   return (
     <Card className="flex p-4 rounded-2xl gap-4 md:gap-6">
-      <div className="p-4 bg-linear-to-b from-[#E96F24] to-[#E27735] rounded-lg self-start">
+      <div className="p-4 bg-linear-to-b from-[#e5a178] to-[#a7653d] rounded-lg self-start">
         <div className="w-8 h-8 lg:w-12 lg:h-12" aria-label={`${title} Icon`} dangerouslySetInnerHTML={{ __html: icon }}
         style={{ color: "#181A1B" }}/>
       </div>
@@ -70,7 +70,7 @@ const OurServiceCard = ({
   );
 };
 
-const OurServicesSection = () => {
+export const OurServicesSection = () => {
   const ourServices: ourServiceDataType[] = [
     {
       id: "egdt34fd",
@@ -141,4 +141,3 @@ const OurServicesSection = () => {
   );
 };
 
-export default OurServicesSection;

@@ -1,7 +1,7 @@
 import { MixedWords, SectionLeading } from "../components";
 import Image from "next/image";
 
-const OurStorySection = () => {
+export const OurStorySection = () => {
   return (
     <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative">
       <SectionLeading
@@ -57,5 +57,3 @@ const OurStorySection = () => {
     </section>
   );
 };
-
-export default OurStorySection;
