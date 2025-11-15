@@ -87,7 +87,7 @@ export const BlogsSection = () => {
   ];
 
   return (
-    <Section className="relative my-6">
+    <Section className="relative my-6 pt-16">
       <div className="light-ray" />
       <SectionLeading
         title={"Blogs"}
