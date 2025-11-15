@@ -42,7 +42,7 @@ export const OurStorySection = () => {
         </figcaption>
       </article>
       <MixedWords
-            className="leading-7 md:leading-8 text-sm md:text-base lg:text-lg"
+            className="leading-7 md:leading-8 text-sm md:text-base lg:text-lg mix-blend-difference"
             tag="p"
           >
             As an F&B consultant, Chef Koushik has worked with global kitchens, appeared in movies and top TV shows like <span className="highlight">MasterChef Tamil</span>,  <span className="highlight">Top Cooku Dupe Cooku</span>, and <span className="highlight">Cook With Comali</span>, and guided numerous brands toward scalable success.

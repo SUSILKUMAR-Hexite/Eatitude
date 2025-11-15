@@ -269,7 +269,7 @@ section:has(.light-ray) {
     .card {
       .card-text {
         @apply mr-4;
-        
+
         @media (min-width: 640px) {
           @apply mr-4;
         }
@@ -577,5 +577,106 @@ section:has(.light-ray) {
         mask-image: radial-gradient(circle at center, #000000, #000000b7);
       }
     }
+  }
+}
+
+.info-strip {
+  &::before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background: #181a1b;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), #000);
+    backdrop-filter: blur(10px);
+    inset: 0;
+  }
+
+  & > * {
+    z-index: 1;
+  }
+
+  span:nth-child(1)::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.33325 14.6665H6.66658C4.15259 14.6665 2.89525 14.6665 2.11459 13.8852C1.33325 13.1045 1.33325 11.8472 1.33325 9.33317V7.99984C1.33325 5.48584 1.33325 4.2285 2.11459 3.44784C2.89525 2.6665 4.15259 2.6665 6.66658 2.6665H9.33325C11.8473 2.6665 13.1046 2.6665 13.8853 3.44784C14.6666 4.2285 14.6666 5.48584 14.6666 7.99984V9.33317C14.6666 11.8472 14.6666 13.1045 13.8853 13.8852C13.4499 14.3212 12.8666 14.5138 11.9999 14.5985M4.66659 2.6665V1.6665M11.3333 2.6665V1.6665M14.3333 5.99984H7.16658M1.33325 5.99984H3.91659' stroke='%23AEB4B7' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M4.66699 11.167C4.71108 11.1671 4.753 11.1846 4.78418 11.2158C4.81536 11.247 4.83292 11.2889 4.83301 11.333C4.83301 11.3772 4.81544 11.4199 4.78418 11.4512C4.75302 11.4822 4.711 11.4999 4.66699 11.5C4.62279 11.5 4.58008 11.4824 4.54883 11.4512C4.51757 11.4199 4.5 11.3772 4.5 11.333C4.50009 11.289 4.51775 11.247 4.54883 11.2158C4.58008 11.1846 4.62279 11.167 4.66699 11.167ZM8 11.167C8.0442 11.167 8.08691 11.1846 8.11816 11.2158C8.14914 11.247 8.16691 11.2891 8.16699 11.333C8.16699 11.3771 8.14932 11.4199 8.11816 11.4512C8.08691 11.4824 8.0442 11.5 8 11.5C7.9558 11.5 7.91309 11.4824 7.88184 11.4512C7.85068 11.4199 7.83301 11.3771 7.83301 11.333C7.83309 11.2891 7.85086 11.247 7.88184 11.2158C7.91309 11.1846 7.9558 11.167 8 11.167ZM11.333 11.167C11.3772 11.167 11.4199 11.1846 11.4512 11.2158C11.4822 11.247 11.4999 11.289 11.5 11.333C11.5 11.3772 11.4824 11.4199 11.4512 11.4512C11.4199 11.4824 11.3772 11.5 11.333 11.5C11.289 11.4999 11.247 11.4822 11.2158 11.4512C11.1846 11.4199 11.167 11.3772 11.167 11.333C11.1671 11.2889 11.1846 11.247 11.2158 11.2158C11.247 11.1846 11.2889 11.1671 11.333 11.167ZM4.66699 8.5C4.711 8.50009 4.75302 8.51775 4.78418 8.54883C4.81544 8.58008 4.83301 8.62279 4.83301 8.66699C4.83292 8.71108 4.81536 8.753 4.78418 8.78418C4.753 8.81536 4.71108 8.83292 4.66699 8.83301C4.62279 8.83301 4.58008 8.81544 4.54883 8.78418C4.51775 8.75302 4.50009 8.711 4.5 8.66699C4.5 8.62279 4.51757 8.58008 4.54883 8.54883C4.58008 8.51757 4.62279 8.5 4.66699 8.5ZM8 8.5C8.0442 8.5 8.08691 8.51757 8.11816 8.54883C8.14932 8.58007 8.16699 8.62287 8.16699 8.66699C8.16691 8.71092 8.14914 8.75303 8.11816 8.78418C8.08691 8.81544 8.0442 8.83301 8 8.83301C7.9558 8.83301 7.91309 8.81544 7.88184 8.78418C7.85086 8.75303 7.83309 8.71092 7.83301 8.66699C7.83301 8.62287 7.85068 8.58007 7.88184 8.54883C7.91309 8.51757 7.9558 8.5 8 8.5ZM11.333 8.5C11.3772 8.5 11.4199 8.51757 11.4512 8.54883C11.4824 8.58008 11.5 8.62279 11.5 8.66699C11.4999 8.711 11.4822 8.75302 11.4512 8.78418C11.4199 8.81544 11.3772 8.83301 11.333 8.83301C11.2889 8.83292 11.247 8.81536 11.2158 8.78418C11.1846 8.753 11.1671 8.71108 11.167 8.66699C11.167 8.62279 11.1846 8.58008 11.2158 8.54883C11.247 8.51775 11.289 8.50009 11.333 8.5Z' fill='%23AEB4B7' stroke='%23AEB4B7'/%3E%3C/svg%3E%0A");
+  }
+
+  span:nth-child(2)::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='15' height='15' viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.41663 4.75V7.41667L9.08329 9.08333' stroke='%23AEB4B7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14.0833 7.41667C14.0833 10.5593 14.0833 12.1307 13.1067 13.1067C12.1313 14.0833 10.5593 14.0833 7.41667 14.0833C4.274 14.0833 2.70267 14.0833 1.726 13.1067C0.75 12.1313 0.75 10.5593 0.75 7.41667C0.75 4.274 0.75 2.70267 1.726 1.726C2.70333 0.75 4.274 0.75 7.41667 0.75C10.5593 0.75 12.1307 0.75 13.1067 1.726C13.756 2.37533 13.9733 3.288 14.0467 4.75' stroke='%23AEB4B7' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E%0A");
+  }
+
+  span:nth-child(1)::before,
+  span:nth-child(2)::before {
+    content: "";
+    width: 2em;
+    height: 2em;
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}
+
+.blog-card {
+  --intend: 1.8em;
+
+  .card {
+    mask: radial-gradient(var(--intend) at 100% 0, #0000 98%, #000 99%);
+
+    &::after {
+      content: "";
+      position: absolute;
+      width: calc(var(--intend) * 2);
+      height: calc(var(--intend) * 2);
+      top: calc(-1 * var(--intend));
+      left: calc(100% - var(--intend));
+      border-radius: 50%;
+      border: 1px solid #606060;
+      background: transparent;
+      pointer-events: none;
+      background-position-y: calc(2em);
+    }
+  }
+
+  .badge {
+    --wh: 2.5em;
+    width: var(--wh);
+    height: var(--wh);
+    top: calc(-1 * var(--wh) / 2);
+    right: calc(-1 * var(--wh) / 2);
+    border-radius: 50%;
+    --size: 60%;
+    --transition: 0.3s;
+
+    &:hover span {
+      opacity: 1;
+      animation: navigate-animation var(--transition)
+        cubic-bezier(0.23, 1, 0.32, 1.2) calc(var(--transition) / 2) forwards;
+    }
+
+    span {
+      background: url("data:image/svg+xml; utf8, <svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' fill='none' viewBox='0 0 24 24'><path stroke='%23181A1B' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 18 18 6m0 0H9m9 0v9'/></svg>");
+      background-repeat: no-repeat;
+      background-size: var(--size);
+      background-position: center;
+      opacity: 0.8;
+
+      &::before {
+        content: "";
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        transform: translate(calc(var(--wh) * -1), var(--wh));
+        background: inherit;
+        background-size: var(--size);
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+    }
+  }
+}
+
+@keyframes navigate-animation {
+  to {
+    transform: translate(var(--wh), calc(var(--wh) * -1));
   }
 }

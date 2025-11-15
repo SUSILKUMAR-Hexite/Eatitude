@@ -76,8 +76,8 @@ export const TestimonialsSection = () => {
       />
       <ul className="w-full grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(320px,0.8fr))] gap-12 md:gap-16 mt-8 md:mt-12 lg:mt-14 px-6 lg:px-10 justify-center">
         {testimonials.map((testimonial: TestimonialInfoType, index: number) => (
-          <li className={`with-hovering-badge ${ (index % 2 === 0) ? `top-left`: `top-right`} relative w-full max-w-[450px]`}>
-              <Testimonial key={testimonial.id} testimonialInfo={testimonial} />
+          <li key={testimonial.id} className={`with-hovering-badge ${ (index % 2 === 0) ? `top-left`: `top-right`} relative w-full max-w-[450px]`}>
+              <Testimonial testimonialInfo={testimonial} />
         </li>
         ))}
       </ul>

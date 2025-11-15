@@ -10,8 +10,8 @@ import {
   CareersSection,
   TrustedBySection,
   TestimonialsSection,
+  BlogsSection,
 } from "@/sections";
-import { Section } from "./components";
 
 export default function Home() {
   return (
@@ -28,6 +28,7 @@ export default function Home() {
         <CareersSection />
         <TrustedBySection />
         <TestimonialsSection/>
+        <BlogsSection/>
       </main>
     </div>
   );
