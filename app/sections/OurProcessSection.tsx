@@ -39,7 +39,7 @@ const OurProcess = ({
   const { title, icon, subtitle } = ourProcessInfo;
 
   return (
-    <li className="with-hovering-badge top-right relative w-full max-w-[450px]">
+    <li className="with-hovering-badge top-left relative w-full max-w-[450px]">
       <Card className="rounded-2xl p-5 lg:p-6 h-full">
         <MixedWords
           className="font-bold text-lg md:text-xl lg:text-2xl leading-8 md:leading-10 mb-1 md:mb-2 lg:mb-3 uppercase ml-8"

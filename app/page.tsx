@@ -9,6 +9,7 @@ import {
   OurProcessSection,
   CareersSection,
   TrustedBySection,
+  TestimonialsSection,
 } from "@/sections";
 import { Section } from "./components";
 
@@ -26,6 +27,7 @@ export default function Home() {
         <OurProcessSection />
         <CareersSection />
         <TrustedBySection />
+        <TestimonialsSection/>
       </main>
     </div>
   );

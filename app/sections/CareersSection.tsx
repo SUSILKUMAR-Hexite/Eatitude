@@ -28,7 +28,7 @@ const CareerCard = ({ careerData }: { careerData: careerDataType }) => {
   const { title, subtitle, icon } = careerData;
 
   return (
-    <li>
+    <li className="w-full">
       <Card className="p-5 md:p-6 lg:p-8 rounded-2xl">
         <div className="flex gap-4 mb-1 md:mb-2 lg:mb-3 items-center">
           <div
