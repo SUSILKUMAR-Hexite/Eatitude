@@ -140,7 +140,7 @@ export const CareersSection = () => {
           </MixedWords>
         </div>
       </div>
-      <ul className="my-4 w-full lg:my-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(320px,0.6fr))] gap-4 justify-center">
+      <ul className="my-4 w-full lg:my-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(350px,0.6fr))] gap-4 justify-center">
         {careersData.map((careerData: careerDataType) => (
           <CareerCard careerData={careerData} key={careerData.id}/>
         ))}
