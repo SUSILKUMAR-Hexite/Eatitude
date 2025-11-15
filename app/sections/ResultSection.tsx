@@ -1,8 +1,8 @@
-import { CTA, MixedWords } from "@components";
+import { CTA, MixedWords, Section } from "@components";
 
 export const ResultSection = () => {
   return (
-    <section className="min-h-svh max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 lg:gap-8 relative ">
+    <Section>
     <div className="light-ray"/>
       <MixedWords
         className="text-center font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10"
@@ -19,6 +19,6 @@ export const ResultSection = () => {
         Get it right the first time. Save Time, Save Money!!!
       </p>
       <CTA>Book a Call Now!</CTA>
-    </section>
+    </Section>
   );
 };

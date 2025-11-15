@@ -1,4 +1,4 @@
-import { Card, MixedWords, SectionLeading } from "@components";
+import { Card, MixedWords, SectionLeading, Section } from "@components";
 
 interface ourServiceDataType {
   id: string;
@@ -117,7 +117,7 @@ export const OurServicesSection = () => {
   ];
 
   return (
-    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6">
+    <Section className="max-w-5xl">
       <SectionLeading title={"Our Services"} />
       <MixedWords
         className="text-sm md:text-base lg:text-lg text-center font-extralight"
@@ -131,13 +131,13 @@ export const OurServicesSection = () => {
         profitability.
       </p>
       <div>
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(290px,0.8fr))] gap-4 justify-center">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(320px,0.6fr))] gap-4 justify-center">
           {ourServices.map((ourService: ourServiceDataType) => (
             <OurServiceCard key={ourService.id} serviceData={ourService} />
           ))}
         </ul>
       </div>
-    </section>
+    </Section>
   );
 };
 

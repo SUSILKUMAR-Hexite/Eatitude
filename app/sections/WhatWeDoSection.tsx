@@ -1,4 +1,4 @@
-import { Card, CTA, MixedWords, SectionLeading } from "@components";
+import { Card, CTA, MixedWords, Section, SectionLeading } from "@components";
 
 interface whatWeDoInfoType {
   id: string;
@@ -29,7 +29,7 @@ export const WhatWeDoSection = () => {
   ];
 
   return (
-    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative">
+    <Section className="relative max-w-5xl">
       <div className="bubble orange top-left opacity-50" />
       <div className="bubble gray bottom-right opacity-50" />
       <SectionLeading
@@ -70,6 +70,6 @@ export const WhatWeDoSection = () => {
         })}
       </ul>
       <CTA className="leading-6 text-center" style={{'--borderRadius': '3em'} as React.CSSProperties}>Transform Your Restaurant’s Future with a Single Call</CTA>
-    </section>
+    </Section>
   );
 };

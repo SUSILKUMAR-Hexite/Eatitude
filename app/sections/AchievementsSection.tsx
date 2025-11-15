@@ -1,4 +1,4 @@
-import { Card, SectionLeading } from "../components";
+import { Card, SectionLeading, Section } from "@components";
 
 const brandSVG = `<svg width="100%" height="100%" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_10_102)">
@@ -129,8 +129,8 @@ export const AchievementsSection = () => {
   ];
 
   return (
-    <section className="min-h-svh w-full my-10 flex items-center justify-center">
-      <div className="max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-8 relative">
+    <Section className="max-w-5xl relative">
+      {/* <div className="max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-8 relative"> */}
         <div className="bubble orange top-left opacity-40 blur-[2px]"/>
         <div className="bubble gray bottom-right opacity-40 blur-[2px]" />
         <SectionLeading title={"Achievements"} />
@@ -141,7 +141,7 @@ export const AchievementsSection = () => {
             ))}
           </ul>
         </div>
-      </div>
-    </section>
+      {/* </div> */}
+    </Section>
   );
 };

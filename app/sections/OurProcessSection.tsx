@@ -1,4 +1,4 @@
-import { SectionLeading, Card, MixedWords } from "@components";
+import { SectionLeading, Card, MixedWords, Section } from "@components";
 
 const strategySVG = `<svg
               width="100%"
@@ -95,16 +95,16 @@ export const OurProcessSection = () => {
   ];
 
   return (
-    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative our-process my-8">
+    <Section className="max-w-5xl">
       <SectionLeading
         title={"Our Process"}
         subtitle={"Turning Vision into Reality"}
       />
-      <ul className="w-full grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(250px,0.8fr))] gap-12 md:gap-16 mt-8 md:mt-12 lg:mt-14 pl-6 lg:pl-10 justify-center">
+      <ul className="w-full grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(320px,0.8fr))] gap-12 md:gap-16 mt-8 md:mt-12 lg:mt-14 pl-6 lg:pl-10 justify-center">
         {ourProcess.map((ourProcess: ourProcessInfoType) => (
           <OurProcess key={ourProcess.id} ourProcessInfo={ourProcess} />
         ))}
       </ul>
-    </section>
+    </Section>
   );
 };

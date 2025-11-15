@@ -1,4 +1,4 @@
-import { Card, CTA, MixedWords, SectionLeading } from "@components";
+import { Card, CTA, MixedWords, SectionLeading, Section } from "@components";
 
 const careersCoverSVG = `<svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M33.4068 12.2149V20.1319H46.337V11.9873C46.9919 11.7831 47.5919 11.4328 48.0917 10.9628C48.5914 10.4929 48.9778 9.91545 49.2217 9.27425C49.6486 8.14376 49.6092 6.89004 49.1123 5.78856C48.6153 4.68707 47.7014 3.82792 46.5714 3.39985C45.9281 3.16112 45.2389 3.07165 44.556 3.13822C44.2934 2.49697 43.9016 1.9166 43.4051 1.43321C42.9086 0.949832 42.318 0.573775 41.6699 0.328434C40.5308 -0.100145 39.2757 -0.104854 38.1334 0.315166C36.9912 0.735186 36.0381 1.55193 35.448 2.61633C33.3454 2.50732 31.3178 3.72962 30.537 5.8063C30.0701 7.03684 30.11 8.40227 30.6479 9.60348C31.1858 10.8047 32.1778 11.7437 33.4068 12.2149ZM47.6833 71.8446H14.252V80H65.7466V71.8446H47.6833ZM37.6896 28.9782L40.5566 32.1137L43.5258 29.2289C41.5898 28.9951 39.6386 28.9113 37.6896 28.9782Z" fill="#181A1B"/>
@@ -39,7 +39,7 @@ const CareerCard = ({ careerData }: { careerData: careerDataType }) => {
             className="font-bold text-sm md:text-base lg:text-lg leading-6 flex-1"
             tag="h4"
           >
-            <span className="gradient-bold">{title}</span>
+            <span className="gradient-bold" dangerouslySetInnerHTML={{__html: title}}/>
           </MixedWords>
         </div>
         <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
@@ -61,7 +61,7 @@ export const CareersSection = () => {
     {
       id: "dfgdfgdfg2",
       icon: chefHatSVG,
-      title: "Head Chef (Chef de Cuisine)",
+      title: "Head Chef <br/>(Chef de Cuisine)",
       subtitle: "Bring creative control to the kitchen.",
     },
     {
@@ -73,7 +73,7 @@ export const CareersSection = () => {
     {
       id: "dfgdfgdfg4",
       icon: chefHatSVG,
-      title: "Chef de Partie (Line Chef / Station Chef)",
+      title: "Chef de Partie <br/> (Line Chef / Station Chef)",
       subtitle: "Own your station. Master your craft.",
     },
     {
@@ -85,13 +85,13 @@ export const CareersSection = () => {
     {
       id: "dfgdfgdfg6",
       icon: kitchenPorterSVG,
-      title: "Kitchen Porter / Kitchen Assistant",
+      title: "Kitchen Porter <br/>/ Kitchen Assistant",
       subtitle: "Every great service begins with support.",
     },
   ];
 
   return (
-    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative">
+    <Section className="relative max-w-5xl my-6">
       <div className="bubble orange top-left opacity-30" />
       <div className="bubble gray bottom-right opacity-30" />
       <SectionLeading title={"Careers"} />
@@ -140,12 +140,12 @@ export const CareersSection = () => {
           </MixedWords>
         </div>
       </div>
-      <ul className="my-4 w-full lg:my-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(320px,0.8fr))] gap-4 justify-center">
+      <ul className="my-4 w-full lg:my-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(320px,0.6fr))] gap-4 justify-center">
         {careersData.map((careerData: careerDataType) => (
           <CareerCard careerData={careerData} key={careerData.id}/>
         ))}
       </ul>
       <CTA>Apply Now</CTA>
-    </section>
+    </Section>
   );
 };

@@ -1,9 +1,9 @@
-import { MixedWords, SectionLeading } from "@components";
+import { MixedWords, Section, SectionLeading } from "@components";
 import Image from "next/image";
 
 export const OurStorySection = () => {
   return (
-    <section className="min-h-svh w-full max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-6 relative">
+    <Section className="max-w-5xl">
       <SectionLeading
         title={"Our Story"}
         subtitle={"The Journey That Defines Us"}
@@ -54,6 +54,6 @@ export const OurStorySection = () => {
             Eatitude was founded to simplify the journey from food idea to profitable brand. Today, we’re a leading food and beverage consulting company helping local and global food and beverage businesses streamline operations, cut costs, and scale sustainably.
           </MixedWords>
       </div>
-    </section>
+    </Section>
   );
 };
