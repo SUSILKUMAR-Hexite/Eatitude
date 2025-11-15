@@ -95,7 +95,7 @@ export const OurProcessSection = () => {
   ];
 
   return (
-    <Section className="max-w-5xl">
+    <Section className="max-w-5xl my-6">
       <SectionLeading
         title={"Our Process"}
         subtitle={"Turning Vision into Reality"}

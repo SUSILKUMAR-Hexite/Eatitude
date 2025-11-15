@@ -68,7 +68,7 @@ export const WhoWeServeSection = () => {
   const midIndex = whoWeServe.length / 2;
 
   return (
-    <Section className="who-we-serve max-w-5xl">
+    <Section className="who-we-serve max-w-5xl my-6">
       <SectionLeading title={"Who We Serve"} />
       <MixedWords
         className="text-center text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10"

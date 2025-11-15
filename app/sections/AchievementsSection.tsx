@@ -129,8 +129,7 @@ export const AchievementsSection = () => {
   ];
 
   return (
-    <Section className="max-w-5xl relative">
-      {/* <div className="max-w-4xl flex flex-col items-center justify-center gap-4 md:gap-8 relative"> */}
+    <Section className="max-w-5xl relative my-6">
         <div className="bubble orange top-left opacity-40 blur-[2px]"/>
         <div className="bubble gray bottom-right opacity-40 blur-[2px]" />
         <SectionLeading title={"Achievements"} />
@@ -141,7 +140,6 @@ export const AchievementsSection = () => {
             ))}
           </ul>
         </div>
-      {/* </div> */}
     </Section>
   );
 };

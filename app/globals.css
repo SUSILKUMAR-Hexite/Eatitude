@@ -169,7 +169,7 @@ body {
   background-size: 180%;
   background-position: center;
   mix-blend-mode: overlay;
-  mask-image: linear-gradient(to bottom, #00000063, #00000079, transparent);
+  mask-image: linear-gradient(to bottom, #0000008a, transparent);
 
   @media (min-width: 640px) {
       background-size: 180%;

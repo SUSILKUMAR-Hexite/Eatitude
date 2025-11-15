@@ -112,7 +112,7 @@ export const CareersSection = () => {
             />
           </div>
         </div>
-        <div className="flex-1 flex flex-col gap-4 max-w-2xl">
+        <div className="flex-1 flex flex-col gap-4 max-w-3xl">
           <MixedWords
             className="leading-6 md:leading-8 text-xs md:text-sm lg:text-base md:max-w-3xl"
             tag="p"
