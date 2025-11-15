@@ -1,4 +1,4 @@
-import { SectionLeading, Card, MixedWords } from "../components";
+import { SectionLeading, Card, MixedWords } from "@components";
 
 const strategySVG = `<svg
               width="100%"

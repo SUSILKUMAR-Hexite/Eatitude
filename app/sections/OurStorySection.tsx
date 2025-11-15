@@ -1,4 +1,4 @@
-import { MixedWords, SectionLeading } from "../components";
+import { MixedWords, SectionLeading } from "@components";
 import Image from "next/image";
 
 export const OurStorySection = () => {

@@ -1,4 +1,4 @@
-import { Card, CTA, MixedWords, SectionLeading } from "../components";
+import { Card, CTA, MixedWords, SectionLeading } from "@components";
 
 interface whatWeDoInfoType {
   id: string;

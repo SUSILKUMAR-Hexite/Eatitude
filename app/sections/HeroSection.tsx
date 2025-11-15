@@ -1,4 +1,4 @@
-import { CTA, MixedWords } from "../components";
+import { CTA, MixedWords } from "@components";
 
 export const HeroSection = () => {
   return (

@@ -1,4 +1,4 @@
-import { Card, MixedWords, SectionLeading } from "../components";
+import { Card, MixedWords, SectionLeading } from "@components";
 
 interface ourServiceDataType {
   id: string;
