@@ -1,8 +1,9 @@
 import { CTA, MixedWords, Section } from "@components";
+import { googleFormLink } from "@/page";
 
 export const HeroSection = () => {
   return (
-    <Section>
+    <Section id="hero-section">
       <div className="light-ray"/>
       <MixedWords
         className="text-center font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10"
@@ -19,7 +20,7 @@ export const HeroSection = () => {
         strategies—delivering tailored solutions that make your food business
         stand out and grow.
       </p>
-      <CTA>Talk to Our F&B Experts</CTA>
+      <CTA href={googleFormLink}>Talk to Our F&B Experts</CTA>
     </Section>
   );
 };

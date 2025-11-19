@@ -1,3 +1,4 @@
+import { googleFormLink } from "@/page";
 import { CTA, MixedWords, Section } from "@components";
 
 export const ResultSection = () => {
@@ -18,7 +19,7 @@ export const ResultSection = () => {
       <p className="text-sm md:text-base lg:text-lg text-center font-medium italic max-w-3xl my-5">
         Get it right the first time. Save Time, Save Money!!!
       </p>
-      <CTA>Book a Call Now!</CTA>
+      <CTA href={googleFormLink}>Book a Call Now!</CTA>
     </Section>
   );
 };

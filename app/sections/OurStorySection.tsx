@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export const OurStorySection = () => {
   return (
-    <Section className="max-w-5xl">
+    <Section className="max-w-5xl" id="our-story-section">
       <SectionLeading
         title={"Our Story"}
         subtitle={"The Journey That Defines Us"}

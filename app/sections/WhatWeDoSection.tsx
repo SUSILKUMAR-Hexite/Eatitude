@@ -1,3 +1,4 @@
+import { googleFormLink } from "@/page";
 import { Card, CTA, MixedWords, Section, SectionLeading } from "@components";
 
 interface whatWeDoInfoType {
@@ -69,7 +70,7 @@ export const WhatWeDoSection = () => {
           );
         })}
       </ul>
-      <CTA className="leading-6 text-center" style={{'--borderRadius': '3em'} as React.CSSProperties}>Transform Your Restaurant’s Future with a Single Call</CTA>
+      <CTA href={googleFormLink} className="leading-6 text-center" style={{'--borderRadius': '3em'} as React.CSSProperties}>Transform Your Restaurant’s Future with a Single Call</CTA>
     </Section>
   );
 };

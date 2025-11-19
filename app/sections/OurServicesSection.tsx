@@ -121,7 +121,7 @@ export const OurServicesSection = () => {
   ];
 
   return (
-    <Section className="max-w-5xl my-6">
+    <Section className="max-w-5xl my-6" id="our-services-section">
       <SectionLeading title={"Our Services"} />
       <MixedWords
         className="text-sm md:text-base lg:text-lg text-center font-extralight"

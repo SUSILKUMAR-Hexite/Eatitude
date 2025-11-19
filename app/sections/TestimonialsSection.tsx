@@ -67,7 +67,7 @@ export const TestimonialsSection = () => {
   ];
 
   return (
-    <Section className="relative max-w-5xl my-6">
+    <Section id="testimonials-section" className="relative max-w-5xl my-6">
       <div className="bubble orange top-left opacity-50" />
       <div className="bubble gray bottom-right opacity-50" />
       <SectionLeading

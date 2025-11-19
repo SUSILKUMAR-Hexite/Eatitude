@@ -16,22 +16,22 @@ export const Header = () => {
         </div>
         <div className="flex-1">
           <ul className="flex gap-4 justify-center flex-wrap">
-            <li className="px-5 text-sm lg:text-base">
-              <a href="#">Home</a>
+            <li className="px-5 text-xs lg:text-sm">
+              <a className="tracking-wider" href="#hero-section">Home</a>
             </li>
-            <li className="px-5 text-sm lg:text-base">
-              <a href="#">About Us</a>
+            <li className="px-5 text-xs lg:text-sm">
+              <a className="tracking-wider" href="#our-story-section">Our Story</a>
             </li>
-            <li className="px-5 text-sm lg:text-base">
-              <a href="#">Our Services</a>
+            <li className="px-5 text-xs lg:text-sm">
+              <a className="tracking-wider" href="#our-services-section">Our Services</a>
             </li>
-            <li className="px-5 text-sm lg:text-base">
-              <a href="#">Testimonials</a>
+            <li className="px-5 text-xs lg:text-sm">
+              <a className="tracking-wider" href="#testimonials-section">Testimonials</a>
             </li>
           </ul>
         </div>
         <div className="w-fit ml-auto">
-          <CTA className="text-sm lg:text-base inline-block text-center whitespace-nowrap">Contact Us</CTA>
+          <CTA href="https://wa.me/919600045168" className="text-sm lg:text-base inline-block text-center whitespace-nowrap">Contact Us</CTA>
         </div>
       </nav>
     </header>

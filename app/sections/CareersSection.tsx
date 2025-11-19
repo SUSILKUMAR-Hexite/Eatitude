@@ -1,3 +1,4 @@
+import { googleFormLink } from "@/page";
 import { Card, CTA, MixedWords, SectionLeading, Section } from "@components";
 
 const careersCoverSVG = `<svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -91,7 +92,7 @@ export const CareersSection = () => {
   ];
 
   return (
-    <Section className="relative max-w-5xl my-6">
+    <Section id="careers-section" className="relative max-w-5xl my-6">
       <div className="bubble orange top-left opacity-30" />
       <div className="bubble gray bottom-right opacity-30" />
       <SectionLeading title={"Careers"} />
@@ -145,7 +146,7 @@ export const CareersSection = () => {
           <CareerCard careerData={careerData} key={careerData.id}/>
         ))}
       </ul>
-      <CTA>Apply Now</CTA>
+      <CTA href={googleFormLink}>Apply Now</CTA>
     </Section>
   );
 };
