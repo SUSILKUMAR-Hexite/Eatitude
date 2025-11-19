@@ -48,23 +48,29 @@ const OurServiceCard = ({
   const { icon, title, subtitle } = serviceData;
 
   return (
-    <Card className="flex p-4 rounded-2xl gap-4 md:gap-6">
-      <div className="p-4 bg-linear-to-b from-[#e5a178] to-[#a7653d] rounded-lg self-start">
-        <div className="w-8 h-8 lg:w-12 lg:h-12" aria-label={`${title} Icon`} dangerouslySetInnerHTML={{ __html: icon }}
-        style={{ color: "#181A1B" }}/>
-      </div>
-      <div className="flex flex-col gap-3">
-        <MixedWords
-          className="text-sm md:text-base lg:text-lg font-extralight"
-          tag="h4"
-        >
-          <span className="highlight">&nbsp;{title}&nbsp;</span>
-        </MixedWords>
-        <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
-          {subtitle}
-        </p>
-      </div>
-    </Card>
+    <li>
+      <Card className="flex p-4 rounded-2xl gap-4 md:gap-6">
+        <div className="p-4 bg-linear-to-b from-[#e5a178] to-[#a7653d] rounded-lg self-start">
+          <div
+            className="w-8 h-8 lg:w-12 lg:h-12"
+            aria-label={`${title} Icon`}
+            dangerouslySetInnerHTML={{ __html: icon }}
+            style={{ color: "#181A1B" }}
+          />
+        </div>
+        <div className="flex flex-col gap-3">
+          <MixedWords
+            className="text-sm md:text-base lg:text-lg font-extralight"
+            tag="h4"
+          >
+            <span className="highlight">&nbsp;{title}&nbsp;</span>
+          </MixedWords>
+          <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
+            {subtitle}
+          </p>
+        </div>
+      </Card>
+    </li>
   );
 };
 
@@ -138,4 +144,3 @@ export const OurServicesSection = () => {
     </Section>
   );
 };
-

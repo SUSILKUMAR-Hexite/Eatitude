@@ -50,22 +50,26 @@ const AchievementCard = ({
   stats: number;
 }) => {
   return (
-    <Card className="p-6 flex gap-4 rounded-xl md:w-fit">
-      <div
-        className="achievement-icon w-6 h-6 lg:w-8 lg:h-8"
-        aria-label={`${title} Icon`}
-        dangerouslySetInnerHTML={{ __html: icon }}
-        style={{ color: "#E96F24" }}
-      />
-      <div className="achievement-body flex flex-col flex-1 gap-4">
-        <p className="text-sm md:text-base lg:text-lg font-semibold">{title}</p>
-        <span
-          className="w-40 h-8 md:h-10 mb-4 md:mb-6 text-3xl md:text-4xl font-bold"
-          aria-label={`${stats}`}
-          style={{ "--achievement-count": stats } as React.CSSProperties}
+    <li>
+      <Card className="p-6 flex gap-4 rounded-xl md:w-fit">
+        <div
+          className="achievement-icon w-6 h-6 lg:w-8 lg:h-8"
+          aria-label={`${title} Icon`}
+          dangerouslySetInnerHTML={{ __html: icon }}
+          style={{ color: "#E96F24" }}
         />
-      </div>
-    </Card>
+        <div className="achievement-body flex flex-col flex-1 gap-4">
+          <p className="text-sm md:text-base lg:text-lg font-semibold">
+            {title}
+          </p>
+          <span
+            className="w-40 h-8 md:h-10 mb-4 md:mb-6 text-3xl md:text-4xl font-bold"
+            aria-label={`${stats}`}
+            style={{ "--achievement-count": stats } as React.CSSProperties}
+          />
+        </div>
+      </Card>
+    </li>
   );
 };
 
@@ -102,16 +106,16 @@ export const AchievementsSection = () => {
 
   return (
     <Section className="max-w-5xl relative my-6">
-        <div className="bubble orange top-left opacity-40 blur-[2px]"/>
-        <div className="bubble gray bottom-right opacity-40 blur-[2px]" />
-        <SectionLeading title={"Achievements"} />
-        <div>
-          <ul className="flex flex-wrap gap-4 justify-center">
-            {achievements.map((achievement) => (
-              <AchievementCard key={achievement.id} {...achievement} />
-            ))}
-          </ul>
-        </div>
+      <div className="bubble orange top-left opacity-40 blur-[2px]" />
+      <div className="bubble gray bottom-right opacity-40 blur-[2px]" />
+      <SectionLeading title={"Achievements"} />
+      <div>
+        <ul className="flex flex-wrap gap-4 justify-center">
+          {achievements.map((achievement) => (
+            <AchievementCard key={achievement.id} {...achievement} />
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 };

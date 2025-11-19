@@ -17,7 +17,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Eatitude",
+  title: "Eatitude | Leading Food and Beverage Consultants in India",
   description: "Leading Food and Beverage Consultant in India",
 };
 

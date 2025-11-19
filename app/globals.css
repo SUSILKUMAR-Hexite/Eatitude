@@ -37,6 +37,10 @@ body {
   font-family: var(--font-montserrat);
 }
 
+.header {
+
+}
+
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -425,6 +429,16 @@ section:has(.light-ray) {
   &.bottom-right {
     top: calc(100% - 45%);
     left: calc(100% - 25%);
+  }
+
+  &.top-right {
+    bottom: calc(100% - 45%);
+    left: calc(100% - 25%);
+  }
+
+  &.bottom-left {
+    top: calc(100% - 45%);
+    right: calc(100% - 25%);
   }
 }
 
