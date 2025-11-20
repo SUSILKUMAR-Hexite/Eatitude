@@ -33,7 +33,7 @@ export default function Home() {
         <OurProcessSection />
         <CareersSection />
         <TrustedBySection />
-        <TestimonialsSection/>
+        {/* <TestimonialsSection/> */}
         {/* <BlogsSection/> */}
         <ContactUsSection/>
         <Footer/>
