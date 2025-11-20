@@ -1,15 +1,8 @@
 import type { NextConfig } from "next";
+// const path = require('path');
 
 const nextConfig: NextConfig = {
-  async redirects() {
-    return [
-      {
-        source: "/((?!_next|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js)$|$).*)",
-        destination: "/",
-        permanent: false,
-      },
-    ];
-  },
+  /* config options here */
 };
 
 export default nextConfig;
