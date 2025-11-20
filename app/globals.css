@@ -38,8 +38,70 @@ body {
   font-family: var(--font-montserrat);
 }
 
-.header {
+.mobile-menu{
+  ul {
+    li{
+      &::before{
+        content: '';
+        width: 4px;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, #e96f24, #e27735);
+      }
+    }
+  }
+}
 
+.header-links{
+  li{
+    opacity: .8;
+
+    &:hover{
+      opacity: 1;
+    }
+  }
+}
+
+.footer-group {
+  @apply relative;
+
+  &::before{
+    content: "";
+    width: 0;
+    height: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    mask-image: linear-gradient(to bottom, #000, transparent);
+    border: 1px dashed #ee8f54;
+    position: absolute;
+    z-index: -1;
+    left: 2px;
+  }
+
+  li{
+    opacity: .8;
+
+    &:hover{
+      opacity: 1;
+    }
+  }
+
+  h6 {
+    @apply relative inline-block z-1 whitespace-nowrap font-bold text-sm md:text-base px-3 py-0.25 text-[#181A1B];
+
+    &::before {
+      content: "";
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      background: linear-gradient(to right, #e96f24, #e27735);
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) skewX(-10deg);
+    }
+  }
 }
 
 @property --angle {

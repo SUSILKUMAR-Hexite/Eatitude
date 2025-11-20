@@ -1,10 +1,17 @@
 import Image from "next/image";
 import { CTA } from "./CTA";
+import { MobileNavigation } from "./MobileNavigation";
 
 export const Header = () => {
   return (
-    <header className="w-full bg-linear-to-b header from-[#e5a178] to-[#a7653d] rounded-b-2xl" style={{background: 'linear-gradient(#0c0c0ccc, #181a1bcc)', boxShadow: 'rgb(41, 26, 16) -1px -1px 1px inset'}}>
-      <nav className="max-w-7xl mx-auto px-6 md:px-10 flex gap-4 text-[#e4e6e7] items-center">
+    <header
+      className="w-full bg-linear-to-b header from-[#e5a178] to-[#a7653d] rounded-b-2xl"
+      style={{
+        background: "linear-gradient(#0c0c0ccc, #181a1bcc)",
+        boxShadow: "rgb(41, 26, 16) -1px -1px 1px inset",
+      }}
+    >
+      <nav className="max-w-7xl mx-auto px-6 md:px-10 flex gap-4 items-center">
         <div className="w-24 h-20 min-w-24">
           <Image
             src="/eatitude_logo_orange_white.svg"
@@ -15,24 +22,38 @@ export const Header = () => {
           />
         </div>
         <div className="flex-1">
-          <ul className="flex gap-4 justify-center flex-wrap">
-            <li className="px-5 text-xs lg:text-sm">
-              <a className="tracking-wider" href="#hero-section">Home</a>
+          <ul className="gap-4 justify-center flex-wrap hidden md:flex header-links">
+            <li className="px-2 text-xs lg:text-sm">
+              <a className="tracking-wider highlight" href="#hero-section">
+                Home
+              </a>
             </li>
-            <li className="px-5 text-xs lg:text-sm">
-              <a className="tracking-wider" href="#our-story-section">Our Story</a>
+            <li className="px-2 text-xs lg:text-sm">
+              <a className="tracking-wider highlight" href="#our-story-section">
+                Our Story
+              </a>
             </li>
-            <li className="px-5 text-xs lg:text-sm">
-              <a className="tracking-wider" href="#our-services-section">Our Services</a>
+            <li className="px-2 text-xs lg:text-sm">
+              <a className="tracking-wider highlight" href="#our-services-section">
+                Our Services
+              </a>
             </li>
-            <li className="px-5 text-xs lg:text-sm">
-              <a className="tracking-wider" href="#testimonials-section">Testimonials</a>
+            <li className="px-2 text-xs lg:text-sm">
+              <a className="tracking-wider highlight" href="#testimonials-section">
+                Testimonials
+              </a>
             </li>
           </ul>
         </div>
         <div className="w-fit ml-auto">
-          <CTA href="https://wa.me/919600045168" className="text-sm lg:text-base inline-block text-center whitespace-nowrap">Contact Us</CTA>
+          <CTA
+            href="https://wa.me/919600045168"
+            className="text-xs lg:text-sm hidden md:inline-block text-center whitespace-nowrap"
+          >
+            Contact Us
+          </CTA>
         </div>
+        <MobileNavigation />
       </nav>
     </header>
   );
