@@ -1,6 +1,6 @@
 "use client";
 
-import { CTA } from "./CTA";
+import { CTA } from "./CTAOld";
 
 import { useState } from "react";
 

@@ -1,19 +1,50 @@
-import { JSX } from "react";
+import parse, { domToReact } from "html-react-parser";
+import clsx from "clsx";
 
-interface CTAProps {
-  children: React.ReactNode | string;
-  className?: string;
-  href?: string;
-  tag?: keyof JSX.IntrinsicElements;
-  style?: any
-}
+export const CTA = ({
+  attributes,
+  className
+}: {
+  attributes: any,
+  className?: string
+}) => {
+  const html = attributes?.content ?? '';
 
-export const CTA = ({ children, className, href = "#", tag = "a", style }: CTAProps) => {
-  const CTATag = tag as keyof JSX.IntrinsicElements;
+  const options = {
+    replace: (domNode: any) => {
+      if (domNode.type === "tag") {
+        if (domNode.name === "a") {
+          const href = domNode.attribs?.href || "#";
 
-  return (
-    <CTATag className={`flashy-cta border-none outline-none relative cursor-pointer bg-[#181A1B] ${className}`} href={href} style={style} target="_blank">
-      <span className="block font-medium z-1 backface-hidden py-2 px-6 md:px-8 relative backdrop-blur-md text-xs md:text-sm" style={{lineHeight: 'inherit'}}>{children}</span>
-    </CTATag>
-  );
+          return (
+            <a
+              href={href}
+              className={clsx(
+                "flashy-cta border-none outline-none relative cursor-pointer bg-[#181A1B]",
+                className
+              )}
+            >
+              {/* ⬇️ IMPORTANT: pass options here so <span> also goes through replace */}
+              {domToReact(domNode.children, options)}
+            </a>
+          );
+        }
+
+        if (domNode.name === "span") {
+          return (
+            <span
+              className="block font-medium z-1 backface-hidden py-2 px-6 md:px-8 relative backdrop-blur-md text-xs md:text-sm"
+              style={{ lineHeight: "inherit" }}
+            >
+              {domToReact(domNode.children, options)}
+            </span>
+          );
+        }
+      }
+    },
+  };
+
+  const content = parse(html, options);
+
+  return <>{content}</>;
 };

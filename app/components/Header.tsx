@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CTA } from "./CTA";
+import { CTA } from "./CTAOld";
 import { MobileNavigation } from "./MobileNavigation";
 
 export const Header = () => {

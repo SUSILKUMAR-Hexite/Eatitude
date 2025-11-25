@@ -1,26 +1,25 @@
-import { CTA, MixedWords, Section } from "@components";
-import { googleFormLink } from "@/page";
+import { Section } from "@components";
+// import { googleFormLink } from "@/page";
+import { ClassMapType, GroupedEditorBlock } from "@/utils/types";
+import { BlockRenderer } from "@/components/BlockRenderer";
+import { classMap, componentMap, tagMap } from "@/pageUtils";
 
-export const HeroSection = () => {
+const extendedClassMap: ClassMapType = {
+  ...classMap,
+  description: 'text-center leading-6 max-w-4xl md:leading-7 text-xs md:text-sm lg:text-base',
+}
+
+const extendedTagMap = {
+  ...tagMap,
+  title: 'h1',
+  titleCnt: 'h1',
+}
+
+export const HeroSection = ({ blocks }: { blocks: GroupedEditorBlock[] }) => {
   return (
     <Section id="hero-section">
-      <div className="light-ray"/>
-      <MixedWords
-        className="text-center font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10"
-        tag="h1"
-      >
-        Serving <span className="gradient-bold">Success</span> with <span className="gradient-bold">Eatitude</span> :
-        <br />
-        Leading Food and Beverage Consultants in India
-      </MixedWords>
-      <p className="text-center leading-6 max-w-4xl md:leading-7 text-xs md:text-sm lg:text-base">
-        We're innovative food & beverage consultants helping everyone from food
-        trucks to five-star hotels thrive with expert guidance. We craft
-        delicious menus, optimize operations, and build marketing
-        strategies—delivering tailored solutions that make your food business
-        stand out and grow.
-      </p>
-      <CTA href={googleFormLink}>Talk to Our F&B Experts</CTA>
+      <div className="light-ray" />
+      <BlockRenderer classMap={extendedClassMap} componentMap={componentMap} blocks={blocks} tagMap={extendedTagMap}/>
     </Section>
   );
 };

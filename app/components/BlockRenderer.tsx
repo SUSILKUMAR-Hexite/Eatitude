@@ -1,132 +1,117 @@
+import { ClassMapType, GroupedEditorBlock } from "@/utils/types";
 import React, { JSX } from "react";
-import { NewMixedWords } from "@/components/NewMixedWords";
-import { NewCTA } from "@/components/NewCTA";
-import Image from "next/image";
 
-type Block = {
-  __typename?: string;
-  attributesJSON?: string | null;
-  innerBlocks?: Block[] | null;
+type BlockRendererProps = {
+  blocks?: GroupedEditorBlock[];
+  classMap?: ClassMapType;
+  componentMap?: Record<string, React.ComponentType<any>>;
+  acfData?: Record<string, any>;
+  tagMap?: Record<string, string>;
 };
-
-function safeParse(json?: string | null) {
-  if (!json) return {};
-  try {
-    return JSON.parse(json);
-  } catch {
-    return {};
-  }
-}
 
 export const BlockRenderer = ({
   blocks,
   classMap = {},
-  tagMap = {},
   componentMap = {},
-  acfData = {}
-}: {
-  blocks?: Block[] | null;
-  classMap?: Record<string, string>;
-  tagMap?: Record<string, string>;
-  componentMap?: Record<string, React.ComponentType<any>>;
-  acfData?: Record<string, any>;
-}) => {
+  acfData = {},
+  tagMap = {},
+}: BlockRendererProps) => {
   if (!blocks || blocks.length === 0) return null;
 
   const renderBlocks = (
-    innerBlocks?: Block[] | null
-  ): React.ReactNode | null => {
+    innerBlocks?: GroupedEditorBlock[] | null
+  ): React.ReactNode => {
     if (!innerBlocks || innerBlocks.length === 0) return null;
 
-    return innerBlocks.map((block, i) => {
-      const attrs: any = safeParse(block.attributesJSON);
-      const anchor = (attrs?.anchor as string) || undefined;
-      const uniqueKey = attrs?.id || i;
-      const reference = attrs?.reference as string | undefined;
+    return innerBlocks.map((block, index) => {
+      const { anchor, clientId, type } = block;
+      const attributes = block?.attributes || {};
+      const safeAnchor = anchor ?? "";
+
       const className =
-        (reference && classMap[reference]) || (anchor && classMap[anchor]);
+        (safeAnchor && (classMap as Record<string, string>)[safeAnchor]) || "";
 
-      let rendered: React.ReactNode = null;
+      const acfForThisBlock = safeAnchor ? acfData[safeAnchor] : undefined;
+      const ComponentForThisBlock = safeAnchor
+        ? componentMap[safeAnchor]
+        : undefined;
 
-      switch (block.__typename) {
-        case "EatitudeBlocksMixedWordsSectionBlock":
-          rendered = (
-            <NewMixedWords
-              key={`mw-${uniqueKey}`}
-              data={{ ...attrs, className }}
-            />
-          );
-          break;
+      const groupTagFromMap = safeAnchor ? tagMap[safeAnchor] : undefined;
 
-        case "EatitudeBlocksPrimaryBtnSectionBlock":
-          rendered = (
-            <NewCTA key={`cta-${uniqueKey}`} data={{ ...attrs, className }} />
-          );
-          break;
+      const componentProps = {
+        block,
+        className,
+        acf: acfForThisBlock,
+        anchor: safeAnchor,
+        attributes,
+        type,
+        tag: tagMap[safeAnchor],
+      };
 
-        case "EatitudeBlocksCustomTextBlock": {
-          const Tag = (attrs.tag || "p") as keyof JSX.IntrinsicElements;
-          rendered = (
-            <Tag
-              key={`txt-${uniqueKey}`}
-              className={className || undefined}
-              dangerouslySetInnerHTML={{ __html: attrs.text }}
-            />
-          );
-          break;
-        }
+      if (ComponentForThisBlock) {
+        if (type === "CoreGroup" && groupTagFromMap) {
+          const Tag = groupTagFromMap as keyof JSX.IntrinsicElements;
 
-        case "CoreGroupBlock": {
-          const groupTagName = anchor && tagMap[anchor];
-          const Tag = (groupTagName ||
-            attrs.tagName ||
-            "div") as keyof JSX.IntrinsicElements;
-
-            const ComponentForThisGroup = anchor ? componentMap[anchor] : null;
-
-            const acfForThisGroup = anchor ? acfData[anchor] : null;
-
-          rendered = (
-            <Tag key={`grp-${i}`} className={className || undefined}>
-              {renderBlocks(block.innerBlocks)}
-              {
-                ComponentForThisGroup ? (
-                  <ComponentForThisGroup data={acfForThisGroup}/>
-                ) : null
-              }
+          return (
+            <Tag key={clientId} className={className || undefined}>
+              <ComponentForThisBlock {...componentProps} />
             </Tag>
           );
-          return rendered;
         }
 
-        case "EatitudeBlocksImageUploadBlock": {
-          const { title, alt, url, id, width, height } = attrs.image;
-
-          
-          const proxiedURL = url.replace(
-              "http://eatitude-wordpress.local/wp-content/uploads/",
-              "/wp-media/"
-            );
-            
-          rendered = (
-            <Image key={id} src={proxiedURL} className={className || undefined} alt={alt} title={title} width={width} height={height}/>
-          );
-
-          return rendered;
-        }
-
-        default:
-          rendered = <div key={`fb-${i}`} className={className || undefined} />;
+        return <ComponentForThisBlock key={clientId} {...componentProps} />;
       }
 
-      const nested = renderBlocks(block.innerBlocks);
+      switch (type) {
+        case "CoreGroup": {
+          const children = renderBlocks(block.innerBlocks);
 
-      return (
-        <React.Fragment key={`frag-${i}`}>
-          {rendered}
-          {nested}
-        </React.Fragment>
-      );
+          if (!groupTagFromMap && !className) {
+            return <React.Fragment key={clientId}>{children}</React.Fragment>;
+          }
+
+          const groupTagName = groupTagFromMap || "div";
+          const Tag = groupTagName as keyof JSX.IntrinsicElements;
+
+          return (
+            <Tag key={clientId} className={className || undefined}>
+              {children}
+            </Tag>
+          );
+        }
+
+        case "CoreParagraph": {
+          const content = attributes?.content || "";
+
+          return (
+            <p
+              key={clientId}
+              className={className}
+              dangerouslySetInnerHTML={{ __html: content }}
+            />
+          );
+        }
+
+        case "CoreHeading": {
+          const content = attributes?.content || "";
+          const level = attributes?.level || 1;
+          const Tag = `h${level}` as keyof JSX.IntrinsicElements;
+
+          return (
+            <Tag
+              key={clientId}
+              className={className}
+              dangerouslySetInnerHTML={{ __html: content }}
+            />
+          );
+        }
+
+        default: {
+          return (
+            <div key={`fallback-${clientId}-${index}`} className="testing" />
+          );
+        }
+      }
     });
   };
 
