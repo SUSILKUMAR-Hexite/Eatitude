@@ -26,7 +26,7 @@ export const OurStorySection = () => {
               tag="p"
             >
               Chef Koushik S., fondly known as{" "}
-              <span className="highlight">The Mad Chef</span>, found his love
+              <span className="highlight">The Mad Chef India</span>, found his love
               for cooking at just five years old. A graduate of IHM Bangalore
               with over 25 years in the F&B industry, he has built a reputation
               as one of India’s most innovative food and beverage consultants,

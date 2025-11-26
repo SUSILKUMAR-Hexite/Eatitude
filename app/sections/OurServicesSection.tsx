@@ -127,7 +127,7 @@ export const OurServicesSection = () => {
         className="text-sm md:text-base lg:text-lg text-center font-extralight"
         tag="p"
       >
-        The <span className="highlight">7M</span> Framework for F&B Success
+        The <span className="highlight">8m's</span> Framework for F&B Success
       </MixedWords>
       <p className="text-sm md:text-base lg:text-lg text-center font-extralight italic max-w-3xl my-5">
         At Eatitude, we approach every project through our Integrated 7M
