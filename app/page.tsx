@@ -1,4 +1,4 @@
-import { AchievementsSection, HeroSection, OurStorySection } from "@/sections";
+import { AchievementsSection, HeroSection, OurServicesSection, OurStorySection, ResultSection, WhoWeServeSection } from "@/sections";
 
 import { fetchQueryData } from "./utils/fetchQueryData";
 import groupByParent from "@/utils/groupByParent";
@@ -54,6 +54,9 @@ const sectionMapper = {
   'heroSection': HeroSection,
   'ourStorySection': OurStorySection,
   'achievementsSection': AchievementsSection,
+  'ourServicesSection': OurServicesSection,
+  'resultSection': ResultSection,
+  'whoWeServeSection': WhoWeServeSection
 }
 
 export default async function Home() {

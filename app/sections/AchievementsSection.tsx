@@ -10,7 +10,7 @@ const ACHIEVEMENTS_QUERY = `query indexPageData {
       achievement {
         achievementStats
         achievementTitle
-        achievementsIcon
+        achievementIcon
         fieldGroupName
       }
     }
@@ -20,14 +20,18 @@ const ACHIEVEMENTS_QUERY = `query indexPageData {
 const AchievementsBody = async () => {
   const data = await fetchQueryData(ACHIEVEMENTS_QUERY);
 
+  if(!data) return null;
+
   const { achievement: achievements } =
-    data?.acfOptionsAchievements?.achievements ?? [];
+    data?.acfOptionsAchievements?.achievements;
+
+    if(!achievements) return null;
 
   return (
     <div>
       <ul className="flex flex-wrap gap-4 justify-center">
         {achievements.map((achievement: any, index: number) => {
-          const { achievementTitle, achievementStats, achievementsIcon } =
+          const { achievementTitle, achievementStats, achievementIcon } =
             achievement;
           return (
             <li key={`achievement-${index}`}>
@@ -35,7 +39,7 @@ const AchievementsBody = async () => {
                 <div
                   className="achievement-icon w-6 h-6 lg:w-8 lg:h-8"
                   aria-label={`${achievementTitle} Icon`}
-                  dangerouslySetInnerHTML={{ __html: achievementsIcon }}
+                  dangerouslySetInnerHTML={{ __html: achievementIcon }}
                   style={{ color: "#E96F24" }}
                 />
                 <div className="achievement-body flex flex-col flex-1 gap-4">

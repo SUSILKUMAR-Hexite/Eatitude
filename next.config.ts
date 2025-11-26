@@ -9,9 +9,8 @@ const nextConfig: NextConfig = {
     unoptimized: isLocal,
     remotePatterns: [
       {
-        protocol: 'http',
-        hostname: 'localhost',
-        port: '10005',
+        protocol: 'https',
+        hostname: 'wp-headless-cms.eatitude.com',
         pathname: '/**',
       },
     ],
