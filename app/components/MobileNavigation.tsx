@@ -1,6 +1,6 @@
 "use client";
 
-import { CTA } from "./CTAOld";
+import { CTA } from "@components";
 
 import { useState } from "react";
 
@@ -15,6 +15,13 @@ export const MobileNavigation = () => {
   const toggleNavigation = () => setIsNavClosed((prevState) => !prevState);
 
   const closeNavigation = () => setIsNavClosed(true);
+
+  const CTAProps = {
+    attributes: {
+      content: '<a href="https://wa.me/919600045168"><span>Contact Us</span></a>'
+    },
+    className: 'text-xs lg:text-sm inline-block w-fit text-center whitespace-nowrap mt-10'
+  }
 
   return (
     <>
@@ -65,12 +72,7 @@ export const MobileNavigation = () => {
               </a>
             </li>
           </ul>
-          <CTA
-            href="https://wa.me/919600045168"
-            className="text-xs lg:text-sm inline-block w-fit text-center whitespace-nowrap mt-10"
-          >
-            Contact Us
-          </CTA>
+          <CTA {...CTAProps}/>
         </div>
       </div>
     </>

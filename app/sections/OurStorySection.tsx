@@ -2,7 +2,7 @@ import { Section } from "@components";
 import Image from "next/image";
 import { ClassMapType, GroupedEditorBlock } from "@/utils/types";
 import { classMap, componentMap } from "@/pageUtils";
-import { BlockRenderer } from "@/components/BlockRenderer";
+import { BlockRenderer } from "@/utils/BlockRenderer";
 
 const OurStoryCoverImage = ({ block }: { block: any }) => {
   const { attributes } = block.innerBlocks[0];

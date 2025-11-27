@@ -1,5 +1,5 @@
-import { BlockRenderer } from "@/components/BlockRenderer";
-import { MixedWords } from "@/components/MixedWords";
+import { BlockRenderer } from "@/utils/BlockRenderer";
+import { MixedWords } from "@/components";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
 import { fetchQueryData } from "@/utils/fetchQueryData";
 import { GroupedEditorBlock } from "@/utils/types";
@@ -105,7 +105,7 @@ const WhoWeServeBody = async () => {
 const extendedClassMap = {
   ...classMap,
   description:
-    "leading-6 md:leading-8 text-xs md:text-sm lg:text-base max-w-4xl",
+    "text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base",
   descriptionCnt:
     "text-center text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10",
   whoWeServeTertiaryContainer: "max-w-4xl",

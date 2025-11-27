@@ -1,6 +1,6 @@
 import { Card, Section } from "@components";
 import { GroupedEditorBlock } from "@/utils/types";
-import { BlockRenderer } from "@/components/BlockRenderer";
+import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
 import { fetchQueryData } from "@/utils/fetchQueryData";
 import { MixedWords } from "@/components/MixedWords";

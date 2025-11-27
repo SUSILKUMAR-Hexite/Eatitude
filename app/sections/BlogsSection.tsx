@@ -16,7 +16,7 @@ const Blog = ({ blogInfo }: { blogInfo: BlogInfoType }) => {
 
   return (
     <li className="max-w-72 blog-card relative">
-      <Card className="p-0.5 rounded-xl flex flex-col items-center relative">
+      {/* <Card className="p-0.5 rounded-xl flex flex-col items-center relative">
         <figure className="w-full h-40 lg:h-44 rounded-tl-xl rounded-tr-xl relative overflow-hidden">
           <Image
             src={url}
@@ -44,7 +44,7 @@ const Blog = ({ blogInfo }: { blogInfo: BlogInfoType }) => {
           </p>
         </figcaption>
       </Card>
-      <a href={link} className="bg-linear-to-br from-[#e5a178] to-[#a7653d] block absolute badge overflow-hidden" aria-label={`Navigate to ${title} blog`}><span className="w-full h-full block"/></a>
+      <a href={link} className="bg-linear-to-br from-[#e5a178] to-[#a7653d] block absolute badge overflow-hidden" aria-label={`Navigate to ${title} blog`}><span className="w-full h-full block"/></a> */}
     </li>
   );
 };
@@ -87,20 +87,21 @@ export const BlogsSection = () => {
   ];
 
   return (
-    <Section className="relative my-6 pt-16">
-      <div className="light-ray" />
-      <SectionLeading
-        title={"Blogs"}
-        subtitle={"Fresh Insights, Tasty Trends - Explore Our Blog!"}
-      />
-      <div>
-        <ul className="my-6 w-full lg:my-10 flex flex-wrap gap-10 justify-center pr-5 md:pr-0">
-          {blogInfos.map((blogInfo) => (
-            <Blog key={blogInfo.id} blogInfo={blogInfo} />
-          ))}
-        </ul>
-        <CTA className="ml-auto block w-fit">Read More</CTA>
-      </div>
-    </Section>
+    <></>
+    // <Section className="relative my-6 pt-16">
+    //   <div className="light-ray" />
+    //   <SectionLeading
+    //     title={"Blogs"}
+    //     subtitle={"Fresh Insights, Tasty Trends - Explore Our Blog!"}
+    //   />
+    //   <div>
+    //     <ul className="my-6 w-full lg:my-10 flex flex-wrap gap-10 justify-center pr-5 md:pr-0">
+    //       {blogInfos.map((blogInfo) => (
+    //         <Blog key={blogInfo.id} blogInfo={blogInfo} />
+    //       ))}
+    //     </ul>
+    //     <CTA className="ml-auto block w-fit">Read More</CTA>
+    //   </div>
+    // </Section>
   );
 };

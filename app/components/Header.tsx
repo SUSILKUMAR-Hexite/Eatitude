@@ -1,8 +1,14 @@
 import Image from "next/image";
-import { CTA } from "./CTAOld";
+import { CTA } from "@components";
 import { MobileNavigation } from "./MobileNavigation";
 
 export const Header = () => {
+  const CTAProps = {
+    attributes: {
+      content: '<a href="https://wa.me/919600045168"><span>Contact Us</span></a>'
+    },
+    className: 'text-xs lg:text-sm hidden md:inline-block text-center whitespace-nowrap'
+  }
   return (
     <header
       className="w-full bg-linear-to-b header from-[#e5a178] to-[#a7653d] rounded-b-2xl"
@@ -46,14 +52,9 @@ export const Header = () => {
           </ul>
         </div>
         <div className="w-fit ml-auto">
-          <CTA
-            href="https://wa.me/919600045168"
-            className="text-xs lg:text-sm hidden md:inline-block text-center whitespace-nowrap"
-          >
-            Contact Us
-          </CTA>
+          <CTA {...CTAProps}/>
         </div>
-        <MobileNavigation />
+        <MobileNavigation/>
       </nav>
     </header>
   );

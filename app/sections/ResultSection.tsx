@@ -1,5 +1,4 @@
-import { BlockRenderer } from "@/components/BlockRenderer";
-import { googleFormLink } from "@/page";
+import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
 import { GroupedEditorBlock } from "@/utils/types";
 import { Section } from "@components";

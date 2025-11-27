@@ -1,7 +1,6 @@
 import { Section } from "@components";
-// import { googleFormLink } from "@/page";
 import { ClassMapType, GroupedEditorBlock } from "@/utils/types";
-import { BlockRenderer } from "@/components/BlockRenderer";
+import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
 
 const extendedClassMap: ClassMapType = {

@@ -1,4 +1,4 @@
-import { AchievementsSection, HeroSection, OurServicesSection, OurStorySection, ResultSection, WhoWeServeSection } from "@/sections";
+import { AchievementsSection, CareersSection, ContactUsSection, HeroSection, OurProcessSection, OurServicesSection, OurStorySection, ResultSection, TrustedBySection, WhatWeDoSection, WhoWeServeSection } from "@/sections";
 
 import { fetchQueryData } from "./utils/fetchQueryData";
 import groupByParent from "@/utils/groupByParent";
@@ -51,12 +51,17 @@ const QUERY: string = `query indexPageData {
 }`;
 
 const sectionMapper = {
-  'heroSection': HeroSection,
-  'ourStorySection': OurStorySection,
-  'achievementsSection': AchievementsSection,
-  'ourServicesSection': OurServicesSection,
-  'resultSection': ResultSection,
-  'whoWeServeSection': WhoWeServeSection
+  heroSection: HeroSection,
+  ourStorySection: OurStorySection,
+  achievementsSection: AchievementsSection,
+  ourServicesSection: OurServicesSection,
+  resultSection: ResultSection,
+  whoWeServeSection: WhoWeServeSection,
+  careersSection: CareersSection,
+  whatWeDoSection: WhatWeDoSection,
+  ourProcessSection: OurProcessSection,
+  trustedBySection: TrustedBySection,
+  contactUsSection: ContactUsSection
 }
 
 export default async function Home() {
@@ -71,8 +76,8 @@ export default async function Home() {
   const sectionsArray: SectionObjType[] = pageRenderer(innerBlocks, sectionMapper);
 
   return (
-    <div className="overflow-x-hidden min-w-[300px]">
-      <main className="flex flex-col justify-center items-center">
+    // <div className="overflow-x-hidden min-w-[300px]">
+      <main className="flex flex-col justify-center items-center overflow-hidden min-w-[300px]">
         {sectionsArray.map((sectionObj: SectionObjType) => {
           const { id, component } = sectionObj;
 
@@ -89,6 +94,6 @@ export default async function Home() {
         {/* <BlogsSection/> */}
         {/* <ContactUsSection/> */}
       </main>
-    </div>
+    // </div>
   );
 }
