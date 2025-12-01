@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CTA } from "@components";
 import { MobileNavigation } from "./MobileNavigation";
+import Link from "next/link";
 
 export const Header = () => {
   const CTAProps = {
@@ -19,13 +20,15 @@ export const Header = () => {
     >
       <nav className="max-w-7xl mx-auto px-6 md:px-10 flex gap-4 items-center">
         <div className="w-24 h-20 min-w-24">
-          <Image
-            src="/eatitude_logo_orange_white.svg"
-            alt="Eatitude Logo"
-            className="object-contain w-full h-full"
-            width={150}
-            height={120}
-          />
+          <Link href="/">
+            <Image
+              src="/eatitude_logo_orange_white.svg"
+              alt="Eatitude Logo"
+              className="object-contain w-full h-full"
+              width={150}
+              height={120}
+            />
+          </Link>
         </div>
         <div className="flex-1">
           <ul className="gap-4 justify-center flex-wrap hidden md:flex header-links">
@@ -48,6 +51,11 @@ export const Header = () => {
               <a className="tracking-wider highlight" href="#testimonials-section">
                 Testimonials
               </a>
+            </li>
+            <li className="px-2 text-xs lg:text-sm">
+              <Link className="tracking-wider highlight" href="/blogs">
+                Blogs
+              </Link>
             </li>
           </ul>
         </div>

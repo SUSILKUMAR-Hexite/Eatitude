@@ -1,20 +1,31 @@
+import {cache} from 'react';
+
 const END_POINT = process.env.WP_GRAPHQL_URL ?? "";
 
-export const fetchQueryData = async (query: string) => {
-  const params = {
-    query,
-  };
+export const fetchQueryData = cache(async (query: string, variables: Record<string, any> = {}) => {
+  if(!END_POINT) throw new Error("WP_GRAPHQL_URL is not set");
 
-  const response = await fetch(END_POINT, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(params),
-    cache: "no-store"
-  });
+  try{
+    const response = await fetch(END_POINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({query, variables}),
+      next: {revalidate: 300},
+    });
 
-  const { data } = await response.json();
-
-  return data;
-};
+    if(!response.ok){
+      console.log("GraphQL fetch Failed");
+      return null;
+    }
+  
+    const json = await response.json();
+  
+    return json?.data ?? null;
+  }
+  catch(error){
+    console.log(`Something went wrong - ${error}`);
+    return null;
+  }
+});

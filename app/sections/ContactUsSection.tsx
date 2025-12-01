@@ -2,10 +2,11 @@ import { Section } from "@/components";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
 import { GroupedEditorBlock } from "@/utils/types";
+import { ContactForm } from "@/components/ContactForm";
 
 const extendedClassMap = {
   ...classMap,
-  fancyCTA: "leading-6 text-center",
+  fancyCTA: "leading-6 text-center inline-block",
   description: 'text-sm md:text-base lg:text-lg text-center font-extralight'
 };
 
@@ -18,12 +19,17 @@ export const ContactUsSection = ({
     <Section id="contact-us-section" className="relative max-w-5xl my-6">
       <div className="bubble orange top-right opacity-50" />
       <div className="bubble gray bottom-left opacity-50" />
-      <BlockRenderer
-        blocks={blocks}
-        classMap={extendedClassMap}
-        tagMap={tagMap}
-        componentMap={componentMap}
-      />
+      <div className="flex">
+        {/* <div className="flex-col">
+          <BlockRenderer
+            blocks={blocks}
+            classMap={extendedClassMap}
+            tagMap={tagMap}
+            componentMap={componentMap}
+          />
+        </div> */}
+        <ContactForm/>
+      </div>
     </Section>
   );
 };

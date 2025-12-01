@@ -38,11 +38,11 @@ body {
   font-family: var(--font-montserrat);
 }
 
-.mobile-menu{
+.mobile-menu {
   ul {
-    li{
-      &::before{
-        content: '';
+    li {
+      &::before {
+        content: "";
         width: 4px;
         height: 100%;
         position: absolute;
@@ -53,11 +53,11 @@ body {
   }
 }
 
-.header-links{
-  li{
-    opacity: .8;
+.header-links {
+  li {
+    opacity: 0.8;
 
-    &:hover{
+    &:hover {
       opacity: 1;
     }
   }
@@ -66,7 +66,7 @@ body {
 .footer-group {
   @apply relative;
 
-  &::before{
+  &::before {
     content: "";
     width: 0;
     height: 100%;
@@ -79,10 +79,10 @@ body {
     left: 2px;
   }
 
-  li{
-    opacity: .8;
+  li {
+    opacity: 0.8;
 
-    &:hover{
+    &:hover {
       opacity: 1;
     }
   }
@@ -625,7 +625,8 @@ section:has(.light-ray) {
 .trusted-by {
   .card {
     .trusted-by-wrapper {
-      div, a {
+      div,
+      a {
         opacity: 0;
         transition: 0.3s;
 
@@ -692,8 +693,40 @@ section:has(.light-ray) {
   }
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+div:has(>.no-scrollbar){
+  @apply relative;
+
+  &::before{
+    content: '';
+    width: 1em;
+    height: 100%;
+    background: #151718;
+    mask: linear-gradient(to right, transparent, #000);
+    backdrop-filter: blur(10px);
+    right: 0;
+    position: absolute;
+  }
+}
+
 .blog-card {
-  --intend: 1.8em;
+  --intend: 1.4em;
+
+  @media (min-width: 640px) {
+    --intend: 1.4em;
+  }
+
+  @media (min-width: 768px) {
+    --intend: 1.6em;
+  }
+
+  @media (min-width: 1024px) {
+    --intend: 1.8em;
+  }
 
   .card {
     mask: radial-gradient(var(--intend) at 100% 0, #0000 98%, #000 99%);
@@ -714,7 +747,20 @@ section:has(.light-ray) {
   }
 
   .badge {
-    --wh: 2.5em;
+    --wh: 2em;
+
+    @media (min-width: 640px) {
+      --wh: 2em;
+    }
+
+    @media (min-width: 768px) {
+      --wh: 2.2em;
+    }
+
+    @media (min-width: 1024px) {
+      --wh: 2.6em;
+    }
+
     width: var(--wh);
     height: var(--wh);
     top: calc(-1 * var(--wh) / 2);
@@ -755,5 +801,93 @@ section:has(.light-ray) {
 @keyframes navigate-animation {
   to {
     transform: translate(var(--wh), calc(var(--wh) * -1));
+  }
+}
+
+.contact-form {
+  button {
+    background: linear-gradient(to bottom right, #e96f24, #e27735);
+  }
+}
+
+.gradient-border {
+  box-shadow: rgb(96, 96, 96) 1px 1px 2px inset,
+    rgb(41, 26, 16) -1px -1px 1px inset;
+}
+
+.contact-fields {
+  .contact-field {
+    @apply flex flex-col gap-1 max-w-[350px] w-full;
+
+    label {
+      @apply font-medium;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      @apply rounded-sm outline-0 px-2 py-1 text-sm font-extralight h-8 w-full bg-[#1d1d1d];
+      /* box-shadow: #606060 1px 1px 2px inset, rgb(41, 26, 16) -1px -1px 1px inset; */
+      /* border: 1px solid #606060; */
+
+      &:focus {
+        outline: 1px solid #e96f24;
+        box-shadow: inset 0px 0px 10px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    ul {
+      @apply flex flex-wrap gap-2 mt-2;
+
+      li {
+        @apply text-nowrap min-w-[100px];
+
+        label {
+          --size: 0.8em;
+          @apply px-2.5 w-full flex items-center py-2 pr-3 select-none cursor-pointer rounded-3xl;
+          box-shadow: rgb(96, 96, 96) 1px 1px 2px inset,
+            rgb(41, 26, 16) -1px -1px 1px inset;
+
+          &::before {
+            content: "";
+            width: var(--size);
+            display: inline-block;
+            aspect-ratio: 1/1;
+            /* background: linear-gradient(to bottom right, #E96F24, #E27735); */
+            background: linear-gradient(to bottom right, #737373, #d9d9d9);
+            background-size: 150%;
+            background-position: center;
+            border-radius: 50%;
+            box-shadow: inset 0px 0px 2px rgba(0, 0, 0, 0.8);
+          }
+
+          &:has(input:checked)::before {
+            background: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m9 12 1.5 1.5v0a.707.707 0 0 0 1 0v0L15 10'/%3E%3C/svg%3E"),
+              linear-gradient(to bottom right, #e96f24, #e27735);
+            background-size: 150%;
+            background-position: center;
+          }
+
+          &:has(input:checked) span {
+            @apply opacity-100;
+          }
+
+          &:hover span {
+            @apply opacity-100;
+          }
+
+          input {
+            accent-color: #181a1b;
+            width: 0;
+            height: 0;
+            visibility: hidden;
+          }
+
+          span {
+            @apply ml-1.5 text-xs relative inline-block font-medium opacity-60 transition-opacity;
+            line-height: 0;
+          }
+        }
+      }
+    }
   }
 }

@@ -76,24 +76,12 @@ export default async function Home() {
   const sectionsArray: SectionObjType[] = pageRenderer(innerBlocks, sectionMapper);
 
   return (
-    // <div className="overflow-x-hidden min-w-[300px]">
       <main className="flex flex-col justify-center items-center overflow-hidden min-w-[300px]">
         {sectionsArray.map((sectionObj: SectionObjType) => {
           const { id, component } = sectionObj;
 
           return <React.Fragment key={id}>{component}</React.Fragment>;
         })}
-        {/* <OurServicesSection /> */}
-        {/* <ResultSection /> */}
-        {/* <WhoWeServeSection /> */}
-        {/* <WhatWeDoSection /> */}
-        {/* <OurProcessSection /> */}
-        {/* <CareersSection /> */}
-        {/* <TrustedBySection /> */}
-        {/* <TestimonialsSection/> */}
-        {/* <BlogsSection/> */}
-        {/* <ContactUsSection/> */}
       </main>
-    // </div>
   );
 }
