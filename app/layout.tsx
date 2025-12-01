@@ -20,6 +20,9 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Eatitude | Leading Food and Beverage Consultants in India",
   description: "Leading Food and Beverage Consultant in India",
+  alternates: {
+    canonical: process.env.SITE_URL || ''
+  }
 };
 
 const GTM_ID = "GTM-M94BPDVR";
