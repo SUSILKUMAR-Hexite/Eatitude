@@ -1,8 +1,20 @@
 import type { NextConfig } from "next";
-// const path = require('path');
+
+const imagePathEnv = process.env.WP_IMAGES_URL || "";
+
+const isLocal = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    unoptimized: isLocal,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'wp-headless-cms.eatitude.com',
+        pathname: '/**',
+      },
+    ],
+  }
 };
 
 export default nextConfig;

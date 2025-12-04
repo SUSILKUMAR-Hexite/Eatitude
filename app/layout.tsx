@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import { Footer, Header } from "./components";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -62,7 +63,11 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        {children}
+        <div className="flex flex-col min-h-full">
+          <Header />
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   );

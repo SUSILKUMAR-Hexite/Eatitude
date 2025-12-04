@@ -91,22 +91,25 @@ export const Footer = () => {
               </h6>
               <ul className="flex flex-col gap-2">
                 <li className="font-light text-sm md:text-base pl-6">
-                  <a href="#hero-section">Home</a>
+                  <a href="/#hero-section">Home</a>
                 </li>
                 <li className="font-light text-sm md:text-base pl-6">
-                  <a href="#our-story-section">Our Story</a>
+                  <a href="/#our-story-section">Our Story</a>
                 </li>
                 <li className="font-light text-sm md:text-base pl-6">
-                  <a href="#our-services-section">Our Services</a>
+                  <a href="/#our-services-section">Our Services</a>
                 </li>
                 <li className="font-light text-sm md:text-base pl-6">
-                  <a href="#testimonials-section">Testimonials</a>
+                  <a href="/#testimonials-section">Testimonials</a>
                 </li>
                 {/* <li className="font-light text-sm md:text-base pl-6">
                   <a href="#">Blog</a>
                 </li> */}
                 <li className="font-light text-sm md:text-base pl-6">
-                  <a href="#contact-us-section">Contact Us</a>
+                  <a href="/#contact-us-section">Contact Us</a>
+                </li>
+                <li className="font-light text-sm md:text-base pl-6">
+                  <a href="/blogs">Blogs</a>
                 </li>
               </ul>
             </div>

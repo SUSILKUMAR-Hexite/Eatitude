@@ -1,13 +1,35 @@
-import { Section, SectionLeading, CTA } from "@/components";
+import { Section } from "@/components";
+import { BlockRenderer } from "@/utils/BlockRenderer";
+import { classMap, componentMap, tagMap } from "@/pageUtils";
+import { GroupedEditorBlock } from "@/utils/types";
+import { ContactForm } from "@/components/ContactForm";
 
-export const ContactUsSection = () => {
-    return (<Section id="contact-us-section" className="relative max-w-5xl my-6">
+const extendedClassMap = {
+  ...classMap,
+  fancyCTA: "leading-6 text-center inline-block text-pretty",
+  description: 'text-sm md:text-base lg:text-lg text-center font-extralight my-4 md:my-6'
+};
+
+export const ContactUsSection = ({
+  blocks,
+}: {
+  blocks: GroupedEditorBlock[];
+}) => {
+  return (
+    <Section id="contact-us-section" className="relative max-w-5xl my-6">
       <div className="bubble orange top-right opacity-50" />
       <div className="bubble gray bottom-left opacity-50" />
-      <SectionLeading
-        title={"Contact Us"}
-        subtitle={"You’ve got the passion. We’ve got the plan. <br/> Let’s create a business that tastes like success."}
-      />
-      <CTA href="https://wa.me/919600045168" className="leading-6 text-center" style={{'--borderRadius': '3em'} as React.CSSProperties}>Ready to Transform Your Recipe? Let's Talk</CTA>
-    </Section>);
-}
+      <div className="flex">
+        <div className="flex-col">
+          <BlockRenderer
+            blocks={blocks}
+            classMap={extendedClassMap}
+            tagMap={tagMap}
+            componentMap={componentMap}
+          />
+        </div>
+        {/* <ContactForm/> */}
+      </div>
+    </Section>
+  );
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import { CTA } from "./CTA";
+import { CTA } from "@components";
 
 import { useState } from "react";
 
@@ -15,6 +15,13 @@ export const MobileNavigation = () => {
   const toggleNavigation = () => setIsNavClosed((prevState) => !prevState);
 
   const closeNavigation = () => setIsNavClosed(true);
+
+  const CTAProps = {
+    attributes: {
+      content: '<a href="https://wa.me/919600045168"><span>Contact Us</span></a>'
+    },
+    className: 'text-xs lg:text-sm inline-block w-fit text-center whitespace-nowrap mt-10'
+  }
 
   return (
     <>
@@ -39,18 +46,18 @@ export const MobileNavigation = () => {
         <div className="mt-10 flex flex-col">
           <ul className="flex flex-col gap-6">
             <li className="relative">
-              <a href="#hero-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
+              <a href="/#hero-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
                 Home
               </a>
             </li>
             <li className="relative">
-              <a href="#our-story-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
+              <a href="/#our-story-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
                 Our Story
               </a>
             </li>
             <li className="relative">
               <a
-                href="#our-services-section"
+                href="/#our-services-section"
                 className="pl-4 w-full inline-block" onClick={closeNavigation}
               >
                 Our Services
@@ -58,19 +65,22 @@ export const MobileNavigation = () => {
             </li>
             <li className="relative">
               <a
-                href="#testimonials-section"
+                href="/#testimonials-section"
                 className="pl-4 w-full inline-block" onClick={closeNavigation}
               >
                 Testimonials
               </a>
             </li>
+            <li className="relative">
+              <a
+                href="/blogs"
+                className="pl-4 w-full inline-block" onClick={closeNavigation}
+              >
+                Blogs
+              </a>
+            </li>
           </ul>
-          <CTA
-            href="https://wa.me/919600045168"
-            className="text-xs lg:text-sm inline-block w-fit text-center whitespace-nowrap mt-10"
-          >
-            Contact Us
-          </CTA>
+          <CTA {...CTAProps}/>
         </div>
       </div>
     </>

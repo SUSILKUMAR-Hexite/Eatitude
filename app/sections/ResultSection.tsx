@@ -1,25 +1,27 @@
-import { googleFormLink } from "@/page";
-import { CTA, MixedWords, Section } from "@components";
+import { BlockRenderer } from "@/utils/BlockRenderer";
+import { classMap, componentMap, tagMap } from "@/pageUtils";
+import { GroupedEditorBlock } from "@/utils/types";
+import { Section } from "@components";
 
-export const ResultSection = () => {
+const extendedClassMap = {
+  ...classMap,
+  descriptionItalic:
+    "text-sm md:text-base lg:text-lg text-center font-medium italic max-w-3xl my-5",
+    descriptionContainer: 'max-w-[600px]',
+    description: 'text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base'
+};
+
+const extendedTagMap = {
+  ...tagMap,
+  title: 'h2',
+  titleCnt: 'h2',
+}
+
+export const ResultSection = ({ blocks }: { blocks: GroupedEditorBlock[] }) => {
   return (
     <Section>
-    <div className="light-ray"/>
-      <MixedWords
-        className="text-center font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10"
-        tag="h2"
-      >
-        7th <span className="gradient-bold">M</span> - Leading to "
-        <span className="gradient-bold">Money</span>"
-      </MixedWords>
-      <p className="text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base max-w-[600px]">
-        Because every idea deserves to make money, our strategies help your
-        business grow with measurable results.
-      </p>
-      <p className="text-sm md:text-base lg:text-lg text-center font-medium italic max-w-3xl my-5">
-        Get it right the first time. Save Time, Save Money!!!
-      </p>
-      <CTA href={googleFormLink}>Book a Call Now!</CTA>
+      <div className="light-ray" />
+      <BlockRenderer classMap={extendedClassMap} componentMap={componentMap} tagMap={extendedTagMap} blocks={blocks} />
     </Section>
   );
 };

@@ -1,5 +1,9 @@
-import { googleFormLink } from "@/page";
-import { Card, CTA, MixedWords, SectionLeading, Section } from "@components";
+import { BlockRenderer } from "@/utils/BlockRenderer";
+import { classMap, componentMap } from "@/pageUtils";
+import { fetchQueryData } from "@/utils/fetchQueryData";
+import { GroupedEditorBlock } from "@/utils/types";
+import { Card, Section, MixedWords } from "@components";
+import { JSX } from "react";
 
 const careersCoverSVG = `<svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M33.4068 12.2149V20.1319H46.337V11.9873C46.9919 11.7831 47.5919 11.4328 48.0917 10.9628C48.5914 10.4929 48.9778 9.91545 49.2217 9.27425C49.6486 8.14376 49.6092 6.89004 49.1123 5.78856C48.6153 4.68707 47.7014 3.82792 46.5714 3.39985C45.9281 3.16112 45.2389 3.07165 44.556 3.13822C44.2934 2.49697 43.9016 1.9166 43.4051 1.43321C42.9086 0.949832 42.318 0.573775 41.6699 0.328434C40.5308 -0.100145 39.2757 -0.104854 38.1334 0.315166C36.9912 0.735186 36.0381 1.55193 35.448 2.61633C33.3454 2.50732 31.3178 3.72962 30.537 5.8063C30.0701 7.03684 30.11 8.40227 30.6479 9.60348C31.1858 10.8047 32.1778 11.7437 33.4068 12.2149ZM47.6833 71.8446H14.252V80H65.7466V71.8446H47.6833ZM37.6896 28.9782L40.5566 32.1137L43.5258 29.2289C41.5898 28.9951 39.6386 28.9113 37.6896 28.9782Z" fill="#181A1B"/>
@@ -7,146 +11,112 @@ const careersCoverSVG = `<svg width="100%" height="100%" viewBox="0 0 80 80" fil
 <path d="M28.6143 53.8453L28.5966 58.4783H30.0887L32.0673 55.1807C30.9018 54.7742 29.7501 54.3288 28.6143 53.8453ZM21.0816 51.988C20.9862 52.4281 21.0543 52.8996 21.1974 53.3221C21.3568 53.7417 21.6076 54.1015 21.8801 54.419C22.1758 54.731 22.4606 54.9586 22.6732 55.1957C22.9116 55.4314 23.097 55.6931 23.225 55.9479C23.3395 56.2041 23.3804 56.4643 23.2537 56.7532C23.1392 57.0475 22.8817 57.3214 22.5819 57.5681C22.9996 57.5335 23.391 57.3497 23.6843 57.0503C24.0058 56.73 24.1367 56.17 24.0208 55.7135C23.8287 54.8005 23.101 54.1805 22.6704 53.7118C22.218 53.228 21.9237 52.6843 21.9046 52.0752C21.8896 51.4634 22.1635 50.7807 22.5819 50.1321C21.876 50.4469 21.2601 51.1009 21.0816 51.988ZM25.0319 54.5035C24.9665 54.7992 25.0142 55.1167 25.1096 55.4015C25.2186 55.6849 25.3876 55.9302 25.5715 56.1427C25.7718 56.3567 25.964 56.512 26.1084 56.6701C26.2706 56.8295 26.3946 57.008 26.4818 57.1811C26.5249 57.2642 26.549 57.3559 26.5523 57.4494C26.5556 57.543 26.538 57.6361 26.5009 57.7221C26.4246 57.921 26.2501 58.1077 26.0471 58.2739C26.3294 58.2489 26.5936 58.1243 26.7925 57.9224C26.9008 57.8012 26.9781 57.6556 27.0177 57.498C27.0573 57.3404 27.0581 57.1755 27.02 57.0176C26.8906 56.4003 26.3973 55.9792 26.1071 55.6631C25.7991 55.3361 25.6002 54.9681 25.5892 54.5566C25.5783 54.1396 25.7623 53.6763 26.0485 53.2376C25.7908 53.3528 25.5642 53.5277 25.3874 53.7478C25.2107 53.968 25.0888 54.227 25.0319 54.5035Z" fill="currentColor"/>
 </svg>`;
 
-const chefHatSVG = `<svg width="100%" height="100%" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M17.5082 12.5016C14.635 12.4997 11.8488 13.4877 9.61867 15.2993C7.38853 17.1109 5.85056 19.6355 5.26361 22.4481C4.67667 25.2607 5.07659 28.1897 6.39607 30.742C7.71555 33.2944 9.87402 35.3142 12.5082 36.4616V43.1266H47.5082V36.4616C50.2864 35.2492 52.5296 33.0688 53.8202 30.326C55.1109 27.5832 55.3611 24.465 54.5244 21.5515C53.6876 18.638 51.8209 16.1278 49.2715 14.4878C46.7222 12.8479 43.6639 12.19 40.6657 12.6366C39.9097 10.4099 38.4752 8.47591 36.5637 7.10623C34.6522 5.73656 32.3597 5 30.0082 5C27.6566 5 25.3641 5.73656 23.4527 7.10623C21.5412 8.47591 20.1067 10.4099 19.3507 12.6366C18.7407 12.5466 18.1248 12.5015 17.5082 12.5016ZM47.5032 46.8766H12.5132C12.5382 50.3691 12.7157 52.2816 13.9732 53.5366C15.4382 55.0016 17.7932 55.0016 22.5082 55.0016H37.5082C42.2232 55.0016 44.5782 55.0016 46.0432 53.5366C47.3007 52.2816 47.4782 50.3691 47.5032 46.8766Z" fill="currentColor"/>
-</svg>`;
+const CAREERS_QUERY = `query indexPageData {
+   acfOptionsCareers {
+    careers {
+      career {
+        careerDescription
+        careerIcon
+        careerTitle
+      }
+    }
+  }
+}`;
 
-const kitchenPorterSVG = `<svg width="100%" height="100%" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M38.3761 9.8768C41.1035 9.8768 43.3145 7.6658 43.3145 4.9384C43.3145 2.211 41.1035 0 38.3761 0C35.6487 0 33.4377 2.211 33.4377 4.9384C33.4377 7.6658 35.6487 9.8768 38.3761 9.8768Z" fill="currentColor"/>
-<path d="M43.7867 35.3314H39.416C39.259 35.3314 39.1071 35.3097 38.9613 35.2729V57.1406C38.9613 58.7197 40.2415 59.9999 41.8207 59.9999C43.3998 59.9999 44.6801 58.7198 44.6801 57.1406V35.1021C44.4064 35.2528 44.0991 35.3317 43.7867 35.3314Z" fill="currentColor"/>
-<path d="M50.391 17.0615C50.3755 13.9678 47.846 11.4509 44.7523 11.4509H32.8455C31.1343 11.4509 29.5364 12.2145 28.4614 13.5459L24.1847 18.8425H20.2482C20.3466 18.7647 20.4262 18.6656 20.4809 18.5526C20.5356 18.4396 20.5639 18.3157 20.5639 18.1901V17.5999C23.1897 17.1532 25.0089 16.1865 25.0089 15.0653C25.0089 14.9981 25.0006 14.9316 24.9856 14.8658C24.9564 14.7369 24.7389 14.64 24.4793 14.64H10.0991C9.8405 14.64 9.62253 14.7367 9.593 14.8652C9.57746 14.9308 9.56944 14.9979 9.56909 15.0653C9.56909 16.1862 11.3884 17.153 14.0141 17.5999V18.1901C14.0141 18.4112 14.1019 18.6231 14.2582 18.7794C14.4145 18.9357 14.6264 19.0235 14.8475 19.0235H15.4816C14.6175 19.3811 14.0093 20.2318 14.0093 21.2252C14.0093 22.5412 15.0761 23.608 16.3921 23.608H25.3234C26.0435 23.608 26.725 23.2823 27.1773 22.722L32.0071 16.7403L32.0082 57.1406C32.0082 58.7197 33.2883 60 34.8675 60C36.4466 60 37.7269 58.7198 37.7269 57.1406L37.7296 30.2226C36.0614 29.88 34.5485 28.5073 34.3314 26.7235C34.073 24.6008 35.6705 22.6619 37.7296 22.2408V21.7277C37.7296 20.7839 38.4365 19.9896 39.3741 19.8802L43.5714 19.3703C43.9347 19.328 44.3024 19.394 44.6283 19.56V17.0778C44.6303 16.9469 44.6837 16.822 44.7769 16.7301C44.8702 16.6382 44.9958 16.5867 45.1268 16.5867C45.2577 16.5867 45.3834 16.6381 45.4767 16.73C45.57 16.8218 45.6234 16.9467 45.6255 17.0776V27.6107L48.3362 27.4191C49.5366 27.2731 50.4371 26.251 50.4311 25.0419L50.391 17.0615Z" fill="currentColor"/>
-<path d="M36.0109 26.5192C36.1227 27.4376 36.9171 28.1688 37.7295 28.4675V23.996C36.7137 24.3681 35.8746 25.3991 36.0109 26.5192ZM17.9745 5.92124C18.0591 5.79023 18.104 5.63759 18.1039 5.48167C18.1039 5.26554 18.018 5.05826 17.8652 4.90543C17.7124 4.75261 17.5051 4.66675 17.289 4.66675C17.0729 4.66675 16.8656 4.75261 16.7127 4.90543C16.5599 5.05826 16.4741 5.26554 16.4741 5.48167C16.4741 5.64374 16.522 5.79421 16.6034 5.92124C12.9509 6.25265 10.0549 9.20425 9.81254 12.8819C9.80832 12.946 9.8173 13.0102 9.83891 13.0706C9.86051 13.1311 9.8943 13.1864 9.93816 13.2333C9.98198 13.2802 10.035 13.3177 10.0938 13.3433C10.1527 13.3689 10.2162 13.3822 10.2805 13.3822H24.2976C24.3618 13.3822 24.4254 13.369 24.4843 13.3434C24.5432 13.3179 24.5962 13.2805 24.6401 13.2336C24.6839 13.1867 24.7177 13.1313 24.7393 13.0708C24.7609 13.0103 24.7698 12.946 24.7655 12.8819C24.523 9.20448 21.627 6.25265 17.9745 5.92124Z" fill="currentColor"/>
-</svg>`;
-
-interface careerDataType {
-  id: string;
-  icon: string;
-  title: string;
-  subtitle: string;
-}
-
-const CareerCard = ({ careerData }: { careerData: careerDataType }) => {
-  const { title, subtitle, icon } = careerData;
-
+const CareerBadge = () => {
   return (
-    <li className="w-full">
-      <Card className="p-5 md:p-6 lg:p-8 rounded-2xl">
-        <div className="flex gap-4 mb-1 md:mb-2 lg:mb-3 items-center">
-          <div
-            className="w-6 h-6 md:w-8 md:h-8" style={{color: '#E96F24'}}
-            dangerouslySetInnerHTML={{ __html: icon }}
-          />
-          <MixedWords
-            className="font-bold text-sm md:text-base lg:text-lg leading-6 flex-1"
-            tag="h4"
-          >
-            <span className="gradient-bold" dangerouslySetInnerHTML={{__html: title}}/>
-          </MixedWords>
-        </div>
-        <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
-          {subtitle}
-        </p>
-      </Card>
-    </li>
+    <div className="careers-badge relative">
+      <div
+        className="p-4 w-fit h-fit bg-linear-to-b from-[#e5a178] to-[#a7653d]"
+        style={{
+          color: "#181A1B",
+          borderRadius: "50%",
+          boxShadow:
+            "rgba(0, 0, 0, 0.25) 0px 10px 20px, inset 0px 0px 4px rgba(0,0,0,.25)",
+        }}
+      >
+        <div
+          className="w-8 h-8 md:w-10 md:h-10"
+          dangerouslySetInnerHTML={{ __html: careersCoverSVG }}
+        />
+      </div>
+    </div>
   );
 };
 
-export const CareersSection = () => {
-  const careersData: careerDataType[] = [
-    {
-      id: "dfgdfgdfg1",
-      icon: chefHatSVG,
-      title: "Executive Chef",
-      subtitle: "Lead with vision. Create menus that define brands.",
-    },
-    {
-      id: "dfgdfgdfg2",
-      icon: chefHatSVG,
-      title: "Head Chef <br/>(Chef de Cuisine)",
-      subtitle: "Bring creative control to the kitchen.",
-    },
-    {
-      id: "dfgdfgdfg3",
-      icon: chefHatSVG,
-      title: "Sous Chef",
-      subtitle: "The backbone of every great kitchen.",
-    },
-    {
-      id: "dfgdfgdfg4",
-      icon: chefHatSVG,
-      title: "Chef de Partie <br/> (Line Chef / Station Chef)",
-      subtitle: "Own your station. Master your craft.",
-    },
-    {
-      id: "dfgdfgdfg5",
-      icon: chefHatSVG,
-      title: "Commis Chef",
-      subtitle: "Learn, grow, and rise through the ranks.",
-    },
-    {
-      id: "dfgdfgdfg6",
-      icon: kitchenPorterSVG,
-      title: "Kitchen Porter <br/>/ Kitchen Assistant",
-      subtitle: "Every great service begins with support.",
-    },
-  ];
+const CareerCards = async () => {
+  const data = await fetchQueryData(CAREERS_QUERY);
 
+  if (!data) return null;
+
+  const { career: careers } = data?.acfOptionsCareers?.careers;
+
+  if (!careers) return null;
+
+  return (
+    <ul className="my-4 w-full lg:my-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(350px,0.6fr))] gap-4 justify-center">
+      {careers.map((career: any, index: number) => {
+        const { careerTitle, careerDescription, careerIcon } = career;
+
+        const careerTitleProps = {
+          attributes: {
+            content: `<em>${careerTitle}</em>`,
+          },
+          className:
+            "font-bold text-sm md:text-base lg:text-lg leading-6 flex-1",
+          tag: "h4" as keyof JSX.IntrinsicElements,
+        };
+
+        return (
+          <li className="w-full" key={`career-card-${index}`}>
+            <Card className="p-5 md:p-6 lg:p-8 rounded-2xl">
+              <div className="flex gap-4 mb-1 md:mb-2 lg:mb-3 items-center">
+                <div
+                  className="w-6 h-6 md:w-8 md:h-8"
+                  style={{ color: "#E96F24" }}
+                  dangerouslySetInnerHTML={{ __html: careerIcon }}
+                />
+                <MixedWords {...careerTitleProps} />
+              </div>
+              <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
+                {careerDescription}
+              </p>
+            </Card>
+          </li>
+        );
+      })}
+    </ul>
+  );
+};
+
+const extendedClassMap = {
+  ...classMap,
+  careersTertiaryWrapper: "flex gap-4 md:gap-6 flex-col md:flex-row",
+  careersTertiaryContainer: "flex-1 flex flex-col gap-4 max-w-3xl",
+  description: "leading-6 md:leading-8 text-xs md:text-sm lg:text-base",
+  descriptionCnt: "leading-6 md:leading-8 text-xs md:text-sm lg:text-base",
+};
+
+const extendedComponentMap = {
+  ...componentMap,
+  careersBadge: CareerBadge,
+  careersBody: CareerCards,
+};
+
+export const CareersSection = ({
+  blocks,
+}: {
+  blocks: GroupedEditorBlock[];
+}) => {
   return (
     <Section id="careers-section" className="relative max-w-5xl my-6">
       <div className="bubble orange top-left opacity-30" />
       <div className="bubble gray bottom-right opacity-30" />
-      <SectionLeading title={"Careers"} />
-      <div className="flex gap-4 md:gap-6 flex-col md:flex-row">
-        <div className="careers-badge relative">
-          <div
-            className="p-4 w-fit h-fit bg-linear-to-b from-[#e5a178] to-[#a7653d]"
-            style={{
-              color: "#181A1B",
-              borderRadius: "50%",
-              boxShadow:
-                "rgba(0, 0, 0, 0.25) 0px 10px 20px, inset 0px 0px 4px rgba(0,0,0,.25)",
-            }}
-          >
-            <div
-              className="w-8 h-8 md:w-10 md:h-10"
-              dangerouslySetInnerHTML={{ __html: careersCoverSVG }}
-            />
-          </div>
-        </div>
-        <div className="flex-1 flex flex-col gap-4 max-w-3xl">
-          <MixedWords
-            className="leading-6 md:leading-8 text-xs md:text-sm lg:text-base md:max-w-3xl"
-            tag="p"
-          >
-            Build Your Culinary Journey with the Best in the Industry
-          </MixedWords>
-          <MixedWords
-            className="leading-6 md:leading-8 text-xs md:text-sm lg:text-base md:max-w-3xl"
-            tag="p"
-          >
-            Behind every great restaurant is a great team, and we’re always
-            looking for passionate culinary professionals to join our{" "}
-            <span className="highlight">
-              growing network of chefs and kitchen experts.
-            </span>
-          </MixedWords>
-          <MixedWords
-            className="leading-6 md:leading-8 text-xs md:text-sm lg:text-base md:max-w-3xl"
-            tag="p"
-          >
-            At Eatitude, we collaborate with restaurants, cafés, and hospitality
-            brands across India and abroad, offering talented individuals the
-            chance to learn, innovate, and grow alongside some of the industry’s
-            finest mentors.
-          </MixedWords>
-        </div>
-      </div>
-      <ul className="my-4 w-full lg:my-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(350px,0.6fr))] gap-4 justify-center">
-        {careersData.map((careerData: careerDataType) => (
-          <CareerCard careerData={careerData} key={careerData.id}/>
-        ))}
-      </ul>
-      <CTA href={googleFormLink}>Apply Now</CTA>
+      <BlockRenderer
+        classMap={extendedClassMap}
+        componentMap={extendedComponentMap}
+        blocks={blocks}
+      />
     </Section>
   );
 };
