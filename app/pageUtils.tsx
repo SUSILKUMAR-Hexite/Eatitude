@@ -1,10 +1,8 @@
-import { SectionLeading } from "./components/SectionLeading"
 import { MixedWords } from "./components/MixedWords"
 import { CTA } from "./components/CTA"
 import { ClassMapType } from "./utils/types"
 
 export const componentMap = {
-  // leading: SectionLeading,
   fancyCTA: CTA,
   titleCnt: MixedWords,
   descriptionCnt: MixedWords,

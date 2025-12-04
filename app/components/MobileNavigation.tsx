@@ -46,18 +46,18 @@ export const MobileNavigation = () => {
         <div className="mt-10 flex flex-col">
           <ul className="flex flex-col gap-6">
             <li className="relative">
-              <a href="#hero-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
+              <a href="/#hero-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
                 Home
               </a>
             </li>
             <li className="relative">
-              <a href="#our-story-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
+              <a href="/#our-story-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
                 Our Story
               </a>
             </li>
             <li className="relative">
               <a
-                href="#our-services-section"
+                href="/#our-services-section"
                 className="pl-4 w-full inline-block" onClick={closeNavigation}
               >
                 Our Services
@@ -65,10 +65,18 @@ export const MobileNavigation = () => {
             </li>
             <li className="relative">
               <a
-                href="#testimonials-section"
+                href="/#testimonials-section"
                 className="pl-4 w-full inline-block" onClick={closeNavigation}
               >
                 Testimonials
+              </a>
+            </li>
+            <li className="relative">
+              <a
+                href="/blogs"
+                className="pl-4 w-full inline-block" onClick={closeNavigation}
+              >
+                Blogs
               </a>
             </li>
           </ul>

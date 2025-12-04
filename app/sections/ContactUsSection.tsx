@@ -6,8 +6,8 @@ import { ContactForm } from "@/components/ContactForm";
 
 const extendedClassMap = {
   ...classMap,
-  fancyCTA: "leading-6 text-center inline-block",
-  description: 'text-sm md:text-base lg:text-lg text-center font-extralight'
+  fancyCTA: "leading-6 text-center inline-block text-pretty",
+  description: 'text-sm md:text-base lg:text-lg text-center font-extralight my-4 md:my-6'
 };
 
 export const ContactUsSection = ({
@@ -20,15 +20,15 @@ export const ContactUsSection = ({
       <div className="bubble orange top-right opacity-50" />
       <div className="bubble gray bottom-left opacity-50" />
       <div className="flex">
-        {/* <div className="flex-col">
+        <div className="flex-col">
           <BlockRenderer
             blocks={blocks}
             classMap={extendedClassMap}
             tagMap={tagMap}
             componentMap={componentMap}
           />
-        </div> */}
-        <ContactForm/>
+        </div>
+        {/* <ContactForm/> */}
       </div>
     </Section>
   );

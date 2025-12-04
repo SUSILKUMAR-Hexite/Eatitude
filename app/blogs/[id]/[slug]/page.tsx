@@ -1,12 +1,17 @@
+import { MixedWords } from "@/components";
 import { fetchQueryData } from "@/utils/fetchQueryData";
 import groupByParent from "@/utils/groupByParent";
+import { JSX } from "react";
+import { FeaturedImage } from "./components/FeaturedImage";
+import { BlogInfoStrip } from "./components/BlogInfoStrip";
+import { BlockRenderer } from "@/utils/BlockRenderer";
+import { classMap, componentMap, tagMap } from "./pageUtils";
 
 const QUERY: string = `query getPostData($id: ID!) {
   post(id: $id, idType: DATABASE_ID) {
     id
     dateGmt
     slug
-    content
     featuredImage {
         node {
           title
@@ -32,6 +37,12 @@ const QUERY: string = `query getPostData($id: ID!) {
       clientId
       type
       parentClientId
+      ... on CoreQuote {
+        anchor
+        attributes {
+          anchor
+        }
+      }
       ... on CoreParagraph {
         anchor
         attributes {
@@ -80,23 +91,45 @@ export default async function Blog({ params }: any) {
 
   const blocks = groupByParent(post?.editorBlocks ?? []);
 
-  const {innerBlocks} = blocks[0] || {};
+  const postedOn = post.dateGmt;
 
-  const {title, metaDesc} = post.seo;
+  const { title: blogTitle, metaDesc, readingTime } = post.seo;
+
+  const metaDescProps = {
+    attributes: {
+      content: metaDesc,
+    },
+    className: "blog-text font-light text-left italic text-pretty",
+    tag: "p" as keyof JSX.IntrinsicElements,
+  };
+
+  const blogInfoStripData = {
+    postedOn, readingTime
+  }
+
+  const featuredImageData = {
+    ...post?.featuredImage?.node,
+    blogTitle,
+    categories: post?.categories?.edges,
+  };
 
   return (
     <main className="flex justify-center overflow-hidden min-w-[300px] flex-1">
-      <div className="w-full max-w-7xl px-6 md:px-10 py-5 flex flex-col gap-4 mt-4 items-center">
-        <div className="light-ray"></div>
-        <div className="flex flex-col gap-3 md:gap-5 items-center w-full">
-          <h1 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10">
-            {title}
-          </h1>
-          <h2 className="text-sm md:text-base lg:text-lg font-extralight text-center">
-            {metaDesc}
-          </h2>
-          <div dangerouslySetInnerHTML={{__html: post.content}}/>
+      <div className="w-full max-w-5xl px-6 md:px-10 flex flex-col gap-4 items-center">
+        <div className="flex flex-col gap-3 md:gap-5 items-center w-full mt-10 mb-5 blog-body">
+          <FeaturedImage {...featuredImageData} />
+          <BlogInfoStrip {...blogInfoStripData}/>
+          <MixedWords {...metaDescProps} />
+          <div className="flex flex-col gap-2 md:gap-4 mt-2">
+            <BlockRenderer
+              classMap={classMap}
+              componentMap={componentMap}
+              blocks={blocks}
+              tagMap={tagMap}
+            />
+          </div>
         </div>
+        <div></div>
       </div>
     </main>
   );

@@ -33,22 +33,22 @@ export const Header = () => {
         <div className="flex-1">
           <ul className="gap-4 justify-center flex-wrap hidden md:flex header-links">
             <li className="px-2 text-xs lg:text-sm">
-              <a className="tracking-wider highlight" href="#hero-section">
+              <a className="tracking-wider highlight" href="/#hero-section">
                 Home
               </a>
             </li>
             <li className="px-2 text-xs lg:text-sm">
-              <a className="tracking-wider highlight" href="#our-story-section">
+              <a className="tracking-wider highlight" href="/#our-story-section">
                 Our Story
               </a>
             </li>
             <li className="px-2 text-xs lg:text-sm">
-              <a className="tracking-wider highlight" href="#our-services-section">
+              <a className="tracking-wider highlight" href="/#our-services-section">
                 Our Services
               </a>
             </li>
             <li className="px-2 text-xs lg:text-sm">
-              <a className="tracking-wider highlight" href="#testimonials-section">
+              <a className="tracking-wider highlight" href="/#testimonials-section">
                 Testimonials
               </a>
             </li>

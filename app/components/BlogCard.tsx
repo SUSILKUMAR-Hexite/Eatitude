@@ -27,7 +27,7 @@ export const BlogCard = ({ blogInfo }: { blogInfo: any }) => {
     attributes: {
       content: `<em>${title}</em>`,
     },
-    className: "font-semibold text-sm md:text-base leading-6",
+    className: "font-bold text-sm md:text-base leading-6",
     tag: "h4" as keyof JSX.IntrinsicElements,
   };
 
