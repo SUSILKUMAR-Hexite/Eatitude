@@ -131,7 +131,7 @@ export const Footer = () => {
             </div>
             <div className="footer-group w-[200px] min-w-[200px] flex-1">
               <h6 className="font-medium mb-4 secondary text-lg">
-                Contact Info
+                Contact
               </h6>
               <ul className="flex flex-col gap-2">
                 <li className="font-light text-sm md:text-base pl-6">
