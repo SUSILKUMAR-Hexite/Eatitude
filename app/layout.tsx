@@ -22,8 +22,8 @@ export const metadata: Metadata = {
   title: "Eatitude | Leading Food and Beverage Consultants in India",
   description: "Leading Food and Beverage Consultant in India",
   alternates: {
-    canonical: process.env.SITE_URL || ''
-  }
+    canonical: process.env.SITE_URL || "",
+  },
 };
 
 const GTM_ID = "GTM-M94BPDVR";
@@ -68,6 +68,10 @@ export default function RootLayout({
           {children}
           <Footer />
         </div>
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
