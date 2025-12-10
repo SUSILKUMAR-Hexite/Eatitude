@@ -102,7 +102,7 @@ export const ContactForm = () => {
       const result = await sendFormData(formData, { token });
 
       if (result) {
-        // router.push('/thank-you');
+        router.push('/thank-you');
       }
     } catch {
       console.log("Something went wrong");
