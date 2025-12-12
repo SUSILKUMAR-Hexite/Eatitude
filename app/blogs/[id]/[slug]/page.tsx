@@ -6,6 +6,38 @@ import { FeaturedImage } from "./components/FeaturedImage";
 import { BlogInfoStrip } from "./components/BlogInfoStrip";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap, tagMap } from "./pageUtils";
+import { Metadata } from "next";
+
+export async function generateMetadata(props: {
+  params: Promise<{ id: string; slug: string }>;
+}): Promise<Metadata> {
+  const params = await props.params;
+  const id = Number(params.id);
+
+  let postData: any = null;
+
+  try {
+    const data = await fetchQueryData(QUERY, { id });
+    postData = data?.post ?? null;
+  } catch (error) {
+    console.log(error);
+  }
+
+  const seoTitle = postData?.seo?.title ?? postData?.title ?? undefined;
+  const seoMetaDesc =
+    postData?.seo?.metaDesc ?? postData?.seo?.metaDescription ?? undefined;
+
+  const canonical = `${process.env.SITE_URL}/blogs/${params.id}/${params.slug}`;
+
+  return {
+    title: seoTitle ? `Eatitude | ${seoTitle}` : "Eatitude | Blog",
+    description:
+      seoMetaDesc ?? "Fresh Insights, Tasty Trends - Explore Our Blog!",
+    alternates: {
+      canonical,
+    },
+  };
+}
 
 const QUERY: string = `query getPostData($id: ID!) {
   post(id: $id, idType: DATABASE_ID) {
@@ -104,8 +136,9 @@ export default async function Blog({ params }: any) {
   };
 
   const blogInfoStripData = {
-    postedOn, readingTime
-  }
+    postedOn,
+    readingTime,
+  };
 
   const featuredImageData = {
     ...post?.featuredImage?.node,
@@ -118,7 +151,7 @@ export default async function Blog({ params }: any) {
       <div className="w-full max-w-5xl px-6 md:px-10 flex flex-col gap-4 items-center">
         <div className="flex flex-col gap-3 md:gap-5 items-center w-full mt-10 mb-5 blog-body">
           <FeaturedImage {...featuredImageData} />
-          <BlogInfoStrip {...blogInfoStripData}/>
+          <BlogInfoStrip {...blogInfoStripData} />
           <MixedWords {...metaDescProps} />
           <div className="flex flex-col gap-2 md:gap-4 mt-2">
             <BlockRenderer

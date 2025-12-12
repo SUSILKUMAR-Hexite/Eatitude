@@ -3,13 +3,14 @@
 import { CTA } from "@components";
 
 import { useState } from "react";
+import { LinkType } from "./NavLinksClient";
 
 const hamburgerIcon = `
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" width="100%" height="100%" viewBox="0 0 24 24"><g stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20 7H4M20 12H4M20 17H4"/></g></svg>`;
 
 const closeIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="100%" height="100%"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 18-6-6m0 0L6 6m6 6 6-6m-6 6-6 6"/></svg>`;
 
-export const MobileNavigation = () => {
+export const MobileNavigation = ({links}: {links: LinkType[]}) => {
   const [isNavClosed, setIsNavClosed] = useState(true);
 
   const toggleNavigation = () => setIsNavClosed((prevState) => !prevState);
@@ -45,40 +46,17 @@ export const MobileNavigation = () => {
         />
         <div className="mt-10 flex flex-col">
           <ul className="flex flex-col gap-6">
-            <li className="relative">
-              <a href="/#hero-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
-                Home
+            {
+              links.map(({url, name}, index: number) => 
+              (
+                <li className="relative" key={`header-mobile-nav-link-${index}`}>
+                  <a href={url} className="pl-4 w-full inline-block" onClick={closeNavigation}>
+                {name}
               </a>
-            </li>
-            <li className="relative">
-              <a href="/#our-story-section" className="pl-4 w-full inline-block" onClick={closeNavigation}>
-                Our Story
-              </a>
-            </li>
-            <li className="relative">
-              <a
-                href="/#our-services-section"
-                className="pl-4 w-full inline-block" onClick={closeNavigation}
-              >
-                Our Services
-              </a>
-            </li>
-            <li className="relative">
-              <a
-                href="/#testimonials-section"
-                className="pl-4 w-full inline-block" onClick={closeNavigation}
-              >
-                Testimonials
-              </a>
-            </li>
-            <li className="relative">
-              <a
-                href="/blogs"
-                className="pl-4 w-full inline-block" onClick={closeNavigation}
-              >
-                Blogs
-              </a>
-            </li>
+                </li>
+              )
+              )
+            }
           </ul>
           <CTA {...CTAProps}/>
         </div>

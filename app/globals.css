@@ -56,8 +56,34 @@ body {
 .header-links {
   li {
     opacity: 0.8;
+    position: relative;
 
-    &:hover {
+    &.active {
+      a::before {
+        width: 100%;
+        opacity: 1;
+      }
+    }
+
+    a::before {
+      content: "";
+      width: 0%;
+      height: 1px;
+      border: 1px solid #ee8f54;
+      position: absolute;
+      top: 100%;
+      opacity: 0;
+      mask-image: linear-gradient(to right, #000 60%, transparent);
+    }
+
+    a:hover {
+      &::before {
+        animation: footer-link-anim 0.3s cubic-bezier(0.23, 1, 0.32, 1.2)
+          forwards;
+      }
+    }
+
+    &:has(a:hover) {
       opacity: 1;
     }
   }
@@ -79,10 +105,38 @@ body {
     left: 2px;
   }
 
+  & .links-group {
+    li {
+      position: relative;
+      width: fit-content;
+
+      a{
+        &::before {
+          content: "";
+          width: 0%;
+          height: 1px;
+          border: 1px solid #ee8f54;
+          position: absolute;
+          bottom: 0;
+          opacity: 0;
+          mask-image: linear-gradient(to right, #000 60%, transparent);
+        }
+  
+        &:hover {
+          &::before {
+            animation: footer-link-anim 0.3s cubic-bezier(0.23, 1, 0.32, 1.2)
+              forwards;
+          }
+        }
+      }
+
+    }
+  }
+
   li {
     opacity: 0.8;
 
-    &:hover {
+    &:has(a:hover) {
       opacity: 1;
     }
   }
@@ -101,6 +155,16 @@ body {
       left: 50%;
       transform: translate(-50%, -50%) skewX(-10deg);
     }
+  }
+}
+
+@keyframes footer-link-anim {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    width: 100%;
+    opacity: 1;
   }
 }
 
@@ -833,7 +897,7 @@ div:has(> .no-scrollbar) {
     }
 
     &::after {
-      @apply text-xl md:text-2xl font-extrabold bg-linear-to-b from-[#737373] to-[#d9d9d9] bg-clip-text text-transparent opacity-40;
+      @apply text-xl md:text-2xl font-extrabold bg-linear-to-b from-[#737373] to-[#d9d9d9] bg-clip-text text-transparent opacity-90;
       content: attr(data-field-num);
       color: var(--textColor);
       z-index: -1;
@@ -860,11 +924,11 @@ div:has(> .no-scrollbar) {
       }
     }
 
-    textarea{
-      @apply min-h-[120px]
+    textarea {
+      @apply min-h-[120px];
     }
 
-    select{
+    select {
       @apply px-3 py-1.5 mt-1 bg-[#1d1d1d] rounded-sm text-sm w-full;
       border: 1px solid #383838;
 
@@ -873,7 +937,7 @@ div:has(> .no-scrollbar) {
         box-shadow: inset 0px 0px 10px rgba(0, 0, 0, 0.25);
       }
 
-      & option:checked{
+      & option:checked {
         @apply bg-[#E96F24] text-[#181A1B] font-medium;
       }
     }

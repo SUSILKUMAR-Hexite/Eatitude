@@ -2,14 +2,26 @@ import Image from "next/image";
 import { CTA } from "@components";
 import { MobileNavigation } from "./MobileNavigation";
 import Link from "next/link";
+import clsx from "clsx";
+import { NavLinksClient } from "./NavLinksClient";
+
+const links = [
+  {url: '/', name: 'Home'},
+  {url: '/#our-story-section', name: 'Our Story'},
+  {url: '/#our-services-section', name: 'Our Services'},
+  // {url: '/#testimonials-section', name: 'Testimonials'},
+  {url: '/blogs', name: 'Blogs'}
+]
 
 export const Header = () => {
+  
   const CTAProps = {
     attributes: {
       content: '<a href="https://wa.me/919600045168"><span>Contact Us</span></a>'
     },
     className: 'text-xs lg:text-sm hidden md:inline-block text-center whitespace-nowrap'
   }
+
   return (
     <header
       className="w-full bg-linear-to-b header from-[#e5a178] to-[#a7653d] rounded-b-2xl"
@@ -31,38 +43,12 @@ export const Header = () => {
           </Link>
         </div>
         <div className="flex-1">
-          <ul className="gap-4 justify-center flex-wrap hidden md:flex header-links">
-            <li className="px-2 text-xs lg:text-sm">
-              <a className="tracking-wider highlight" href="/#hero-section">
-                Home
-              </a>
-            </li>
-            <li className="px-2 text-xs lg:text-sm">
-              <a className="tracking-wider highlight" href="/#our-story-section">
-                Our Story
-              </a>
-            </li>
-            <li className="px-2 text-xs lg:text-sm">
-              <a className="tracking-wider highlight" href="/#our-services-section">
-                Our Services
-              </a>
-            </li>
-            <li className="px-2 text-xs lg:text-sm">
-              <a className="tracking-wider highlight" href="/#testimonials-section">
-                Testimonials
-              </a>
-            </li>
-            <li className="px-2 text-xs lg:text-sm">
-              <Link className="tracking-wider highlight" href="/blogs">
-                Blogs
-              </Link>
-            </li>
-          </ul>
+          <NavLinksClient links={links}/>
         </div>
         <div className="w-fit ml-auto">
           <CTA {...CTAProps}/>
         </div>
-        <MobileNavigation/>
+        <MobileNavigation links={links}/>
       </nav>
     </header>
   );

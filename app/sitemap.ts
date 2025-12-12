@@ -1,11 +1,38 @@
 import type { MetadataRoute } from "next";
+import { fetchQueryData } from "./utils/fetchQueryData";
+
+const getAllBlogsQuery = `query indexPageData {
+  posts {
+    edges {
+      node {
+        id
+        slug
+        dateGmt
+      }
+    }
+  }
+}`;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const SITE_URL = process.env.SITE_URL || "https://eatitude.com";
 
-  const routes = [{ url: "/" }];
+  const data = await fetchQueryData(getAllBlogsQuery);
+
+  const blogs = data?.posts?.edges || [];
+
+  const routes = [
+    { url: "/", priority: 1 },
+    { url: "/blogs", priority: 0.8 },
+    ...blogs.map(({ node }: { node: any }) => ({
+      url: `/blogs/${node.id}/${node.slug}`,
+      priority: 0.8,
+      modifiedOn: node.dateGmt ? new Date(node.dateGmt + 'Z') : undefined
+    })),
+  ];
 
   return routes.map((route) => ({
     url: SITE_URL + route.url,
+    priority: route.priority,
+    lastModified: route.modifiedOn
   }));
 }
