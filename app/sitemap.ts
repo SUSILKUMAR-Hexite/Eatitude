@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { fetchQueryData } from "./utils/fetchQueryData";
+import { fetchQueryData } from "@/utils/fetchQueryData";
+import { decodeID } from "@/utils/decodeID";
 
 const getAllBlogsQuery = `query indexPageData {
   posts {
@@ -24,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "/", priority: 1 },
     { url: "/blogs", priority: 0.8 },
     ...blogs.map(({ node }: { node: any }) => ({
-      url: `/blogs/${node.id}/${node.slug}`,
+      url: `/blogs/${decodeID(node.id)}/${node.slug}`,
       priority: 0.8,
       modifiedOn: node.dateGmt ? new Date(node.dateGmt + 'Z') : undefined
     })),
