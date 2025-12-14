@@ -39,6 +39,7 @@ export const Header = () => {
               className="object-contain w-full h-full"
               width={150}
               height={120}
+              loading="eager"
             />
           </Link>
         </div>

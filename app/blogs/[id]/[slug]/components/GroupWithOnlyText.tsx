@@ -23,6 +23,7 @@ const GroupText = ({ attrs }: { attrs: AttrsType }) => {
   const data = {
     attributes: attrs,
     className: classNames,
+    anim: false,
     tag: "p" as keyof JSX.IntrinsicElements,
   };
 

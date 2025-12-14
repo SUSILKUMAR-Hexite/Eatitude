@@ -110,7 +110,7 @@ body {
       position: relative;
       width: fit-content;
 
-      a{
+      a {
         &::before {
           content: "";
           width: 0%;
@@ -121,7 +121,7 @@ body {
           opacity: 0;
           mask-image: linear-gradient(to right, #000 60%, transparent);
         }
-  
+
         &:hover {
           &::before {
             animation: footer-link-anim 0.3s cubic-bezier(0.23, 1, 0.32, 1.2)
@@ -129,7 +129,6 @@ body {
           }
         }
       }
-
     }
   }
 
@@ -260,9 +259,13 @@ body {
   & .highlight {
     @apply relative inline-block z-1 font-bold;
 
+    &.no-anim{
+      --percentage: 100%;
+      --highlight-color: #181a1b;
+    }
+
     color: var(--highlight-color);
     /* font-weight: inherit; */
-    animation: animate-txt var(--transitionDuration) ease var(--delay) forwards;
 
     &::before {
       content: "";
@@ -279,7 +282,6 @@ body {
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) skewX(-10deg);
-      animation: animate-bg var(--transitionDuration) ease-in forwards;
     }
   }
 
@@ -506,7 +508,6 @@ section:has(.light-ray) {
     &::before {
       counter-reset: achievement-counter var(--achievement-stats);
       @apply bg-linear-to-b from-[#E96F24] to-[#E27735];
-      animation: achievement-counter-keyframe 5s ease-in 0.3s forwards;
       inset: 0;
       text-shadow: 0px 0px 10px #e2773560;
     }
@@ -609,6 +610,30 @@ section:has(.light-ray) {
   }
 }
 
+.section-animate {
+  .achievement-body {
+    span::before {
+      animation: achievement-counter-keyframe 5s ease-in 0.3s forwards;
+    }
+  }
+
+  & .marquee ul {
+    animation: scroll-reverse var(--speed) linear infinite;
+  }
+
+  & .marquee.reverse ul {
+    animation: scroll var(--speed) linear infinite;
+  }
+
+  & .highlight {
+    animation: animate-txt var(--transitionDuration) ease var(--delay) forwards;
+
+    &::before {
+      animation: animate-bg var(--transitionDuration) ease-in forwards;
+    }
+  }
+}
+
 .marquee {
   --gap: 16px;
   --blurSpread: 20%;
@@ -626,14 +651,6 @@ section:has(.light-ray) {
   ul {
     gap: var(--gap);
     flex-shrink: 0;
-  }
-
-  &:not(.reverse) ul {
-    animation: scroll var(--speed) linear infinite;
-  }
-
-  &.reverse ul {
-    animation: scroll-reverse var(--speed) linear infinite;
   }
 }
 

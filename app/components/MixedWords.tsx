@@ -6,13 +6,14 @@ import { AttrsType } from "@/utils/types";
 export const MixedWords = ({
   attributes,
   className,
-  tag
+  tag,
+  anim = true,
 }: {
   attributes: AttrsType;
   className?: string;
   tag?: keyof JSX.IntrinsicElements;
+  anim?: boolean;
 }) => {
-
   const html = attributes?.content ?? "";
 
   const Tag: keyof JSX.IntrinsicElements = tag ?? "p";
@@ -25,7 +26,9 @@ export const MixedWords = ({
             return <span className="bold">{domToReact(domNode.children)}</span>;
           case "mark":
             return (
-              <span className="highlight">{domToReact(domNode.children)}</span>
+              <span className={clsx("highlight", { "no-anim": !anim })}>
+                {domToReact(domNode.children)}
+              </span>
             );
           case "em":
             return (
