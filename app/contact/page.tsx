@@ -52,10 +52,9 @@ export default async function Contact() {
           <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
             Contact Us
           </h2>
-          {/* <p className="text-sm md:text-base lg:text-lg text-center font-extralight contact-form-message">
-            You’ve got the passion. We’ve got the plan. Let’s create a business
-            that tastes like success.
-          </p> */}
+          <p className="text-sm md:text-base lg:text-lg text-center font-extralight contact-form-message">
+            Your Business Transformation is Just a Few Steps Away
+          </p>
         </div>
         <div className="flex gap-4 items-center justify-center w-full px-2">
           {/* <div className="w-[300px] h-[300px] min-w-[300px] border"></div> */}

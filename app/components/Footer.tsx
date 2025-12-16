@@ -130,7 +130,7 @@ export const Footer = () => {
                     <a href="#">Terms & Conditions</a>
                   </li>
                   <li className="font-light text-sm md:text-base pl-6">
-                    <a href="#careers-section">Careers</a>
+                    <a href="/#careers-section">Careers</a>
                   </li>
                 </ul>
               </div>
