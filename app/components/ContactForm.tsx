@@ -104,6 +104,9 @@ export const ContactForm = () => {
       if (result) {
         router.push('/thank-you');
       }
+      else {
+        router.push('/');
+      }
     } catch {
       console.log("Something went wrong");
     }
