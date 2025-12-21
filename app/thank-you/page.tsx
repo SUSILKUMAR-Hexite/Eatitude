@@ -1,4 +1,4 @@
-import { ContactForm } from "@/components/ContactForm";
+// import { ContactForm } from "@/components/OldContactForm";
 // import { fetchQueryData } from "@/utils/fetchQueryData";
 
 // const QUERY: string = `query indexPageData {

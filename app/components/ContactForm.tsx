@@ -8,67 +8,116 @@ import TurnStile from "@components/TurnStile";
 
 const fields = [
   {
-    fieldLabel: "Name",
-    fieldName: "client-name",
-    fieldId: "contact-name",
-    fieldType: "text",
-    required: true,
-  },
-  {
-    fieldLabel: "Email",
-    fieldName: "client-email",
-    fieldId: "contact-email",
-    fieldType: "email",
-    required: true,
-  },
-  {
-    fieldLabel: "Phone",
-    fieldName: "client-phone",
-    fieldId: "contact-phone",
-    fieldType: "tel",
-    required: true,
-  },
-  {
-    fieldLabel: "Preferred mode of contact & availability",
-    fieldName: "client-preferred-mode",
-    fieldType: "radio",
-    required: false,
-    options: [
-      { value: "call", id: "contact-call", label: "Call" },
-      { value: "whatsapp", id: "contact-whatsapp", label: "WhatsApp" },
-      { value: "email", id: "contact-mail", label: "Email" },
+    fieldCategory: "Basic Details",
+    fields: [
+      {
+        fieldLabel: "Full Name",
+        fieldName: "client-name",
+        fieldId: "contact-name",
+        fieldType: "text",
+        required: true,
+      },
+      {
+        fieldLabel: "Email Address",
+        fieldName: "client-email",
+        fieldId: "contact-email",
+        fieldType: "email",
+        required: true,
+      },
+      {
+        fieldLabel: "Phone Number",
+        fieldName: "client-phone",
+        fieldId: "contact-phone",
+        fieldType: "tel",
+        required: true,
+      },
+      {
+        fieldLabel: "Location",
+        fieldName: "client-location",
+        fieldId: "contact-location",
+        fieldType: "text",
+        required: true,
+      },
     ],
   },
   {
-    fieldLabel: "What type of F&B business do you run?:",
-    fieldName: "client-business",
-    fieldId: "business",
-    fieldType: "select",
-    required: false,
-    options: [
-      { value: "restaurant", label: "Restaurant" },
-      { value: "cafe", label: "Cafe" },
-      { value: "cloud_kitchen", label: "Cloud Kitchen" },
-      { value: "qsr", label: "QSR" },
-      { value: "bakery_pastry_shop", label: "Bakery / Pastry Shop" },
-      { value: "others", label: "Others" },
+    fieldCategory: "Business Information",
+    fields: [
+      {
+        fieldLabel: "Business Stage",
+        fieldName: "client-business",
+        fieldType: "select",
+        fieldId: "business",
+        required: true,
+        options: [
+          { value: "startup", label: "Startup" },
+          { value: "scale_up", label: "Scale-up" },
+          { value: "revival", label: "Revival" },
+        ],
+      },
+      {
+        fieldLabel: "F&B Format",
+        fieldName: "client-fb",
+        fieldId: "format",
+        fieldType: "select",
+        required: true,
+        options: [
+          { value: "hotels", label: "Hotels" },
+          { value: "catering", label: "Catering" },
+          { value: "pubs", label: "Pubs" },
+          { value: "restaurants", label: "Restaurants" },
+          { value: "bistros", label: "Bistros" },
+          { value: "cafes", label: "Cafes" },
+          { value: "cloud_kitchens", label: "Cloud Kitchens" },
+          { value: "kiosks", label: "Kiosks" },
+          { value: "food_trucks", label: "Food Trucks" },
+          { value: "others", label: "Others" },
+        ],
+      },
+      {
+        fieldLabel: "Service Required",
+        fieldName: "client-service",
+        fieldId: "service",
+        fieldType: "select",
+        required: true,
+        options: [
+          { value: "menu", label: "Menu" },
+          { value: "manpower", label: "Manpower" },
+          { value: "material", label: "Material" },
+          { value: "machinery", label: "Machinery" },
+          { value: "mood", label: "Mood (Ambience & Experience)" },
+          { value: "marketing", label: "Marketing" },
+          { value: "management", label: "Management" },
+          { value: "money", label: "Money (Costing, Pricing, Finance)" },
+          { value: "others", label: "Others" },
+        ],
+      },
     ],
   },
   {
-    fieldLabel: "What support are you looking for from Eatitude?",
-    fieldName: "client-support",
-    fieldId: "support",
-    fieldType: "select",
-    required: true,
-    options: [
-      { value: "menu_engineering", label: "Menu Engineering" },
-      { value: "kitchen_planning_setup", label: "Kitchen Planning and Setup" },
-      { value: "staff_training", label: "Staff Training" },
-      { value: "machinery", label: "Machinery" },
-      { value: "material", label: "Material" },
-      { value: "marketing", label: "Marketing" },
-      { value: "management", label: "Management" },
-      { value: "others", label: "Others" },
+    fieldCategory: "Additional Information",
+    fields: [
+      {
+        fieldLabel: "How did you hear about us?",
+        fieldName: "client-source",
+        fieldId: "source",
+        fieldType: "select",
+        required: false,
+        options: [
+          { value: "instagram", label: "Instagram" },
+          { value: "referral", label: "Referral" },
+          { value: "google", label: "Google" },
+          { value: "website", label: "Website" },
+          { value: "others", label: "Others" },
+        ],
+      },
+      {
+        fieldLabel: "Describe your requirement, challenges, or expectations",
+        fieldName: "client-requirement",
+        fieldId: "requirement",
+        fieldType: "text-area",
+        required: false,
+      },
     ],
   },
 ];
@@ -78,17 +127,22 @@ export const ContactForm = () => {
 
   const [token, setToken] = useState("");
 
-  const [selectedBusiness, setSelectedBusiness] = useState("");
+  const [selectedFormat, setSelectedFormat] = useState("");
 
-  const [selectedSupport, setSelectedSupport] = useState("");
+  const [selectedService, setSelectedService] = useState("");
+
+  const [selectedSource, setSelectedSource] = useState("");
 
   const [loading, setLoading] = useState(false);
 
   const selectHandler = (event: any, fieldName: string) => {
     const value = event.target.value;
 
-    if (fieldName === "client-business") setSelectedBusiness(value);
-    if (fieldName === "client-support") setSelectedSupport(value);
+    console.log(fieldName);
+
+    if (fieldName === "client-fb") setSelectedFormat(value);
+    if (fieldName === "client-service") setSelectedService(value);
+    if (fieldName === "client-source") setSelectedSource(value);
   };
 
   const formSubmitHandler = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -102,10 +156,9 @@ export const ContactForm = () => {
       const result = await sendFormData(formData, { token });
 
       if (result) {
-        router.push('/thank-you');
-      }
-      else {
-        router.push('/');
+        router.push("/thank-you");
+      } else {
+        router.push("/");
       }
     } catch {
       console.log("Something went wrong");
@@ -114,105 +167,126 @@ export const ContactForm = () => {
 
   return (
     <>
-      <form className="contact-form w-full max-w-3xl" onSubmit={formSubmitHandler}>
+      <form
+        className="contact-form w-fit lg:w-full"
+        onSubmit={formSubmitHandler}
+      >
         <Card className="p-8 min-w-[300px] flex flex-col gap-2 rounded-2xl">
-          <div className="contact-fields">
+          <div className="contact-fields flex flex-col lg:flex-row lg:justify-between gap-6">
             {fields.map((field: any, index: number) => {
-              const { fieldLabel, fieldName, fieldId, fieldType } = field;
-
-              const isInput = fieldType === "text" || fieldType === "email";
-
-              const isPhone = fieldType === "tel";
-
-              const isSelect = fieldType === "select";
-
-              const isRadio = fieldType === "radio";
+              const { fieldCategory, fields: subFields } = field;
 
               return (
-                <div
-                  className="contact-field"
-                  data-field-num={index + 1}
-                  key={`contact-field-key-${index}`}
-                >
-                  <label htmlFor={fieldId}>{fieldLabel}</label>
-                  {isInput && (
-                    <input
-                      type={fieldType}
-                      required={field.required}
-                      name={fieldName}
-                      id={fieldId}
-                    />
-                  )}
-                  {isPhone && (
-                    <input
-                      type={fieldType}
-                      required={field.required}
-                      pattern="[0-9]{10}"
-                      name={fieldName}
-                      id={fieldId}
-                    />
-                  )}
-                  {isSelect && (
-                    <div className="flex flex-col gap-2">
-                      <select
-                        id={fieldId}
-                        name={fieldName}
-                        onChange={(event) => selectHandler(event, fieldName)}
-                        required={field.required}
-                      >
-                        <option value="">Select</option>
-                        {field.options.map((option: any, index: number) => {
-                          return (
-                            <option
-                              key={`${fieldName}-option-${index}`}
-                              value={option.label}
-                            >
-                              {option.label}
-                            </option>
-                          );
-                        })}
-                      </select>
-                      {fieldName === "client-business" &&
-                        selectedBusiness === "Others" && (
-                          <textarea
-                            name={`${fieldName}-others`}
-                            id={fieldId}
-                            placeholder="Enter about your business here..."
-                          ></textarea>
-                        )}
-                      {fieldName === "client-support" &&
-                        selectedSupport === "Others" && (
-                          <textarea
-                            name={`${fieldName}-others`}
-                            required
-                            placeholder="Enter what kind of support you need..."
-                          ></textarea>
-                        )}
-                    </div>
-                  )}
-                  {isRadio && (
-                    <ul>
-                      {field.options.map((option: any, index: number) => (
-                        <li key={`${fieldName}-option-${index}`}>
-                          <label>
+                <div key={`field-index-${index}`} className="sm:min-w-[250] md:min-w-[300]">
+                  <span className="block mb-4 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">{fieldCategory}</span>
+                  <div className="flex flex-col gap-4">
+                    {subFields.map((subField: any, index: number) => {
+                      const {
+                        fieldLabel,
+                        fieldName,
+                        fieldId,
+                        fieldType,
+                        required,
+                      } = subField;
+
+                      const isInput =
+                        fieldType === "text" || fieldType === "email";
+
+                      const isPhone = fieldType === "tel";
+
+                      const isSelect = fieldType === "select";
+
+                      const isTextArea = fieldType === "text-area";
+
+                      return (
+                        <div
+                          className="contact-field"
+                          data-field-num={`${index + 1}.`}
+                          key={`sub-field-index-${index}`}
+                        >
+                          <label htmlFor={fieldId}>{fieldLabel}</label>
+                          {isInput && (
                             <input
-                              type="radio"
+                              type={fieldType}
+                              required={required}
                               name={fieldName}
-                              id={option.id}
-                              value={option.label}
-                              defaultChecked={index === 0}
+                              id={fieldId}
                             />
-                            <span>{option.label}</span>
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                          )}
+                          {isPhone && (
+                            <input
+                              type={fieldType}
+                              required={required}
+                              pattern="[0-9]{10}"
+                              name={fieldName}
+                              id={fieldId}
+                            />
+                          )}
+                          {isTextArea && (
+                            <textarea name={fieldName} id={fieldId}></textarea>
+                          )}
+                          {isSelect && (
+                            <div className="flex flex-col gap-2">
+                              <select
+                                id={fieldId}
+                                name={fieldName}
+                                onChange={(event) =>
+                                  selectHandler(event, fieldName)
+                                }
+                                required={required}
+                              >
+                                <option value="">Select</option>
+                                {subField.options.map(
+                                  (option: any, index: number) => {
+                                    return (
+                                      <option
+                                        key={`${fieldName}-option-${index}`}
+                                        value={option.label}
+                                      >
+                                        {option.label}
+                                      </option>
+                                    );
+                                  }
+                                )}
+                              </select>
+                              {fieldName === "client-fb" &&
+                                selectedFormat === "Others" && (
+                                  <textarea
+                                    name={`${fieldName}-others`}
+                                    id={fieldId}
+                                    placeholder="Please Specify"
+                                  ></textarea>
+                                )}
+                              {fieldName === "client-service" &&
+                                selectedService === "Others" && (
+                                  <textarea
+                                    name={`${fieldName}-others`}
+                                    required
+                                    placeholder="Please Specify"
+                                  ></textarea>
+                                )}
+                                {fieldName === "client-source" &&
+                                selectedSource === "Others" && (
+                                  <textarea
+                                    name={`${fieldName}-others`}
+                                    required
+                                    placeholder="Please Specify"
+                                  ></textarea>
+                                )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               );
             })}
           </div>
-          <button className="px-2 py-1.5 mt-4 text-[#181A1B] font-bold cursor-pointer rounded-4xl self-end min-w-[200px] disabled:opacity-50" disabled={!token || loading}>
+          <button
+            className="px-2 py-1.5 mt-4 text-[#181A1B] font-bold cursor-pointer rounded-4xl self-end min-w-[200px] disabled:opacity-50"
+            disabled={!token || loading}
+          >
             <span>Submit</span>
           </button>
         </Card>

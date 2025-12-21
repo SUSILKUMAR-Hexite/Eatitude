@@ -47,7 +47,7 @@ export default async function Contact() {
 
   return (
     <main className="flex justify-center overflow-hidden min-w-[300px] flex-1 min-h-svh">
-      <div className="flex flex-col gap-12 w-full max-w-5xl items-center justify-center my-4">
+      <div className="flex flex-col gap-12 w-full max-w-6xl items-center justify-center my-4">
         <div className="flex flex-col gap-3 md:gap-5 w-full">
           <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
             Contact Us

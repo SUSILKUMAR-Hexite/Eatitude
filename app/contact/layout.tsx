@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const CURRENT_URL = '/contact';
+const CURRENT_URL = 'contact';
 
 export const metadata: Metadata = {
   title: "Eatitude | Contact",
