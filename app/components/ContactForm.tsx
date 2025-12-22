@@ -5,6 +5,7 @@ import { Card } from "./Card";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import TurnStile from "@components/TurnStile";
+import clsx from "clsx";
 
 const fields = [
   {
@@ -171,7 +172,7 @@ export const ContactForm = () => {
         className="contact-form w-fit lg:w-full"
         onSubmit={formSubmitHandler}
       >
-        <Card className="p-8 min-w-[300px] flex flex-col gap-2 rounded-2xl">
+        <Card className="p-6 md:p-8 min-w-[300px] flex flex-col gap-2 rounded-2xl">
           <div className="contact-fields flex flex-col lg:flex-row lg:justify-between gap-6">
             {fields.map((field: any, index: number) => {
               const { fieldCategory, fields: subFields } = field;
@@ -204,7 +205,7 @@ export const ContactForm = () => {
                           data-field-num={`${index + 1}.`}
                           key={`sub-field-index-${index}`}
                         >
-                          <label htmlFor={fieldId}>{fieldLabel}</label>
+                          <label htmlFor={fieldId} className={clsx("w-fit", {'required' : required})}>{fieldLabel}</label>
                           {isInput && (
                             <input
                               type={fieldType}
@@ -241,7 +242,7 @@ export const ContactForm = () => {
                                     return (
                                       <option
                                         key={`${fieldName}-option-${index}`}
-                                        value={option.label}
+                                        value={option.value}
                                       >
                                         {option.label}
                                       </option>
@@ -250,7 +251,7 @@ export const ContactForm = () => {
                                 )}
                               </select>
                               {fieldName === "client-fb" &&
-                                selectedFormat === "Others" && (
+                                selectedFormat === "others" && (
                                   <textarea
                                     name={`${fieldName}-others`}
                                     id={fieldId}
@@ -258,7 +259,7 @@ export const ContactForm = () => {
                                   ></textarea>
                                 )}
                               {fieldName === "client-service" &&
-                                selectedService === "Others" && (
+                                selectedService === "others" && (
                                   <textarea
                                     name={`${fieldName}-others`}
                                     required
@@ -266,7 +267,7 @@ export const ContactForm = () => {
                                   ></textarea>
                                 )}
                                 {fieldName === "client-source" &&
-                                selectedSource === "Others" && (
+                                selectedSource === "others" && (
                                   <textarea
                                     name={`${fieldName}-others`}
                                     required
@@ -284,10 +285,10 @@ export const ContactForm = () => {
             })}
           </div>
           <button
-            className="px-2 py-1.5 mt-4 text-[#181A1B] font-bold cursor-pointer rounded-4xl self-end min-w-[200px] disabled:opacity-50"
+            className="px-2 py-1.5 mt-4 text-[#181A1B] font-bold cursor-pointer rounded-4xl self-end min-w-[200px]"
             disabled={!token || loading}
           >
-            <span>Submit</span>
+            {(!token || loading) ? <div className="loader mx-auto"/> : <span>Submit</span>}
           </button>
         </Card>
       </form>

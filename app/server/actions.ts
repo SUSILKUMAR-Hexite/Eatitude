@@ -4,9 +4,10 @@
 
 // const ID = "f5b2cad";
 
-const FORM_ID = 230;
+// const FORM_ID = 230;
+const FORM_ID = 269;
 
-const ID = "74e0218"
+const ID = "2de0d9b";
 
 const END_POINT = process.env.BASE_URL || "";
 
@@ -39,9 +40,6 @@ export async function sendFormData(formData: FormData, formAttrs: {token: string
 
     formData.append('_wpcf7_unit_tag', ID);
 
-    // console.log(formData);
-    // return;
-
     try{
         const response = await fetch(`${END_POINT}/wp-json/contact-form-7/v1/contact-forms/${FORM_ID}/feedback`, {
             method: "POST",
@@ -53,7 +51,7 @@ export async function sendFormData(formData: FormData, formAttrs: {token: string
 
         const data = await response.json();
 
-        // console.log(data);
+        console.log(data);
 
         return data?.status === "mail_sent";
     }
