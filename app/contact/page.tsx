@@ -56,7 +56,7 @@ export default async function Contact() {
             Your Business Transformation is Just a Few Steps Away
           </p>
         </div>
-        <div className="flex gap-4 items-center justify-center w-full px-2">
+        <div className="flex gap-4 items-center justify-center w-full px-2 flex-col">
           {/* <div className="w-[300px] h-[300px] min-w-[300px] border"></div> */}
           <ContactForm/>
         </div>

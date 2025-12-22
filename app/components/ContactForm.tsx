@@ -2,10 +2,14 @@
 
 import { sendFormData } from "@/server/actions";
 import { Card } from "./Card";
-import { useState } from "react";
+import { JSX, useState, forwardRef, useRef } from "react";
 import { useRouter } from "next/navigation";
 import TurnStile from "@components/TurnStile";
 import clsx from "clsx";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
+import { isValidPhoneNumber } from "react-phone-number-input";
+import { MixedWords } from "./MixedWords";
 
 const fields = [
   {
@@ -134,12 +138,26 @@ export const ContactForm = () => {
 
   const [selectedSource, setSelectedSource] = useState("");
 
+  const [phone, setPhone] = useState<string | undefined>();
+
+  const phoneInputRef = useRef<HTMLInputElement | null>(null);
+
   const [loading, setLoading] = useState(false);
+
+  const [error, setError] = useState({ status: false, msg: "" });
+
+  // const errorProps = {
+  //   attributes: {
+  //     content: `<em>${error.msg}</em>`,
+  //   },
+  //   className: "font-bold text-sm md:text-base lg:text-lg leading-6 flex-1",
+  //   tag: "p" as keyof JSX.IntrinsicElements,
+  // };
+
+  const handleError = (msg: string) => setError({ status: msg !== "", msg });
 
   const selectHandler = (event: any, fieldName: string) => {
     const value = event.target.value;
-
-    console.log(fieldName);
 
     if (fieldName === "client-fb") setSelectedFormat(value);
     if (fieldName === "client-service") setSelectedService(value);
@@ -149,9 +167,18 @@ export const ContactForm = () => {
   const formSubmitHandler = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setLoading(true);
+    handleError("");
+
+    if (!phone || !isValidPhoneNumber(phone)) {
+      handleError("Please enter a valid phone number");
+      phoneInputRef.current?.focus();
+      setLoading(false);
+      return;
+    }
 
     try {
       const form = event.currentTarget;
+
       const formData = new FormData(form);
 
       const result = await sendFormData(formData, { token });
@@ -168,6 +195,19 @@ export const ContactForm = () => {
 
   return (
     <>
+      {error.status && (
+        <MixedWords
+          {...{
+            attributes: {
+              content: `<mark>&nbsp;${error.msg}&nbsp</mark>`,
+            },
+            anim: false,
+            className:
+              "font-bold text-sm md:text-base lg:text-lg leading-6 flex-1",
+            tag: "p" as keyof JSX.IntrinsicElements,
+          }}
+        />
+      )}
       <form
         className="contact-form w-fit lg:w-full"
         onSubmit={formSubmitHandler}
@@ -178,8 +218,13 @@ export const ContactForm = () => {
               const { fieldCategory, fields: subFields } = field;
 
               return (
-                <div key={`field-index-${index}`} className="sm:min-w-[250] md:min-w-[300]">
-                  <span className="block mb-4 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">{fieldCategory}</span>
+                <div
+                  key={`field-index-${index}`}
+                  className="sm:min-w-[250] md:min-w-[300]"
+                >
+                  <span className="block mb-4 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
+                    {fieldCategory}
+                  </span>
                   <div className="flex flex-col gap-4">
                     {subFields.map((subField: any, index: number) => {
                       const {
@@ -205,7 +250,12 @@ export const ContactForm = () => {
                           data-field-num={`${index + 1}.`}
                           key={`sub-field-index-${index}`}
                         >
-                          <label htmlFor={fieldId} className={clsx("w-fit", {'required' : required})}>{fieldLabel}</label>
+                          <label
+                            htmlFor={fieldId}
+                            className={clsx("w-fit", { required: required })}
+                          >
+                            {fieldLabel}
+                          </label>
                           {isInput && (
                             <input
                               type={fieldType}
@@ -215,14 +265,35 @@ export const ContactForm = () => {
                             />
                           )}
                           {isPhone && (
-                            <input
-                              type={fieldType}
-                              required={required}
-                              pattern="[0-9]{10}"
-                              name={fieldName}
-                              id={fieldId}
-                            />
+                            <>
+                              <PhoneInput
+                                autoFocus={error.status}
+                                international
+                                defaultCountry="IN"
+                                countryCallingCodeEditable={false}
+                                value={phone}
+                                onChange={setPhone}
+                                placeholder="Phone number"
+                                inputComponent={forwardRef(
+                                  (props, ref) => (
+                                    <input
+                                      {...props}
+                                      ref={ref as React.Ref<HTMLInputElement>}
+                                    />
+                                  )
+                                )}
+                                inputRef={phoneInputRef}
+                              />
+
+                              <input
+                                type="hidden"
+                                name={fieldName}
+                                value={phone || ""}
+                                required={required}
+                              />
+                            </>
                           )}
+
                           {isTextArea && (
                             <textarea name={fieldName} id={fieldId}></textarea>
                           )}
@@ -266,7 +337,7 @@ export const ContactForm = () => {
                                     placeholder="Please Specify"
                                   ></textarea>
                                 )}
-                                {fieldName === "client-source" &&
+                              {fieldName === "client-source" &&
                                 selectedSource === "others" && (
                                   <textarea
                                     name={`${fieldName}-others`}
@@ -288,7 +359,11 @@ export const ContactForm = () => {
             className="px-2 py-1.5 mt-4 text-[#181A1B] font-bold cursor-pointer rounded-4xl self-end min-w-[200px]"
             disabled={!token || loading}
           >
-            {(!token || loading) ? <div className="loader mx-auto"/> : <span>Submit</span>}
+            {!token || loading ? (
+              <div className="loader mx-auto" />
+            ) : (
+              <span>Submit</span>
+            )}
           </button>
         </Card>
       </form>
