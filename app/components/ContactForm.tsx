@@ -127,7 +127,11 @@ const fields = [
   },
 ];
 
-export const ContactForm = () => {
+export const ContactForm = ({ block }: { block: any }) => {
+  const { id, hash } = block?.innerBlocks[0].attributes;
+
+  if (!id || !hash) return;
+
   const router = useRouter();
 
   const [token, setToken] = useState("");
@@ -140,19 +144,11 @@ export const ContactForm = () => {
 
   const [phone, setPhone] = useState<string | undefined>();
 
-  const phoneInputRef = useRef<HTMLInputElement | null>(null);
+  const phoneInputRef = useRef<any>(null);
 
   const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState({ status: false, msg: "" });
-
-  // const errorProps = {
-  //   attributes: {
-  //     content: `<em>${error.msg}</em>`,
-  //   },
-  //   className: "font-bold text-sm md:text-base lg:text-lg leading-6 flex-1",
-  //   tag: "p" as keyof JSX.IntrinsicElements,
-  // };
 
   const handleError = (msg: string) => setError({ status: msg !== "", msg });
 
@@ -171,7 +167,8 @@ export const ContactForm = () => {
 
     if (!phone || !isValidPhoneNumber(phone)) {
       handleError("Please enter a valid phone number");
-      phoneInputRef.current?.focus();
+      console.log(phoneInputRef.current);
+      phoneInputRef?.current?.focus();
       setLoading(false);
       return;
     }
@@ -181,7 +178,7 @@ export const ContactForm = () => {
 
       const formData = new FormData(form);
 
-      const result = await sendFormData(formData, { token });
+      const result = await sendFormData(formData, { token, id, hash });
 
       if (result) {
         router.push("/thank-you");
@@ -267,22 +264,17 @@ export const ContactForm = () => {
                           {isPhone && (
                             <>
                               <PhoneInput
-                                autoFocus={error.status}
                                 international
                                 defaultCountry="IN"
                                 countryCallingCodeEditable={false}
                                 value={phone}
-                                onChange={setPhone}
+                                onChange={(value) => {
+                                  setPhone(value);
+                                  if (error.status) handleError("");
+                                }}
+                                ref={phoneInputRef}
                                 placeholder="Phone number"
-                                inputComponent={forwardRef(
-                                  (props, ref) => (
-                                    <input
-                                      {...props}
-                                      ref={ref as React.Ref<HTMLInputElement>}
-                                    />
-                                  )
-                                )}
-                                inputRef={phoneInputRef}
+                                re
                               />
 
                               <input

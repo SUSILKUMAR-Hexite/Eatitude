@@ -1,13 +1,12 @@
 "use server"
 
-// const FORM_ID = 210;
+// const FORM_ID = 269;
 
-// const ID = "f5b2cad";
+// const ID = "2de0d9b";
 
-// const FORM_ID = 230;
-const FORM_ID = 269;
+// const FORM_ID = 246;
 
-const ID = "2de0d9b";
+// const ID = "56cbb7d";
 
 const END_POINT = process.env.BASE_URL || "";
 
@@ -15,8 +14,8 @@ const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET || "";
 
 const FORM_SECRET_KEY = process.env.FORM_SECRET_KEY || "";
 
-export async function sendFormData(formData: FormData, formAttrs: {token: string}) {
-    const {token} = formAttrs;
+export async function sendFormData(formData: FormData, formAttrs: {token: string, id: number, hash: string}) {
+    const {token, id:FORM_ID, hash: ID} = formAttrs;
 
     if(!token) return false;
     if(!TURNSTILE_SECRET) return false;
