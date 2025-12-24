@@ -2,7 +2,6 @@ import { Section } from "@/components";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
 import { GroupedEditorBlock } from "@/utils/types";
-import { ContactForm } from "@/components/ContactForm";
 
 const extendedClassMap = {
   ...classMap,

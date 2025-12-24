@@ -39,8 +39,7 @@ export async function sendFormData(formData: FormData, formAttrs: {token: string
 
     formData.append('_wpcf7_unit_tag', ID);
 
-    // console.log(formData);
-    // return;
+    console.log(formData);
 
     try{
         const response = await fetch(`${END_POINT}/wp-json/contact-form-7/v1/contact-forms/${FORM_ID}/feedback`, {
@@ -53,7 +52,7 @@ export async function sendFormData(formData: FormData, formAttrs: {token: string
 
         const data = await response.json();
 
-        // console.log(data);
+        console.log(data);
 
         return data?.status === "mail_sent";
     }

@@ -52,7 +52,7 @@ const TrustedByBody = async () => {
               <Image
                 src={link}
                 alt={`${title}'s Logo`}
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain aspect-square"
                 width={300}
                 height={300}
               />

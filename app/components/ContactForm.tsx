@@ -2,7 +2,7 @@
 
 import { sendFormData } from "@/server/actions";
 import { Card } from "./Card";
-import { JSX, useState, forwardRef, useRef } from "react";
+import { JSX, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import TurnStile from "@components/TurnStile";
 import clsx from "clsx";
@@ -10,6 +10,40 @@ import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { isValidPhoneNumber } from "react-phone-number-input";
 import { MixedWords } from "./MixedWords";
+
+const FIELD_OPTIONS = {
+  "client-fb": [
+    { value: "hotels", label: "Hotels" },
+    { value: "catering", label: "Catering" },
+    { value: "pubs", label: "Pubs" },
+    { value: "restaurants", label: "Restaurants" },
+    { value: "bistros", label: "Bistros" },
+    { value: "cafes", label: "Cafes" },
+    { value: "cloud_kitchens", label: "Cloud Kitchens" },
+    { value: "kiosks", label: "Kiosks" },
+    { value: "food_trucks", label: "Food Trucks" },
+    { value: "others", label: "Others" },
+  ],
+  "client-service": [
+    { value: "menu", label: "Menu" },
+    { value: "manpower", label: "Manpower" },
+    { value: "material", label: "Material" },
+    { value: "machinery", label: "Machinery" },
+    { value: "mood", label: "Mood" },
+    { value: "marketing", label: "Marketing" },
+    { value: "management", label: "Management" },
+    { value: "money", label: "Money" },
+    { value: "all_the_above", label: "All the above" },
+    { value: "others", label: "Others" },
+  ],
+  "client-source": [
+    { value: "instagram", label: "Instagram" },
+    { value: "referral", label: "Referral" },
+    { value: "google", label: "Google" },
+    { value: "website", label: "Website" },
+    { value: "others", label: "Others" },
+  ],
+};
 
 const fields = [
   {
@@ -37,9 +71,197 @@ const fields = [
         required: true,
       },
       {
-        fieldLabel: "Location",
-        fieldName: "client-location",
-        fieldId: "contact-location",
+        fieldLabel: "Country",
+        fieldName: "client-country",
+        fieldId: "contact-country",
+        fieldType: "select",
+        required: true,
+        options: [
+          { value: "AF", label: "Afghanistan" },
+          { value: "AL", label: "Albania" },
+          { value: "DZ", label: "Algeria" },
+          { value: "AS", label: "American Samoa" },
+          { value: "AD", label: "Andorra" },
+          { value: "AO", label: "Angola" },
+          { value: "AI", label: "Anguilla" },
+          { value: "AQ", label: "Antarctica" },
+          { value: "AG", label: "Antigua and Barbuda" },
+          { value: "AR", label: "Argentina" },
+          { value: "AM", label: "Armenia" },
+          { value: "AW", label: "Aruba" },
+          { value: "AU", label: "Australia" },
+          { value: "AT", label: "Austria" },
+          { value: "AZ", label: "Azerbaijan" },
+          { value: "BS", label: "Bahamas" },
+          { value: "BH", label: "Bahrain" },
+          { value: "BD", label: "Bangladesh" },
+          { value: "BB", label: "Barbados" },
+          { value: "BY", label: "Belarus" },
+          { value: "BE", label: "Belgium" },
+          { value: "BZ", label: "Belize" },
+          { value: "BJ", label: "Benin" },
+          { value: "BM", label: "Bermuda" },
+          { value: "BT", label: "Bhutan" },
+          { value: "BO", label: "Bolivia" },
+          { value: "BA", label: "Bosnia and Herzegovina" },
+          { value: "BW", label: "Botswana" },
+          { value: "BR", label: "Brazil" },
+          { value: "BN", label: "Brunei" },
+          { value: "BG", label: "Bulgaria" },
+          { value: "BF", label: "Burkina Faso" },
+          { value: "BI", label: "Burundi" },
+          { value: "KH", label: "Cambodia" },
+          { value: "CM", label: "Cameroon" },
+          { value: "CA", label: "Canada" },
+          { value: "CV", label: "Cape Verde" },
+          { value: "KY", label: "Cayman Islands" },
+          { value: "CF", label: "Central African Republic" },
+          { value: "TD", label: "Chad" },
+          { value: "CL", label: "Chile" },
+          { value: "CN", label: "China" },
+          { value: "CO", label: "Colombia" },
+          { value: "KM", label: "Comoros" },
+          { value: "CG", label: "Congo" },
+          { value: "CR", label: "Costa Rica" },
+          { value: "HR", label: "Croatia" },
+          { value: "CU", label: "Cuba" },
+          { value: "CY", label: "Cyprus" },
+          { value: "CZ", label: "Czech Republic" },
+          { value: "DK", label: "Denmark" },
+          { value: "DJ", label: "Djibouti" },
+          { value: "DM", label: "Dominica" },
+          { value: "DO", label: "Dominican Republic" },
+          { value: "EC", label: "Ecuador" },
+          { value: "EG", label: "Egypt" },
+          { value: "SV", label: "El Salvador" },
+          { value: "GQ", label: "Equatorial Guinea" },
+          { value: "ER", label: "Eritrea" },
+          { value: "EE", label: "Estonia" },
+          { value: "ET", label: "Ethiopia" },
+          { value: "FI", label: "Finland" },
+          { value: "FR", label: "France" },
+          { value: "GA", label: "Gabon" },
+          { value: "GM", label: "Gambia" },
+          { value: "GE", label: "Georgia" },
+          { value: "DE", label: "Germany" },
+          { value: "GH", label: "Ghana" },
+          { value: "GR", label: "Greece" },
+          { value: "GL", label: "Greenland" },
+          { value: "GD", label: "Grenada" },
+          { value: "GT", label: "Guatemala" },
+          { value: "GN", label: "Guinea" },
+          { value: "GY", label: "Guyana" },
+          { value: "HT", label: "Haiti" },
+          { value: "HN", label: "Honduras" },
+          { value: "HK", label: "Hong Kong" },
+          { value: "HU", label: "Hungary" },
+          { value: "IS", label: "Iceland" },
+          { value: "IN", label: "India" },
+          { value: "ID", label: "Indonesia" },
+          { value: "IR", label: "Iran" },
+          { value: "IQ", label: "Iraq" },
+          { value: "IE", label: "Ireland" },
+          { value: "IL", label: "Israel" },
+          { value: "IT", label: "Italy" },
+          { value: "JM", label: "Jamaica" },
+          { value: "JP", label: "Japan" },
+          { value: "JO", label: "Jordan" },
+          { value: "KZ", label: "Kazakhstan" },
+          { value: "KE", label: "Kenya" },
+          { value: "KW", label: "Kuwait" },
+          { value: "KG", label: "Kyrgyzstan" },
+          { value: "LA", label: "Laos" },
+          { value: "LV", label: "Latvia" },
+          { value: "LB", label: "Lebanon" },
+          { value: "LS", label: "Lesotho" },
+          { value: "LR", label: "Liberia" },
+          { value: "LY", label: "Libya" },
+          { value: "LI", label: "Liechtenstein" },
+          { value: "LT", label: "Lithuania" },
+          { value: "LU", label: "Luxembourg" },
+          { value: "MO", label: "Macau" },
+          { value: "MG", label: "Madagascar" },
+          { value: "MW", label: "Malawi" },
+          { value: "MY", label: "Malaysia" },
+          { value: "MV", label: "Maldives" },
+          { value: "ML", label: "Mali" },
+          { value: "MT", label: "Malta" },
+          { value: "MH", label: "Marshall Islands" },
+          { value: "MR", label: "Mauritania" },
+          { value: "MU", label: "Mauritius" },
+          { value: "MX", label: "Mexico" },
+          { value: "MD", label: "Moldova" },
+          { value: "MC", label: "Monaco" },
+          { value: "MN", label: "Mongolia" },
+          { value: "ME", label: "Montenegro" },
+          { value: "MA", label: "Morocco" },
+          { value: "MZ", label: "Mozambique" },
+          { value: "MM", label: "Myanmar" },
+          { value: "NA", label: "Namibia" },
+          { value: "NP", label: "Nepal" },
+          { value: "NL", label: "Netherlands" },
+          { value: "NZ", label: "New Zealand" },
+          { value: "NI", label: "Nicaragua" },
+          { value: "NE", label: "Niger" },
+          { value: "NG", label: "Nigeria" },
+          { value: "NO", label: "Norway" },
+          { value: "OM", label: "Oman" },
+          { value: "PK", label: "Pakistan" },
+          { value: "PA", label: "Panama" },
+          { value: "PG", label: "Papua New Guinea" },
+          { value: "PY", label: "Paraguay" },
+          { value: "PE", label: "Peru" },
+          { value: "PH", label: "Philippines" },
+          { value: "PL", label: "Poland" },
+          { value: "PT", label: "Portugal" },
+          { value: "QA", label: "Qatar" },
+          { value: "RO", label: "Romania" },
+          { value: "RU", label: "Russia" },
+          { value: "RW", label: "Rwanda" },
+          { value: "SA", label: "Saudi Arabia" },
+          { value: "SN", label: "Senegal" },
+          { value: "RS", label: "Serbia" },
+          { value: "SG", label: "Singapore" },
+          { value: "SK", label: "Slovakia" },
+          { value: "SI", label: "Slovenia" },
+          { value: "ZA", label: "South Africa" },
+          { value: "KR", label: "South Korea" },
+          { value: "ES", label: "Spain" },
+          { value: "LK", label: "Sri Lanka" },
+          { value: "SD", label: "Sudan" },
+          { value: "SE", label: "Sweden" },
+          { value: "CH", label: "Switzerland" },
+          { value: "SY", label: "Syria" },
+          { value: "TW", label: "Taiwan" },
+          { value: "TZ", label: "Tanzania" },
+          { value: "TH", label: "Thailand" },
+          { value: "TN", label: "Tunisia" },
+          { value: "TR", label: "Turkey" },
+          { value: "UG", label: "Uganda" },
+          { value: "UA", label: "Ukraine" },
+          { value: "AE", label: "United Arab Emirates" },
+          { value: "GB", label: "United Kingdom" },
+          { value: "US", label: "United States" },
+          { value: "UY", label: "Uruguay" },
+          { value: "UZ", label: "Uzbekistan" },
+          { value: "VE", label: "Venezuela" },
+          { value: "VN", label: "Vietnam" },
+          { value: "YE", label: "Yemen" },
+          { value: "ZM", label: "Zambia" },
+          { value: "ZW", label: "Zimbabwe" },
+        ],
+      },
+      {
+        fieldLabel: "State",
+        fieldName: "client-state",
+        fieldId: "contact-state",
+        fieldType: "text",
+        required: true,
+      },
+      {
+        fieldLabel: "City",
+        fieldName: "client-city",
+        fieldId: "contact-city",
         fieldType: "text",
         required: true,
       },
@@ -66,18 +288,7 @@ const fields = [
         fieldId: "format",
         fieldType: "select",
         required: true,
-        options: [
-          { value: "hotels", label: "Hotels" },
-          { value: "catering", label: "Catering" },
-          { value: "pubs", label: "Pubs" },
-          { value: "restaurants", label: "Restaurants" },
-          { value: "bistros", label: "Bistros" },
-          { value: "cafes", label: "Cafes" },
-          { value: "cloud_kitchens", label: "Cloud Kitchens" },
-          { value: "kiosks", label: "Kiosks" },
-          { value: "food_trucks", label: "Food Trucks" },
-          { value: "others", label: "Others" },
-        ],
+        options: FIELD_OPTIONS["client-fb"],
       },
       {
         fieldLabel: "Service Required",
@@ -85,17 +296,7 @@ const fields = [
         fieldId: "service",
         fieldType: "select",
         required: true,
-        options: [
-          { value: "menu", label: "Menu" },
-          { value: "manpower", label: "Manpower" },
-          { value: "material", label: "Material" },
-          { value: "machinery", label: "Machinery" },
-          { value: "mood", label: "Mood (Ambience & Experience)" },
-          { value: "marketing", label: "Marketing" },
-          { value: "management", label: "Management" },
-          { value: "money", label: "Money (Costing, Pricing, Finance)" },
-          { value: "others", label: "Others" },
-        ],
+        options: FIELD_OPTIONS["client-service"],
       },
     ],
   },
@@ -108,16 +309,12 @@ const fields = [
         fieldId: "source",
         fieldType: "select",
         required: false,
-        options: [
-          { value: "instagram", label: "Instagram" },
-          { value: "referral", label: "Referral" },
-          { value: "google", label: "Google" },
-          { value: "website", label: "Website" },
-          { value: "others", label: "Others" },
-        ],
+        options: FIELD_OPTIONS["client-source"],
       },
       {
-        fieldLabel: "Describe your requirement, challenges, or expectations",
+        fieldLabel: "Message",
+        fieldPlaceHolder:
+          "Describe your requirement, challenges, or expectations",
         fieldName: "client-requirement",
         fieldId: "requirement",
         fieldType: "text-area",
@@ -126,6 +323,27 @@ const fields = [
     ],
   },
 ];
+
+const normalizeOthersFields = (formData: FormData) => {
+  Object.entries(FIELD_OPTIONS).forEach(([fieldName, options]) => {
+    const value = formData.get(fieldName);
+    const othersValue = formData.get(`${fieldName}-others`);
+
+    if (
+      value === "others" &&
+      typeof othersValue === "string" &&
+      othersValue.trim()
+    ) {
+      formData.set(`${fieldName}-final`, othersValue.trim());
+      return;
+    }
+
+    if (typeof value === "string") {
+      const label = options.find((o) => o.value === value)?.label;
+      formData.set(`${fieldName}-final`, label ?? value);
+    }
+  });
+};
 
 export const ContactForm = ({ block }: { block: any }) => {
   const { id, hash } = block?.innerBlocks[0].attributes;
@@ -167,7 +385,6 @@ export const ContactForm = ({ block }: { block: any }) => {
 
     if (!phone || !isValidPhoneNumber(phone)) {
       handleError("Please enter a valid phone number");
-      console.log(phoneInputRef.current);
       phoneInputRef?.current?.focus();
       setLoading(false);
       return;
@@ -177,6 +394,8 @@ export const ContactForm = ({ block }: { block: any }) => {
       const form = event.currentTarget;
 
       const formData = new FormData(form);
+
+      normalizeOthersFields(formData);
 
       const result = await sendFormData(formData, { token, id, hash });
 
@@ -241,6 +460,8 @@ export const ContactForm = ({ block }: { block: any }) => {
 
                       const isTextArea = fieldType === "text-area";
 
+                      const placeHolder = subField?.fieldPlaceHolder ?? "";
+
                       return (
                         <div
                           className="contact-field"
@@ -259,6 +480,7 @@ export const ContactForm = ({ block }: { block: any }) => {
                               required={required}
                               name={fieldName}
                               id={fieldId}
+                              placeholder={placeHolder}
                             />
                           )}
                           {isPhone && (
@@ -287,7 +509,11 @@ export const ContactForm = ({ block }: { block: any }) => {
                           )}
 
                           {isTextArea && (
-                            <textarea name={fieldName} id={fieldId}></textarea>
+                            <textarea
+                              name={fieldName}
+                              placeholder={placeHolder}
+                              required={required}
+                            ></textarea>
                           )}
                           {isSelect && (
                             <div className="flex flex-col gap-2">
@@ -317,7 +543,7 @@ export const ContactForm = ({ block }: { block: any }) => {
                                 selectedFormat === "others" && (
                                   <textarea
                                     name={`${fieldName}-others`}
-                                    id={fieldId}
+                                    required={required}
                                     placeholder="Please Specify"
                                   ></textarea>
                                 )}
@@ -325,7 +551,7 @@ export const ContactForm = ({ block }: { block: any }) => {
                                 selectedService === "others" && (
                                   <textarea
                                     name={`${fieldName}-others`}
-                                    required
+                                    required={required}
                                     placeholder="Please Specify"
                                   ></textarea>
                                 )}
@@ -333,7 +559,7 @@ export const ContactForm = ({ block }: { block: any }) => {
                                 selectedSource === "others" && (
                                   <textarea
                                     name={`${fieldName}-others`}
-                                    required
+                                    required={required}
                                     placeholder="Please Specify"
                                   ></textarea>
                                 )}
