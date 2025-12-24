@@ -37,10 +37,10 @@ const FIELD_OPTIONS = {
     { value: "others", label: "Others" },
   ],
   "client-source": [
-    { value: "instagram", label: "Instagram" },
-    { value: "referral", label: "Referral" },
-    { value: "google", label: "Google" },
-    { value: "website", label: "Website" },
+    { value: "social_media", label: "Social Media" },
+    { value: "internet", label: "Internet" },
+    { value: "ai", label: "AI" },
+    { value: "reference", label: "Reference" },
     { value: "others", label: "Others" },
   ],
 };
