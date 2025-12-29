@@ -114,7 +114,7 @@ export const Footer = () => {
                     <a href="/#contact-us-section">Contact Us</a>
                   </li>
                   <li className="font-light text-sm md:text-base pl-6">
-                    <a href="/blogs">Blogs</a>
+                    <a href="/blog">Blogs</a>
                   </li>
                 </ul>
               </div>
@@ -124,7 +124,7 @@ export const Footer = () => {
                 </h6>
                 <ul className="flex flex-col gap-2 links-group">
                   <li className="font-light text-sm md:text-base pl-6">
-                    <a href="#">Privacy Policy</a>
+                    <a href="/privacy-policy">Privacy Policy</a>
                   </li>
                   <li className="font-light text-sm md:text-base pl-6">
                     <a href="#">Terms & Conditions</a>

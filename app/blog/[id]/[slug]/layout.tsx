@@ -1,4 +1,4 @@
-export const CURRENT_URL = 'blogs';
+export const CURRENT_URL = 'blog';
 
 export default function RootLayout({
   children,

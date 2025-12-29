@@ -19,7 +19,7 @@ export const BlogCard = ({ blogInfo }: { blogInfo: any }) => {
 
   const decodedId = decodeID(id);
 
-  const link = `/blogs/${decodedId}/${slug}`;
+  const link = `/blog/${decodedId}/${slug}`;
 
   const { month, year, day } = formattedDate(dateGmt);
 

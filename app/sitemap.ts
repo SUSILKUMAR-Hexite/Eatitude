@@ -23,12 +23,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const routes = [
     { url: "/", priority: 1 },
-    { url: "/blogs", priority: 0.8 },
+    { url: "/blog", priority: 0.8 },
     ...blogs.map(({ node }: { node: any }) => ({
-      url: `/blogs/${decodeID(node.id)}/${node.slug}`,
+      url: `/blog/${decodeID(node.id)}/${node.slug}`,
       priority: 0.8,
       modifiedOn: node.dateGmt ? new Date(node.dateGmt + 'Z') : undefined
     })),
+    {url: "/privacy-policy", priority: 0.8}
   ];
 
   return routes.map((route) => ({

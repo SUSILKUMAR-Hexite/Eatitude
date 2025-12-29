@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-const CURRENT_URL = 'blogs';
+export const CURRENT_URL = 'blog';
 
 export const metadata: Metadata = {
-  title: "Eatitude | Blogs",
+  title: "Eatitude | Blog",
   description: "Fresh Insights, Tasty Trends - Explore Our Blog!",
   alternates: {
     canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,

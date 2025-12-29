@@ -25,7 +25,6 @@ export const CTA = ({
                 className
               )}
             >
-              {/* ⬇️ IMPORTANT: pass options here so <span> also goes through replace */}
               {domToReact(domNode.children, options)}
             </a>
           );
