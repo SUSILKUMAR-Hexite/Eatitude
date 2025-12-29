@@ -238,7 +238,7 @@ export default async function TermsConditions() {
           {/* 9 */}
            <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="Reservation of Rights" className={`${pointsClass}`}>
+              <strong data-text="Removal of links from our website" className={`${pointsClass}`}>
                 Removal of links from our website
               </strong>
             </p>
