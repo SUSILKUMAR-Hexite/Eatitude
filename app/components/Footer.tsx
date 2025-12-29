@@ -127,7 +127,7 @@ export const Footer = () => {
                     <a href="/privacy-policy">Privacy Policy</a>
                   </li>
                   <li className="font-light text-sm md:text-base pl-6">
-                    <a href="#">Terms & Conditions</a>
+                    <a href="/terms-conditions">Terms & Conditions</a>
                   </li>
                   <li className="font-light text-sm md:text-base pl-6">
                     <a href="/#careers-section">Careers</a>
