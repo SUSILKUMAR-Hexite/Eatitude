@@ -111,7 +111,7 @@ export const Footer = () => {
                   <a href="#">Blog</a>
                 </li> */}
                   <li className="font-light text-sm md:text-base pl-6">
-                    <a href="/#contact-us-section">Contact Us</a>
+                    <a href="/contact">Contact Us</a>
                   </li>
                   <li className="font-light text-sm md:text-base pl-6">
                     <a href="/blog">Blogs</a>
