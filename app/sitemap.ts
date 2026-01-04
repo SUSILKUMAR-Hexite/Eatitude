@@ -29,9 +29,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       modifiedOn: node.dateGmt ? new Date(node.dateGmt + 'Z') : undefined
     })),
+    {url: "/menu-innovation-and-strategy", priority: 0.8},
     {url: "/privacy-policy", priority: 0.8},
     {url: "/terms-conditions", priority: 0.8},
-    {url: "/contact", priority: 0.8}
+    {url: "/contact", priority: 0.8},
   ];
 
   return routes.map((route) => ({
