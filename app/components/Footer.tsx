@@ -45,9 +45,9 @@ export const Footer = () => {
                   height={150}
                 />
               </div>
-              <h4 className="secondary font-light text-base md:text-lg">
+              <h3 className="secondary font-light text-base md:text-lg">
                 Crafted with Flavour, driven by passion.
-              </h4>
+              </h3>
               <p className="text-sm font-light">
                 Eatitude helps F&B brands grow with bold ideas and tasty
                 strategies.
@@ -58,6 +58,7 @@ export const Footer = () => {
                     <a
                       href="https://www.instagram.com/eatitude_consultants/"
                       target="_blank"
+                      rel="noopener noreferrer"
                       title="Eatitude's Instagram URL"
                       dangerouslySetInnerHTML={{ __html: instagramLogo }}
                     />
@@ -66,6 +67,7 @@ export const Footer = () => {
                     <a
                       href="https://twitter.com/Eatitude_?s=20&t=1jVK0xONVg6xgQD9btP8Bg"
                       target="_blank"
+                      rel="noopener noreferrer"
                       title="Eatitude's X URL"
                       dangerouslySetInnerHTML={{ __html: twitterLogo }}
                     />
@@ -74,6 +76,7 @@ export const Footer = () => {
                     <a
                       href="https://www.facebook.com/eatitudeconsultants/"
                       target="_blank"
+                      rel="noopener noreferrer"
                       title="Eatitude's Facebook URL"
                       dangerouslySetInnerHTML={{ __html: facebookLogo }}
                     />
@@ -82,6 +85,7 @@ export const Footer = () => {
                     <a
                       href="https://www.linkedin.com/company/eatitude-consultants/"
                       target="_blank"
+                      rel="noopener noreferrer"
                       title="Eatitude's LinkedIn URL"
                       dangerouslySetInnerHTML={{ __html: linkedInLogo }}
                     />
@@ -91,9 +95,9 @@ export const Footer = () => {
             </aside>
             <div className="flex flex-1 flex-wrap gap-6 justify-start lg:justify-center">
               <div className="footer-group w-[200px] min-w-[200px] flex-1">
-                <h6 className="font-medium mb-4 secondary text-base md:text-lg">
+                <h4 className="font-medium mb-4 secondary text-base md:text-lg">
                   Quick Links
-                </h6>
+                </h4>
                 <ul className="flex flex-col gap-2 links-group">
                   <li className="font-light text-sm md:text-base pl-6">
                     <a href="/#hero-section">Home</a>
@@ -119,9 +123,9 @@ export const Footer = () => {
                 </ul>
               </div>
               <div className="footer-group w-[200px] min-w-[200px] flex-1">
-                <h6 className="font-medium mb-4 secondary text-lg">
+                <h4 className="font-medium mb-4 secondary text-lg">
                   Legal & Info
-                </h6>
+                </h4>
                 <ul className="flex flex-col gap-2 links-group">
                   <li className="font-light text-sm md:text-base pl-6">
                     <a href="/privacy-policy">Privacy Policy</a>
@@ -135,12 +139,13 @@ export const Footer = () => {
                 </ul>
               </div>
               <div className="footer-group w-[200px] min-w-[200px] flex-1">
-                <h6 className="font-medium mb-4 secondary text-lg">Contact</h6>
+                <h4 className="font-medium mb-4 secondary text-lg">Contact</h4>
                 <ul className="flex flex-col gap-2">
                   <li className="font-light text-sm md:text-base pl-6">
                     <a
                       href={`https://www.google.com/maps/dir/?api=1&destination=${LAT},${LONG}`}
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="flex gap-2 items-center"
                     >
                       {/* <span
@@ -156,6 +161,7 @@ export const Footer = () => {
                     <a
                       href="mailto:koushik@eatitude.com"
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="flex gap-2 items-center"
                     >
                       {/* <span
@@ -169,6 +175,7 @@ export const Footer = () => {
                     <a
                       href="https://wa.me/919600045168"
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="flex gap-2 items-center"
                     >
                       {/* <span

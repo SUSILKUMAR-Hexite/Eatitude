@@ -74,7 +74,7 @@ export default async function TermsConditions() {
               Welcome to Eatitude.com. These terms and conditions outline the
               rules and regulations for the use of Eatitude’s Website, located
               at{" "}
-              <a href="/" target="_blank" className="mixed-words">
+              <a href="/" target="_blank" rel="noopener noreferrer" className="mixed-words">
                 <span className="bold">www.eatitude.com.</span>
               </a>
             </p>

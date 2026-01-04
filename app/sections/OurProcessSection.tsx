@@ -38,7 +38,7 @@ const OurProcessBody = async () => {
           },
           className:
             "font-bold text-lg md:text-xl lg:text-2xl leading-8 md:leading-10 mb-1 md:mb-2 lg:mb-3 uppercase ml-8",
-          tag: "h4" as keyof JSX.IntrinsicElements,
+          tag: "h3" as keyof JSX.IntrinsicElements,
         };
 
         return (

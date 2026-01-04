@@ -119,7 +119,7 @@ const extendedComponentMap = {
 
 const extendedTagMap = {
   ...tagMap,
-  descriptionCnt: "h4",
+  descriptionCnt: "h3",
 };
 
 export const WhoWeServeSection = ({

@@ -39,7 +39,7 @@ const OurServicesBody = async () => {
               content: `<mark>&nbsp;${serviceTitle}&nbsp;</mark>`
             },
             className: 'text-sm md:text-base lg:text-lg font-extralight',
-            tag: 'h4' as keyof JSX.IntrinsicElements
+            tag: 'h3' as keyof JSX.IntrinsicElements
           }
 
           return (
