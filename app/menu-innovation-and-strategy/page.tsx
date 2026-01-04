@@ -1,7 +1,9 @@
 // import { fetchQueryData } from "@/utils/fetchQueryData";
 
 import { Card, MixedWords, Section } from "@/components";
+import { WhileInViewCard } from "@/components/WhileInViewCard";
 import { JSX } from "react";
+import "./page.css";
 
 const defaultSVG = `<svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M33.4068 12.2149V20.1319H46.337V11.9873C46.9919 11.7831 47.5919 11.4328 48.0917 10.9628C48.5914 10.4929 48.9778 9.91545 49.2217 9.27425C49.6486 8.14376 49.6092 6.89004 49.1123 5.78856C48.6153 4.68707 47.7014 3.82792 46.5714 3.39985C45.9281 3.16112 45.2389 3.07165 44.556 3.13822C44.2934 2.49697 43.9016 1.9166 43.4051 1.43321C42.9086 0.949832 42.318 0.573775 41.6699 0.328434C40.5308 -0.100145 39.2757 -0.104854 38.1334 0.315166C36.9912 0.735186 36.0381 1.55193 35.448 2.61633C33.3454 2.50732 31.3178 3.72962 30.537 5.8063C30.0701 7.03684 30.11 8.40227 30.6479 9.60348C31.1858 10.8047 32.1778 11.7437 33.4068 12.2149ZM47.6833 71.8446H14.252V80H65.7466V71.8446H47.6833ZM37.6896 28.9782L40.5566 32.1137L43.5258 29.2289C41.5898 28.9951 39.6386 28.9113 37.6896 28.9782Z" fill="#181A1B"/>
@@ -226,6 +228,23 @@ export default async function MenuInnovationStrategy() {
     tag: "h1" as keyof JSX.IntrinsicElements,
   };
 
+  const anotherTitleProps = {
+    attributes: {
+      content: `<em>Our Menu</em> Planning Process`,
+    },
+    className:
+      "font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center",
+    tag: "h2" as keyof JSX.IntrinsicElements,
+  };
+
+  const anotherSubtitleProps = {
+    attributes: {
+      content: `<mark>&nbsp;Step-by-Step&nbsp;</mark>&nbsp; to Menu Excellence`,
+    },
+    className: "text-sm md:text-base lg:text-lg text-center font-extralight",
+    tag: "p" as keyof JSX.IntrinsicElements,
+  };
+
   return (
     <main className="flex flex-col justify-center items-center overflow-hidden min-w-[300px] flex-1 min-h-svh">
       <Section className="py-8">
@@ -261,6 +280,82 @@ export default async function MenuInnovationStrategy() {
           Who Needs This Service
         </h2>
         <ServiceCards />
+      </Section>
+      <Section className="py-8">
+        <div className="light-ray" />
+        <div className="flex flex-col gap-3 md:gap-5">
+          <MixedWords {...anotherTitleProps} />
+          <MixedWords {...anotherSubtitleProps} />
+        </div>
+        <div className="timeline max-w-2xl mt-4">
+          <ul className="flex flex-col gap-4 lg:gap-8 relative">
+            <li className="grid gap-4 lg:gap-6 lg:min-h-[30vh]  place-items-center lg:grid-cols-[1fr_auto_1fr] grid-cols-[auto_auto_1fr]">
+              <div className="void-holder hidden lg:block"></div>
+              <div className="w-10 h-10 flex items-center justify-center icon-holder bg-linear-to-b from-[#e5a178] to-[#a7653d] rounded-full self-start">
+                <span className="text-lg font-bold text-[rgb(12,12,12)]">1</span>
+              </div>
+              <aside className="max-w-lg mt-4">
+                <WhileInViewCard className="px-5 lg:px-6 py-4 lg:py-5 rounded-lg flex flex-col gap-2">
+                  <p className="font-bold text-sm md:text-base lg:text-lg leading-6 flex-1">
+                    Menu Conceptualization
+                  </p>
+                  <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
+                    Develop innovative menu concepts that align with the
+                    restaurant's vision and engage the target audience.
+                  </p>
+                </WhileInViewCard>
+              </aside>
+            </li>
+            <li className="grid gap-4 lg:gap-6 lg:min-h-[30vh]  place-items-center lg:grid-cols-[1fr_auto_1fr] grid-cols-[auto_auto_1fr]">
+              <div className="void-holder hidden lg:block order-1 lg:order-3"></div>
+              <div className="w-10 h-10 flex items-center justify-center icon-holder bg-linear-to-b from-[#e5a178] to-[#a7653d] rounded-full self-start order-2">
+                <span className="text-lg font-bold text-[rgb(12,12,12)]">2</span>
+              </div>
+              <aside className="max-w-lg mt-4 order-3 lg:order-1">
+                <WhileInViewCard className="px-5 lg:px-6 py-4 lg:py-5 rounded-lg flex flex-col gap-2">
+                  <p className="font-bold text-sm md:text-base lg:text-lg leading-6 flex-1">
+                    Recipe Development
+                  </p>
+                  <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
+                    Craft and refine recipes, balancing flavors, textures, and scalability for consistent restaurant operations.
+                  </p>
+                </WhileInViewCard>
+              </aside>
+            </li>
+            <li className="grid gap-4 lg:gap-6 lg:min-h-[30vh]  place-items-center lg:grid-cols-[1fr_auto_1fr] grid-cols-[auto_auto_1fr]">
+              <div className="void-holder hidden lg:block"></div>
+              <div className="w-10 h-10 flex items-center justify-center icon-holder bg-linear-to-b from-[#e5a178] to-[#a7653d] rounded-full self-start">
+                <span className="text-lg font-bold text-[rgb(12,12,12)]">3</span>
+              </div>
+              <aside className="max-w-lg mt-4">
+                <WhileInViewCard className="px-5 lg:px-6 py-4 lg:py-5 rounded-lg flex flex-col gap-2">
+                  <p className="font-bold text-sm md:text-base lg:text-lg leading-6 flex-1">
+                    Menu Engineering
+                  </p>
+                  <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
+                    Optimize menu placement and pricing to boost profits, using data and psychology to highlight key items.
+                  </p>
+                </WhileInViewCard>
+              </aside>
+            </li>
+            <li className="grid gap-4 lg:gap-6 lg:min-h-[30vh]  place-items-center lg:grid-cols-[1fr_auto_1fr] grid-cols-[auto_auto_1fr]">
+              <div className="void-holder hidden lg:block order-1 lg:order-3"></div>
+              <div className="w-10 h-10 flex items-center justify-center icon-holder bg-linear-to-b from-[#e5a178] to-[#a7653d] rounded-full self-start order-2">
+                <span className="text-lg font-bold text-[rgb(12,12,12)]">4</span>
+              </div>
+              <aside className="max-w-lg mt-4 order-3 lg:order-1">
+                <WhileInViewCard className="px-5 lg:px-6 py-4 lg:py-5 rounded-lg flex flex-col gap-2">
+                  <p className="font-bold text-sm md:text-base lg:text-lg leading-6 flex-1">
+                    Menu Rollout
+                  </p>
+                  <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
+                    Introduce new menus, gather feedback, and refine offerings to enhance the dining experience continuously.
+                  </p>
+                </WhileInViewCard>
+              </aside>
+            </li>
+          </ul>
+        </div>
       </Section>
     </main>
   );
