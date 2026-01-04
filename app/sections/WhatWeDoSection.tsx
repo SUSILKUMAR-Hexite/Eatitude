@@ -38,7 +38,7 @@ const WhatWeDoBody = async () => {
           },
           className:
             "font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10",
-          tag: "h4" as keyof JSX.IntrinsicElements,
+          tag: "h3" as keyof JSX.IntrinsicElements,
         };
 
         return (

@@ -20,7 +20,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Eatitude | Leading Food and Beverage Consultants in India",
-  description: "Leading Food and Beverage Consultant in India",
+  description: "Eatitude is a modern food brand redefining everyday meals with bold flavours, quality ingredients, and thoughtfully crafted dining experiences.",
   alternates: {
     canonical: process.env.SITE_URL || "",
   },

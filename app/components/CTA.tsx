@@ -20,6 +20,7 @@ export const CTA = ({
             <a
               href={href}
               target="_blank"
+              rel="noopener noreferrer"
               className={clsx(
                 "flashy-cta border-none outline-none relative cursor-pointer bg-[#181A1B]",
                 className

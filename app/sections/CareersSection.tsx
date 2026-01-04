@@ -64,7 +64,7 @@ const CareerCards = async () => {
           },
           className:
             "font-bold text-sm md:text-base lg:text-lg leading-6 flex-1",
-          tag: "h4" as keyof JSX.IntrinsicElements,
+          tag: "h3" as keyof JSX.IntrinsicElements,
         };
 
         return (

@@ -13,7 +13,7 @@ const OurStoryCoverImage = ({ block }: { block: any }) => {
     <figure className="w-60 md:w-80 min-w-60 md:min-w-80 aspect-square mb-6 md:mb-0 bubbles md:self-start">
       <Image
         src={url}
-        alt={alt}
+        alt={title}
         title={title}
         className="w-full h-full object-contain"
         style={{ filter: "drop-shadow(2px 4px 6px rgba(0,0,0,.25)" }}

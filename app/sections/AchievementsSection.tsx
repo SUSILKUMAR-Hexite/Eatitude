@@ -38,7 +38,7 @@ const AchievementsBody = async () => {
               <Card className="p-6 flex gap-4 rounded-xl md:w-fit">
                 <div
                   className="achievement-icon w-6 h-6 lg:w-8 lg:h-8"
-                  aria-label={`${achievementTitle} Icon`}
+                  title={`${achievementTitle} Icon`}
                   dangerouslySetInnerHTML={{ __html: achievementIcon }}
                   style={{ color: "#E96F24" }}
                 />
@@ -46,9 +46,9 @@ const AchievementsBody = async () => {
                   <p className="text-sm md:text-base lg:text-lg font-semibold">
                     {achievementTitle}
                   </p>
+                  <span className="sr-only">{achievementStats}</span>
                   <span
                     className="w-40 h-8 md:h-10 mb-4 md:mb-6 text-3xl md:text-4xl font-bold"
-                    aria-label={`${achievementStats}`}
                     style={
                       {
                         "--achievement-count": achievementStats,

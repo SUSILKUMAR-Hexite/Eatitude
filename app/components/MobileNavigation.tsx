@@ -30,6 +30,7 @@ export const MobileNavigation = ({links}: {links: LinkType[]}) => {
         className="w-6 h-6 flex md:hidden"
         dangerouslySetInnerHTML={{ __html: hamburgerIcon }}
         onClick={toggleNavigation}
+        aria-label="Menu Toggler"
       />
       <div
         className="w-fit h-full fixed z-2 top-0 min-w-[300px] rounded-r-2xl backdrop-blur-lg p-6 md:hidden mobile-menu transition-[3s]"
