@@ -44,6 +44,7 @@ export const MobileNavigation = ({links}: {links: LinkType[]}) => {
           className="w-6 h-6 ml-auto block"
           dangerouslySetInnerHTML={{ __html: closeIcon }}
           onClick={toggleNavigation}
+          aria-label="Toggle Navigation Visibility"
         />
         <div className="mt-10 flex flex-col">
           <ul className="flex flex-col gap-6">
