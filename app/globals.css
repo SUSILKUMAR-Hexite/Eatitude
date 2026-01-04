@@ -140,7 +140,7 @@ body {
     }
   }
 
-  h6 {
+  h4 {
     @apply relative inline-block z-1 whitespace-nowrap font-bold text-sm md:text-base px-3 py-0.25 text-[#181A1B];
 
     &::before {

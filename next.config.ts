@@ -40,7 +40,13 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; img-src 'self' https: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' https: data:; connect-src 'self' https://wp-headless-cms.eatitude.com;",
+              "default-src 'self'; " +
+              "img-src 'self' https: data:; " +
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; " +
+              "style-src 'self' 'unsafe-inline'; " +
+              "font-src 'self' https: data:; " +
+              "connect-src 'self' https:; " +
+              "frame-src https:;",
           },
         ],
       },
