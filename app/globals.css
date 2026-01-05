@@ -110,14 +110,14 @@ body {
       position: relative;
       width: fit-content;
 
-      a {
+      a {        
         &::before {
           content: "";
           width: 0%;
           height: 1px;
           border: 1px solid #ee8f54;
           position: absolute;
-          bottom: 0;
+          bottom: -2px;
           opacity: 0;
           mask-image: linear-gradient(to right, #000 60%, transparent);
         }

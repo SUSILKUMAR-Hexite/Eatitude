@@ -99,26 +99,51 @@ export const Footer = () => {
                   Quick Links
                 </h4>
                 <ul className="flex flex-col gap-2 links-group">
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/#hero-section">Home</a>
                   </li>
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/#our-story-section">Our Story</a>
                   </li>
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/#our-services-section">Our Services</a>
                   </li>
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/#testimonials-section">Testimonials</a>
                   </li>
-                  {/* <li className="font-light text-sm md:text-base pl-6">
+                  {/* <li className="font-light text-xs md:text-sm pl-6">
                   <a href="#">Blog</a>
                 </li> */}
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/contact">Contact Us</a>
                   </li>
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/blog">Blogs</a>
+                  </li>
+                </ul>
+              </div>
+              <div className="footer-group w-[200px] min-w-[200px] flex-1">
+                <h4 className="font-medium mb-4 secondary text-base md:text-lg">
+                  Services
+                </h4>
+                <ul className="flex flex-col gap-2 links-group">
+                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
+                    <a href="/menu-innovation-and-strategy">Menu Innovation and Strategy</a>
+                  </li>
+                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
+                    <a href="/manpower-consulting">Manpower consulting</a>
+                  </li>
+                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
+                    <a href="/material-sourcing">Materials Sourcing</a>
+                  </li>
+                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
+                    <a href="/machinery-and-equipment">Machinery and Equipment</a>
+                  </li>
+                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
+                    <a href="/management-consulting">Management Consulting</a>
+                  </li>
+                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
+                    <a href="/food-and-beverage-marketing-strategy">F&B Marketing Strategy</a>
                   </li>
                 </ul>
               </div>
@@ -127,13 +152,13 @@ export const Footer = () => {
                   Legal & Info
                 </h4>
                 <ul className="flex flex-col gap-2 links-group">
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/privacy-policy">Privacy Policy</a>
                   </li>
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/terms-conditions">Terms & Conditions</a>
                   </li>
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/#careers-section">Careers</a>
                   </li>
                 </ul>
@@ -141,7 +166,7 @@ export const Footer = () => {
               <div className="footer-group w-[200px] min-w-[200px] flex-1">
                 <h4 className="font-medium mb-4 secondary text-lg">Contact</h4>
                 <ul className="flex flex-col gap-2">
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a
                       href={`https://www.google.com/maps/dir/?api=1&destination=${LAT},${LONG}`}
                       target="_blank"
@@ -157,7 +182,7 @@ export const Footer = () => {
                       </span>
                     </a>
                   </li>
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a
                       href="mailto:koushik@eatitude.com"
                       target="_blank"
@@ -171,7 +196,7 @@ export const Footer = () => {
                       <span>koushik@eatitude.com</span>
                     </a>
                   </li>
-                  <li className="font-light text-sm md:text-base pl-6">
+                  <li className="font-light text-xs md:text-sm pl-6">
                     <a
                       href="https://wa.me/919600045168"
                       target="_blank"
