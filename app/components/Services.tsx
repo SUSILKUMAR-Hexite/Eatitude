@@ -1,4 +1,4 @@
-import {Card, MixedWords, Section} from "@components";
+import { Card, MixedWords, Section } from "@components";
 import { JSX } from "react";
 
 const defaultSVG = `<svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -27,77 +27,74 @@ const foodTruckIcon = `<svg xmlns="http://www.w3.org/2000/svg" xml:space="preser
 
 const bistroIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" xml:space="preserve" viewBox="0 0 45.001 45.001" fill="currentColor"><path d="M42.73 21.939c-.525-8.071-6.996-14.56-15.197-15.313.066-.182.109-.375.109-.58a1.707 1.707 0 0 0-3.412 0c0 .205.043.398.106.58-8.197.753-14.668 7.242-15.195 15.313h-2.27c0 1.139.924 2.063 2.064 2.063h1.851c-2.144 1.083-5.095 3.995-5.095 3.995l6.771 6.841 2.418-1.446h13.78l9.389-9.39h4.889c1.14 0 2.063-.924 2.063-2.063H42.73zm-14.886 6.99h-6.438c-.914 0-3.063-1.996-3.063-1.996h5.714c2.605 0 3.916-2.05 4.359-2.931h6.01c-2.356 1.33-6.582 4.927-6.582 4.927zM4.08 27.562l9.021 9.021-4.08 4.078L0 31.64l4.08-4.078z"/></svg>`;
 
-const ServiceCards = async () => {
-  // const data = await fetchQueryData(CAREERS_QUERY);
+const iconReference: any = {
+  "1": pubIcon,
+  "2": fineDiningIcon,
+  "3": casualDiningIcon,
+  "4": quickServiceIcon,
+  "5": restaurantIcon,
+  "6": bistroIcon,
+  "7": cafeIcon,
+  "8": bakeryIcon,
+  "9": kioskIcon,
+  "10": foodTruckIcon,
+};
 
-  // if (!data) return null;
+const defaultServices = [
+  {
+    serviceTitle: "Pub",
+    serviceDescription:
+      "We streamline menu planning for enticing selections and vibrant events.",
+  },
+  {
+    serviceTitle: "Fine Dining Restaurant",
+    serviceDescription:
+      "We optimize FDR menu planning for culinary excellence and personalized service.",
+  },
+  {
+    serviceTitle: "Casual Dining Restaurant",
+    serviceDescription:
+      "We prioritize CDR menu planning for family-friendly options and affordable pricing.",
+  },
+  {
+    serviceTitle: "Quick Service Restaurant",
+    serviceDescription:
+      "We focus on efficient menu planning for reliable, fast service catering to busy individuals.",
+  },
+  {
+    serviceTitle: "Restaurant",
+    serviceDescription:
+      "We customize menu planning to match each restaurant's concept and needs.",
+  },
+  {
+    serviceTitle: "Bistro",
+    serviceDescription:
+      "We ensure efficient menu planning for bistro curated selections and cozy ambiance.",
+  },
+  {
+    serviceTitle: "Cafe",
+    serviceDescription:
+      "We handle menu planning to create inviting cafe atmospheres with fresh treats.",
+  },
+  {
+    serviceTitle: "Bakery",
+    serviceDescription:
+      "We optimize menu planning for bakery aromas, baked goods, and charming displays.",
+  },
+  {
+    serviceTitle: "Kiosk",
+    serviceDescription:
+      "We implement menu planning to boost kiosk visibility and attract diverse clientele.",
+  },
+  {
+    serviceTitle: "Food Truck",
+    serviceDescription:
+      "We manage menu planning for unique offerings and memorable food truck experiences.",
+  },
+];
 
-  // const { career: careers } = data?.acfOptionsCareers?.careers;
-
-  // if (!careers) return null;
-
-  const services = [
-    {
-      serviceTitle: "Pub",
-      serviceDescription:
-        "We streamline menu planning for enticing selections and vibrant events.",
-      serviceIcon: pubIcon,
-    },
-    {
-      serviceTitle: "Fine Dining Restaurant",
-      serviceDescription:
-        "We optimize FDR menu planning for culinary excellence and personalized service.",
-      serviceIcon: fineDiningIcon,
-    },
-    {
-      serviceTitle: "Casual Dining Restaurant",
-      serviceDescription:
-        "We prioritize CDR menu planning for family-friendly options and affordable pricing.",
-      serviceIcon: casualDiningIcon,
-    },
-    {
-      serviceTitle: "Quick Service Restaurant",
-      serviceDescription:
-        "We focus on efficient menu planning for reliable, fast service catering to busy individuals.",
-      serviceIcon: quickServiceIcon,
-    },
-    {
-      serviceTitle: "Restaurant",
-      serviceDescription:
-        "We customize menu planning to match each restaurant's concept and needs.",
-      serviceIcon: restaurantIcon,
-    },
-    {
-      serviceTitle: "Bistro",
-      serviceDescription:
-        "We ensure efficient menu planning for bistro curated selections and cozy ambiance.",
-      serviceIcon: bistroIcon,
-    },
-    {
-      serviceTitle: "Cafe",
-      serviceDescription:
-        "We handle menu planning to create inviting cafe atmospheres with fresh treats.",
-      serviceIcon: cafeIcon,
-    },
-    {
-      serviceTitle: "Bakery",
-      serviceDescription:
-        "We optimize menu planning for bakery aromas, baked goods, and charming displays.",
-      serviceIcon: bakeryIcon,
-    },
-    {
-      serviceTitle: "Kiosk",
-      serviceDescription:
-        "We implement menu planning to boost kiosk visibility and attract diverse clientele.",
-      serviceIcon: kioskIcon,
-    },
-    {
-      serviceTitle: "Food Truck",
-      serviceDescription:
-        "We manage menu planning for unique offerings and memorable food truck experiences.",
-      serviceIcon: foodTruckIcon,
-    },
-  ];
+const ServiceCards = ({ services }: { services: any }) => {
+  if(services?.length !== Object.keys(iconReference).length) return;
 
   return (
     <ul className="my-4 w-full lg:my-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(350px,0.6fr))] gap-4 justify-center">
@@ -121,7 +118,7 @@ const ServiceCards = async () => {
                   className="w-6 h-6 md:w-8 md:h-8"
                   style={{ color: "#E96F24" }}
                   dangerouslySetInnerHTML={{
-                    __html: service?.serviceIcon || defaultSVG,
+                    __html: iconReference[`${index + 1}`] || defaultSVG,
                   }}
                 />
                 <MixedWords {...serviceTitleProps} />
@@ -137,13 +134,13 @@ const ServiceCards = async () => {
   );
 };
 
-export const Services = () => {
+export const Services = ({ services = defaultServices }: { services?: any }) => {
   return (
     <Section animate={false} className="relative max-w-5xl my-6">
       <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
-        Who Needs This Service
+        Who Needs This Service?
       </h2>
-      <ServiceCards />
+      <ServiceCards services={services} />
     </Section>
   );
 };

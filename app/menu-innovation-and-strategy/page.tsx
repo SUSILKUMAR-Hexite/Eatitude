@@ -120,8 +120,6 @@ export default async function MenuInnovationStrategy() {
           <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
             Our Approach
           </h2>
-        </div>
-        <div className="max-w-4xl">
           <p className="text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base">
             We believe every great menu tells a story. Our approach combines
             strategic analysis, creative innovation, and operational
@@ -131,7 +129,6 @@ export default async function MenuInnovationStrategy() {
         </div>
         <OurApproachBody />
       </Section>
-
       <Services />
       <Section className="py-8">
         <div className="light-ray" />

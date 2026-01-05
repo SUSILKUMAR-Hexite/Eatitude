@@ -11,11 +11,58 @@ import { JSX } from "react";
 
 import { WhileInViewCard } from "@/components/WhileInViewCard";
 
-const headingClass =
-  "font-bold text-lg md:text-xl lg:text-2xl policy-heading bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent relative";
-
-const primaryTextClass =
-  "leading-7 md:leading-8 text-sm md:text-base lg:text-lg policy-primary-text";
+const services = [
+  {
+    serviceTitle: "Pub",
+    serviceDescription:
+      "Increase footfall and customer engagement with targeted campaigns.",
+  },
+  {
+    serviceTitle: "Fine Dining Restaurant",
+    serviceDescription:
+      "Elevate your brand's prestige and attract high-end clientele.",
+  },
+  {
+    serviceTitle: "Casual Dining Restaurant",
+    serviceDescription:
+      "Boost customer loyalty and drive repeat business.",
+  },
+  {
+    serviceTitle: "Quick Service Restaurant",
+    serviceDescription:
+      "Enhance visibility and streamline promotions for faster sales.",
+  },
+  {
+    serviceTitle: "Restaurant",
+    serviceDescription:
+      "Improve brand recognition and attract diverse clientele.",
+  },
+  {
+    serviceTitle: "Bistro",
+    serviceDescription:
+      "Highlight your unique ambiance to draw more guests.",
+  },
+  {
+    serviceTitle: "Cafe",
+    serviceDescription:
+      "Create buzz around your offerings and increase daily visits.",
+  },
+  {
+    serviceTitle: "Bakery",
+    serviceDescription:
+      "Promote specialty items and seasonal treats effectively.",
+  },
+  {
+    serviceTitle: "Kiosk",
+    serviceDescription:
+      "Attract passing traffic with eye-catching promotions.",
+  },
+  {
+    serviceTitle: "Food Truck",
+    serviceDescription:
+      "Maximize location-based promotions for greater reach.",
+  },
+];
 
 const OurMarketingServices = () => {
   const ourMarkertingServices = [
@@ -122,8 +169,6 @@ export default async function FoodAndBeverageMarketingStrategy() {
           <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
             Our Dynamic Marketing Services
           </h2>
-        </div>
-        <div className="max-w-4xl">
           <p className="text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base">
             Boost your food and beverage business with dynamic marketing
             strategies tailored to increase visibility, customer engagement, and
@@ -132,7 +177,7 @@ export default async function FoodAndBeverageMarketingStrategy() {
         </div>
         <OurMarketingServices />
       </Section>
-      <Services />
+      <Services services={services} />
       <Section className="py-8">
         <div className="light-ray" />
         <div className="flex flex-col gap-3 md:gap-5">

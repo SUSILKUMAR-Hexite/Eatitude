@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-const CURRENT_URL = 'food-&-beverage-marketing-strategy';
+const CURRENT_URL = 'management-consulting';
 
 export const metadata: Metadata = {
-  title: "Eatitude | Food & Beverage Marketing Strategy",
-  description: "Innovative F&B Marketing Tactics To Spice Up Your Business",
+  title: "Eatitude | Management Consulting",
+  description: "Elevate Your F&B; Business With An Expert Management Consulting Solution",
   alternates: {
     canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
   },
