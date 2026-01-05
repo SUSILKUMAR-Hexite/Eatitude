@@ -6,3 +6,5 @@ export * from './Section';
 export * from './Footer';
 export * from './Header';
 export * from './MobileNavigation';
+export * from './OutroSection';
+export * from './Services';

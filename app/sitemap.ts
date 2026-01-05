@@ -27,17 +27,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogs.map(({ node }: { node: any }) => ({
       url: `/blog/${decodeID(node.id)}/${node.slug}`,
       priority: 0.8,
-      modifiedOn: node.dateGmt ? new Date(node.dateGmt + 'Z') : undefined
+      modifiedOn: node.dateGmt ? new Date(node.dateGmt + "Z") : undefined,
     })),
-    {url: "/menu-innovation-and-strategy", priority: 0.8},
-    {url: "/privacy-policy", priority: 0.8},
-    {url: "/terms-conditions", priority: 0.8},
-    {url: "/contact", priority: 0.8},
+    { url: "/menu-innovation-and-strategy", priority: 0.8 },
+    { url: "/manpower-consulting", priority: 0.8 },
+    { url: "/food-&-beverage-marketing-strategy", priority: 0.8 },
+    { url: "/privacy-policy", priority: 0.8 },
+    { url: "/terms-conditions", priority: 0.8 },
+    { url: "/contact", priority: 0.8 },
   ];
 
   return routes.map((route) => ({
     url: SITE_URL + route.url,
     priority: route.priority,
-    lastModified: route.modifiedOn
+    lastModified: route.modifiedOn,
   }));
 }
