@@ -17,7 +17,7 @@ const ACHIEVEMENTS_QUERY = `query indexPageData {
   }
 }`;
 
-const AchievementsBody = async () => {
+export const AchievementsBody = async () => {
   const data = await fetchQueryData(ACHIEVEMENTS_QUERY);
 
   if(!data) return null;

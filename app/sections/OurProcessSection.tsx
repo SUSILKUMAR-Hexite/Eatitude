@@ -4,6 +4,7 @@ import { fetchQueryData } from "@/utils/fetchQueryData";
 import { GroupedEditorBlock } from "@/utils/types";
 import { Card, Section, MixedWords } from "@components";
 import { JSX } from "react";
+import { FancyCard } from "@/components/FancyCard";
 
 const OUR_PROCESS_QUERY = `query indexPageData {
  acfOptionsOurProcess {
@@ -26,44 +27,13 @@ const OurProcessBody = async () => {
 
   if (!ourProcesses) return null;
 
-  return (
-    <ul className="w-full grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(320px,0.8fr))] gap-12 md:gap-16 mt-8 md:mt-12 lg:mt-14 pl-6 lg:pl-10 justify-center">
-      {ourProcesses.map((ourProcess: any, index: number) => {
-        const { ourProcessDescription, ourProcessIcon, ourProcessTitle } =
-          ourProcess;
+  const modified = ourProcesses.map((process: any) => {
+    const {ourProcessDescription, ourProcessIcon, ourProcessTitle} = process;
 
-        const ourProcessTitleProps = {
-          attributes: {
-            content: `<em>${ourProcessTitle}</em>`,
-          },
-          className:
-            "font-bold text-lg md:text-xl lg:text-2xl leading-8 md:leading-10 mb-1 md:mb-2 lg:mb-3 uppercase ml-8",
-          tag: "h3" as keyof JSX.IntrinsicElements,
-        };
+    return {title: ourProcessTitle, description: ourProcessDescription, icon: ourProcessIcon}
+  })
 
-        return (
-          <li
-            key={`our-process-card-${index}`}
-            className="with-hovering-badge top-left relative w-full max-w-[450px]"
-          >
-            <Card className="rounded-2xl p-5 lg:p-6 h-full">
-              <MixedWords {...ourProcessTitleProps} />
-              <span className="mt-2 md:mt-3 leading-6 md:leading-7 text-xs md:text-sm font-light">
-                {ourProcessDescription}
-              </span>
-            </Card>
-            <div className="badge flex items-center justify-center w-fit p-4">
-              <div
-                className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10"
-                style={{ color: "#E96F24" }}
-                dangerouslySetInnerHTML={{ __html: ourProcessIcon }}
-              />
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  );
+  return <FancyCard infos={modified}/>
 };
 
 const extendedComponentMap = {

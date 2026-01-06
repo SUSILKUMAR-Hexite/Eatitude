@@ -17,7 +17,7 @@ const WHAT_WE_DO_QUERY = `query indexPageData {
   }
 }`;
 
-const WhatWeDoBody = async () => {
+export const WhatWeDoBody = async () => {
   const data = await fetchQueryData(WHAT_WE_DO_QUERY);
 
   if (!data) return null;

@@ -1,6 +1,7 @@
 import { Card, MixedWords, Section, CTA, OutroSection } from "@/components";
 import { JSX } from "react";
 import { Marquee } from "@/components/WhoWeServe";
+import { CareerCards } from "@/sections";
 
 const headingClass =
   "font-bold text-lg md:text-xl lg:text-2xl policy-heading bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent relative";
@@ -23,7 +24,7 @@ export default async function ManPowerConsulting() {
       content: '<a href="/contact"><span>Apply for Jobs</span></a>',
     },
     className:
-      "text-xs lg:text-sm inline-block w-fit text-center whitespace-nowrap",
+      "text-xs lg:text-sm inline-block w-fit text-center self-center whitespace-nowrap",
   };
 
   return (
@@ -59,9 +60,8 @@ export default async function ManPowerConsulting() {
               job openings and find a role that fuels your passion and advances
               your career in the dynamic food and beverage industry.
             </p>
-            <p className={`${primaryTextClass} text-center mt-4`}>
-              We currently have no job openings
-            </p>
+            <CareerCards/>
+            <CTA {...CTAProps}/>
           </div>
         </div>
       </div>

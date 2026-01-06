@@ -111,6 +111,9 @@ export const Footer = () => {
                   <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/#testimonials-section">Testimonials</a>
                   </li>
+                  <li className="font-light text-xs md:text-sm pl-6">
+                    <a href="/about-us">About us</a>
+                  </li>
                   {/* <li className="font-light text-xs md:text-sm pl-6">
                   <a href="#">Blog</a>
                 </li> */}
@@ -159,7 +162,7 @@ export const Footer = () => {
                     <a href="/terms-conditions">Terms & Conditions</a>
                   </li>
                   <li className="font-light text-xs md:text-sm pl-6">
-                    <a href="/#careers-section">Careers</a>
+                    <a href="/career">Careers</a>
                   </li>
                 </ul>
               </div>

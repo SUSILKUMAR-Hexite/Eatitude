@@ -37,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "/food-and-beverage-marketing-strategy", priority: 0.8 },
     { url: "/privacy-policy", priority: 0.8 },
     { url: "/terms-conditions", priority: 0.8 },
+    { url: "/career", priority: 0.8 },
     { url: "/contact", priority: 0.8 },
   ];
 

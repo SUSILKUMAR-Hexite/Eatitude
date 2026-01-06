@@ -44,7 +44,7 @@ const CareerBadge = () => {
   );
 };
 
-const CareerCards = async () => {
+export const CareerCards = async () => {
   const data = await fetchQueryData(CAREERS_QUERY);
 
   if (!data) return null;
