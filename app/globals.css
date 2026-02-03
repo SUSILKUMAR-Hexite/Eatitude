@@ -1050,10 +1050,10 @@ div:has(> .no-scrollbar) {
     }
 
     input[type="file"] {
-      &:hover::file-selector-button{
+      &:hover::file-selector-button {
         @apply opacity-100;
       }
-      
+
       &::file-selector-button {
         @apply px-2 py-0.5 cursor-pointer text-xs rounded-xs font-semibold bg-linear-to-r from-[#e96f24] to-[#e27735] opacity-80 transition-opacity text-[#181a1b];
 
@@ -1061,6 +1061,11 @@ div:has(> .no-scrollbar) {
           @apply opacity-100;
         }
       }
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
     }
 
     input[type="text"],
