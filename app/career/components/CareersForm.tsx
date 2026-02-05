@@ -15,15 +15,15 @@ const fields = [
         subFields: [
           {
             fieldLabel: "First Name",
-            fieldName: "client-first-name",
-            fieldId: "career-first-name",
+            fieldName: "client-firstname",
+            fieldId: "career-firstname",
             fieldType: "text",
             required: true,
           },
           {
             fieldLabel: "Last Name",
-            fieldName: "client-last-name",
-            fieldId: "career-last-name",
+            fieldName: "client-lastname",
+            fieldId: "career-lastname",
             fieldType: "text",
             required: false,
           },
@@ -143,13 +143,13 @@ const fields = [
         fieldType: "radio",
         required: true,
         options: [
-          { value: "yes", id: "client-work-yes", label: "Yes" },
-          { value: "no", id: "client-work-no", label: "No" },
+          { value: "Yes", id: "client-work-yes", label: "Yes" },
+          { value: "No", id: "client-work-no", label: "No" },
         ],
       },
       {
         fieldLabel: "Post Applied For",
-        fieldName: "client-applied",
+        fieldName: "client-applied-for",
         fieldId: "applied",
         fieldType: "text",
         required: true,
@@ -492,18 +492,18 @@ export const CareersForm = () => {
 
   return (
     <form className="career-form w-fit lg:w-full">
-      <Card className="p-6 md:p-8 min-w-[300px] flex flex-col gap-2 rounded-2xl">
-        <div className="career-fields flex flex-col lg:flex-row lg:justify-between gap-12">
+      <Card className="p-8 lg:p-12 min-w-[300px] flex flex-col gap-2 rounded-2xl">
+        <div className="career-fields flex flex-col lg:justify-between gap-8">
           {fields.map((fieldObj: any, index: number) => {
             return (
               <div
                 key={`field-index-${index}`}
-                className="sm:min-w-[250] md:min-w-[300]"
+                className="sm:min-w-[250] md:min-w-[300] careers-fields-block"
               >
-                <span className="block mb-4 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
+                <span className="block mb-6 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
                   {fieldObj.fieldCategory}
                 </span>
-                <div className="flex flex-col gap-4">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-x-8 gap-y-4">
                   {fieldObj.fields.map((field: any, fieldIndex: number) => (
                     <FieldRenderer
                       index={fieldIndex}
