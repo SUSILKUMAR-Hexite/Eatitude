@@ -1,6 +1,5 @@
 import { ContactForm } from "@/components/ContactForm";
 import { fetchQueryData } from "@/utils/fetchQueryData";
-import { ClassMapType } from "@/utils/types";
 import groupByParent from "@/utils/groupByParent";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
 import { BlockRenderer } from "@/utils/BlockRenderer";

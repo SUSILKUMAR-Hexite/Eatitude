@@ -3,6 +3,7 @@
 import { Card } from "@/components";
 import clsx from "clsx";
 import { useRef, useState } from "react";
+import TurnStile from "@components/TurnStile";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 
@@ -442,7 +443,11 @@ export const CareersForm = () => {
 
   const phoneInputRef = useRef<any>(null);
 
+  const [token, setToken] = useState("");
+
   const [error, setError] = useState({ status: false, msg: "" });
+
+  const [loading, setLoading] = useState(false);
 
   const handleError = (msg: string) => setError({ status: msg !== "", msg });
 
@@ -491,33 +496,46 @@ export const CareersForm = () => {
   };
 
   return (
-    <form className="career-form w-fit lg:w-full">
-      <Card className="p-8 lg:p-12 min-w-[300px] flex flex-col gap-2 rounded-2xl">
-        <div className="career-fields flex flex-col lg:justify-between gap-8">
-          {fields.map((fieldObj: any, index: number) => {
-            return (
-              <div
-                key={`field-index-${index}`}
-                className="sm:min-w-[250] md:min-w-[300] careers-fields-block"
-              >
-                <span className="block mb-6 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
-                  {fieldObj.fieldCategory}
-                </span>
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-x-8 gap-y-4">
-                  {fieldObj.fields.map((field: any, fieldIndex: number) => (
-                    <FieldRenderer
-                      index={fieldIndex}
-                      fieldData={field}
-                      key={`field-${fieldIndex}`}
-                      renderCustomField={renderCustomField}
-                    />
-                  ))}
+    <>
+      <form className="career-form w-fit lg:w-full">
+        <Card className="p-8 lg:p-12 min-w-[300px] flex flex-col gap-2 rounded-2xl">
+          <div className="career-fields flex flex-col lg:justify-between gap-8">
+            {fields.map((fieldObj: any, index: number) => {
+              return (
+                <div
+                  key={`field-index-${index}`}
+                  className="sm:min-w-[250] md:min-w-[300] careers-fields-block"
+                >
+                  <span className="block mb-6 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
+                    {fieldObj.fieldCategory}
+                  </span>
+                  <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-x-8 gap-y-4">
+                    {fieldObj.fields.map((field: any, fieldIndex: number) => (
+                      <FieldRenderer
+                        index={fieldIndex}
+                        fieldData={field}
+                        key={`field-${fieldIndex}`}
+                        renderCustomField={renderCustomField}
+                      />
+                    ))}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </Card>
-    </form>
+              );
+            })}
+          </div>
+          <button
+            className="px-2 py-1.5 mt-4 text-[#181A1B] font-bold cursor-pointer rounded-4xl self-end min-w-[200px]"
+            disabled={!token || loading}
+          >
+            {!token || loading ? (
+              <div className="loader mx-auto" />
+            ) : (
+              <span>Submit</span>
+            )}
+          </button>
+        </Card>
+      </form>
+      <TurnStile onVerify={(t: string) => setToken(t)}/>
+    </>
   );
 };
