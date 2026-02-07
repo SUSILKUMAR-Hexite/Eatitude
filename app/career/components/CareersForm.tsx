@@ -1,11 +1,39 @@
 "use client";
 
+import { sendFormData } from "@/server/actions";
 import { Card } from "@/components";
 import clsx from "clsx";
 import { useRef, useState } from "react";
+import React from "react";
 import TurnStile from "@components/TurnStile";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
+import { isValidPhoneNumber } from "react-phone-number-input";
+
+const FILE_RULES = {
+  "client-recent-photo": { maxMB: 2, types: ["image/jpeg", "image/png"] },
+  "client-salary-slip": { maxMB: 2, types: ["application/pdf"] },
+  "client-appointment-letter": { maxMB: 2, types: ["application/pdf"] },
+};
+
+const validateFiles = (formData: FormData) => {
+  for (const [name, rules] of Object.entries(FILE_RULES)) {
+    const file = formData.get(name) as File | null;
+    if (!file) continue;
+
+    const sizeMB = file.size / (1024 * 1024);
+
+    if (sizeMB > rules.maxMB) {
+      return `${name.replaceAll("-", " ")} exceeds ${rules.maxMB}MB`;
+    }
+
+    if (!rules.types.includes(file.type)) {
+      return `${name.replaceAll("-", " ")} has invalid file type`;
+    }
+  }
+
+  return "";
+};
 
 const fields = [
   {
@@ -340,6 +368,14 @@ const FieldRenderer = ({
   const isInput =
     fieldType === "text" || fieldType === "email" || fieldType === "file";
 
+  const acceptAttrs =
+    fieldType === "file"
+      ? {
+          accept:
+            FILE_RULES[fieldName as keyof typeof FILE_RULES]?.types?.join(","),
+        }
+      : {};
+
   const isDate = fieldType === "date";
 
   const isNumber = fieldType === "number";
@@ -370,6 +406,7 @@ const FieldRenderer = ({
           name={fieldName}
           id={fieldId}
           placeholder={placeHolder}
+          {...acceptAttrs}
         />
       )}
       {isNumber && (
@@ -438,10 +475,12 @@ const FieldRenderer = ({
   );
 };
 
-export const CareersForm = () => {
-  const [phone, setPhone] = useState<string | undefined>();
+export const CareersForm = ({ block }: { block: any }) => {
+  const { id, hash } = block?.innerBlocks[0].attributes;
 
-  const phoneInputRef = useRef<any>(null);
+  if (!id || !hash) return;
+
+  const [phones, setPhones] = useState<Record<string, string | undefined>>({});
 
   const [token, setToken] = useState("");
 
@@ -469,12 +508,11 @@ export const CareersForm = () => {
           international
           defaultCountry="IN"
           countryCallingCodeEditable={false}
-          value={phone}
+          value={phones[field.fieldName]}
           onChange={(value) => {
-            setPhone(value);
+            setPhones((prev) => ({ ...prev, [field.fieldName]: value }));
             if (error.status) handleError("");
           }}
-          ref={phoneInputRef}
           placeholder="Phone number"
         />
         <label
@@ -487,7 +525,7 @@ export const CareersForm = () => {
         <input
           type="hidden"
           name={field.fieldName}
-          value={phone || ""}
+          value={phones[field.fieldName] || ""}
           id={field.fieldId}
           required={field.required}
         />
@@ -495,9 +533,53 @@ export const CareersForm = () => {
     );
   };
 
+  const formSubmitHandler = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoading(true);
+    handleError("");
+
+    for (const [name, value] of Object.entries(phones)){
+      if(!value || !isValidPhoneNumber(value)){
+        handleError("Please enter a valid phone number");
+        setLoading(false);
+        return;
+      }
+    }
+
+    try {
+      const form = event.currentTarget;
+
+      const formData = new FormData(form);
+
+      const fileError = validateFiles(formData);
+
+      if (fileError) {
+        console.log(fileError);
+        handleError(fileError);
+        setLoading(false);
+        return;
+      }
+
+      console.log(formData);
+
+      const result = await sendFormData(formData, { token, id, hash });
+
+      // if (result) {
+      //   router.push("/thank-you");
+      // } else {
+      //   router.push("/");
+      // }
+    } catch {
+      console.log("Something went wrong");
+    }
+  };
+
   return (
     <>
-      <form className="career-form w-fit lg:w-full">
+      <form
+        className="career-form w-fit lg:w-full"
+        onSubmit={formSubmitHandler}
+      >
         <Card className="p-8 lg:p-12 min-w-[300px] flex flex-col gap-2 rounded-2xl">
           <div className="career-fields flex flex-col lg:justify-between gap-8">
             {fields.map((fieldObj: any, index: number) => {
@@ -535,7 +617,7 @@ export const CareersForm = () => {
           </button>
         </Card>
       </form>
-      <TurnStile onVerify={(t: string) => setToken(t)}/>
+      <TurnStile onVerify={(t: string) => setToken(t)} />
     </>
   );
 };
