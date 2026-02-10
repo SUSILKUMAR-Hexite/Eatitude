@@ -5,6 +5,7 @@ import { Card, MixedWords } from "@/components";
 import clsx from "clsx";
 import { useCallback, useState, useEffect, JSX } from "react";
 import React from "react";
+import { useRouter } from "next/navigation";
 import TurnStile from "@components/TurnStile";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
@@ -23,7 +24,7 @@ const FILE_RULES = {
   },
   "client-appointment-letter": {
     maxMB: 2,
-    types: ["application/pdf"],
+    types: ["application/pdf", "application/msword"],
     fieldName: "Appointment letter",
   },
 };
@@ -138,7 +139,7 @@ const fields = [
         required: true,
       },
       {
-        fieldLabel: "Languages Known",
+        fieldLabel: "Languages Known To",
         subFields: [
           {
             fieldLabel: "Read",
@@ -280,6 +281,7 @@ const fields = [
             fieldId: "career-recent-photo",
             fieldType: "file",
             required: true,
+            instructions: "less than 2MB"
           },
           {
             fieldLabel: "Current Salary Slip",
@@ -287,6 +289,7 @@ const fields = [
             fieldId: "career-salary-slip",
             fieldType: "file",
             required: true,
+            instructions: "less than 2MB"
           },
           {
             fieldLabel: "Current Appointment Letter",
@@ -294,6 +297,7 @@ const fields = [
             fieldId: "career-appointment-letter",
             fieldType: "file",
             required: true,
+            instructions: "less than 2MB"
           },
         ],
       },
@@ -443,6 +447,7 @@ const FieldRenderer = React.memo(
         <label htmlFor={fieldId} className={clsx("w-fit", { required })}>
           {fieldLabel}
         </label>
+        {fieldData.instructions && <span className="text-xs opacity-80">(&nbsp;{fieldData.instructions}&nbsp;)</span>}
         {isFile && (
           <input
             type="file"
@@ -548,7 +553,10 @@ const FieldRenderer = React.memo(
 
 export const CareersForm = ({ block }: { block: any }) => {
   const { id, hash } = block?.innerBlocks[0].attributes;
+
   if (!id || !hash) return null;
+
+  const router = useRouter();
 
   const [formValues, setFormValues] = useState<Record<string, any>>({
     "client-work": "Yes",
@@ -655,9 +663,19 @@ export const CareersForm = ({ block }: { block: any }) => {
       return;
     }
 
-    // const result = await sendFormData(formData, { token, id, hash });
+    try{
+      const result = await sendFormData(formData, { token, id, hash });
 
-    setLoading(false);
+      if(result){
+        router.push("/thank-you?type=career");
+      } else{
+        router.push("/");
+      }
+    } catch{
+      console.log("Something went wrong");
+    } finally{
+      setLoading(false);
+    }
   };
 
   const renderCustomField = useCallback(
