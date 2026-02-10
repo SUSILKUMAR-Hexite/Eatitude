@@ -120,7 +120,7 @@ export default async function Career() {
             career in the dynamic food and beverage industry.
           </p>
           <CareerCards />
-          <CTA {...CTAProps} />
+          {/* <CTA {...CTAProps} /> */}
         </div>
       </div>
       <div className="flex flex-col gap-12 w-full max-w-6xl items-center justify-center mt-10">
