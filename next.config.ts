@@ -5,6 +5,16 @@ const imagePathEnv = process.env.WP_IMAGES_URL || "";
 const isLocal = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.eatitude.com" }],
+        destination: "https://eatitude.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     unoptimized: isLocal,
     remotePatterns: [
