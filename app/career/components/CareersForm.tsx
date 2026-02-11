@@ -24,7 +24,7 @@ const FILE_RULES = {
   },
   "client-appointment-letter": {
     maxMB: 2,
-    types: ["application/pdf", "application/msword"],
+    types: ["application/pdf"],
     fieldName: "Appointment letter",
   },
 };
@@ -138,36 +138,36 @@ const fields = [
         fieldType: "text",
         required: true,
       },
-      {
-        fieldLabel: "Languages Known To",
-        subFields: [
-          {
-            fieldLabel: "Read",
-            fieldName: "client-language-read",
-            fieldId: "career-language-read",
-            fieldType: "text",
-            required: true,
-          },
-          {
-            fieldLabel: "Write",
-            fieldName: "client-language-write",
-            fieldId: "career-language-write",
-            fieldType: "text",
-            required: true,
-          },
-          {
-            fieldLabel: "Speak",
-            fieldName: "client-language-speak",
-            fieldId: "career-language-speak",
-            fieldType: "text",
-            required: true,
-          },
-        ],
-      },
+      // {
+      //   fieldLabel: "Languages Known To",
+      //   subFields: [
+      //     {
+      //       fieldLabel: "Read",
+      //       fieldName: "client-language-read",
+      //       fieldId: "career-language-read",
+      //       fieldType: "text",
+      //       required: true,
+      //     },
+      //     {
+      //       fieldLabel: "Write",
+      //       fieldName: "client-language-write",
+      //       fieldId: "career-language-write",
+      //       fieldType: "text",
+      //       required: true,
+      //     },
+      //     {
+      //       fieldLabel: "Speak",
+      //       fieldName: "client-language-speak",
+      //       fieldId: "career-language-speak",
+      //       fieldType: "text",
+      //       required: true,
+      //     },
+      //   ],
+      // },
     ],
   },
   {
-    fieldCategory: "Employment Details & Availability",
+    fieldCategory: "",
     fields: [
       {
         fieldLabel: "Total Year of Experience",
@@ -249,7 +249,7 @@ const fields = [
     ],
   },
   {
-    fieldCategory: "Education, Motivation & Documents",
+    fieldCategory: "About You",
     fields: [
       {
         fieldLabel: "Why do you want this job?",
@@ -281,7 +281,7 @@ const fields = [
             fieldId: "career-recent-photo",
             fieldType: "file",
             required: true,
-            instructions: "less than 2MB"
+            instructions: "Upload a PNG or JPG image (max 2 MB)"
           },
           {
             fieldLabel: "Current Salary Slip",
@@ -289,7 +289,7 @@ const fields = [
             fieldId: "career-salary-slip",
             fieldType: "file",
             required: true,
-            instructions: "less than 2MB"
+            instructions: "Upload a PDF (max 2 MB)"
           },
           {
             fieldLabel: "Current Appointment Letter",
@@ -297,7 +297,7 @@ const fields = [
             fieldId: "career-appointment-letter",
             fieldType: "file",
             required: true,
-            instructions: "less than 2MB"
+            instructions: "Upload a PDF (max 2 MB)"
           },
         ],
       },
@@ -447,7 +447,7 @@ const FieldRenderer = React.memo(
         <label htmlFor={fieldId} className={clsx("w-fit", { required })}>
           {fieldLabel}
         </label>
-        {fieldData.instructions && <span className="text-xs opacity-80">(&nbsp;{fieldData.instructions}&nbsp;)</span>}
+        {fieldData.instructions && <span className="text-xs opacity-70">{fieldData.instructions}</span>}
         {isFile && (
           <input
             type="file"
@@ -724,9 +724,9 @@ export const CareersForm = ({ block }: { block: any }) => {
                       }}
                     />
                   )}
-                  <span className="block mb-6 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
+                  {fieldObj.fieldCategory && <span className="block mb-6 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
                     {fieldObj.fieldCategory}
-                  </span>
+                  </span>}
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-x-8 gap-y-4">
                     {fieldObj.fields.map((field: any, fieldIndex: number) => (
                       <FieldRenderer
