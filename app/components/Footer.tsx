@@ -201,7 +201,7 @@ export const Footer = () => {
                   </li>
                   <li className="font-light text-xs md:text-sm pl-6">
                     <a
-                      href="https://wa.me/919600045168"
+                      href="https://wa.me/919600046043"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex gap-2 items-center"
