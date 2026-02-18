@@ -108,9 +108,9 @@ export const Footer = () => {
                   <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/#our-services-section">Our Services</a>
                   </li>
-                  <li className="font-light text-xs md:text-sm pl-6">
+                  {/* <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/#testimonials-section">Testimonials</a>
-                  </li>
+                  </li> */}
                   <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/about-us">About us</a>
                   </li>
@@ -210,7 +210,7 @@ export const Footer = () => {
                       className="w-4 h-4 inline-block"
                       dangerouslySetInnerHTML={{ __html: phoneIcon }}
                     /> */}
-                      <span>+91 96000 45168</span>
+                      <span>+91 96000 46043</span>
                     </a>
                   </li>
                 </ul>

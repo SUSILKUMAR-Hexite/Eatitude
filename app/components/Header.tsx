@@ -17,7 +17,7 @@ export const Header = () => {
   
   const CTAProps = {
     attributes: {
-      content: '<a href="https://wa.me/919600045168"><span>Contact Us</span></a>'
+      content: '<a href="https://wa.me/919600046043"><span>Contact Us</span></a>'
     },
     className: 'text-xs lg:text-sm hidden md:inline-block text-center whitespace-nowrap'
   }
