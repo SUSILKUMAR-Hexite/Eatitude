@@ -227,8 +227,8 @@ export default async function PrivacyPolicy() {
             <p className={`${primaryTextClass}`}>
               If you have questions or comments about this Privacy Policy,
               please contact us{" "}
-              <a href="mailto:koushik@eatitude.com" target="_blank" rel="noopener noreferrer" className="mixed-words">
-                <span className="bold">koushik@eatitude.com</span>
+              <a href="mailto:tandav@eatitude.com" target="_blank" rel="noopener noreferrer" className="mixed-words">
+                <span className="bold">tandav@eatitude.com</span>
               </a>
             </p>
           </div>

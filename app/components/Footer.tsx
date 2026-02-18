@@ -187,7 +187,7 @@ export const Footer = () => {
                   </li>
                   <li className="font-light text-xs md:text-sm pl-6">
                     <a
-                      href="mailto:koushik@eatitude.com"
+                      href="mailto:tandav@eatitude.com"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex gap-2 items-center"
@@ -196,7 +196,7 @@ export const Footer = () => {
                       className="w-4 h-4 inline-block"
                       dangerouslySetInnerHTML={{ __html: mailIcon }}
                     /> */}
-                      <span>koushik@eatitude.com</span>
+                      <span>tandav@eatitude.com</span>
                     </a>
                   </li>
                   <li className="font-light text-xs md:text-sm pl-6">
