@@ -3,7 +3,6 @@
 import Image from "next/image";
 import classes from "./top-sheet.module.css";
 import { useRef } from "react";
-import html2pdf from "html2pdf.js";
 
 export const TopSheet = () => {
   const { topSheet, formTable } = classes;
@@ -11,6 +10,8 @@ export const TopSheet = () => {
 
   const downloadPDF = async () => {
     if (!formRef.current) return;
+
+    const html2pdf = (await import("html2pdf.js")).default;
 
     const pdfBlob = await html2pdf()
       .set({

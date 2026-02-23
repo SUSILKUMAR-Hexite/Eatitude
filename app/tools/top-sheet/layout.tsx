@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Head from "next/head";
 
 export const CURRENT_URL = 'top-sheet';
 
@@ -14,5 +15,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  return <>
+  <Head>
+        <meta name="robots" content="noindex" />
+      </Head>
+  {children}
+  </>;
 }
