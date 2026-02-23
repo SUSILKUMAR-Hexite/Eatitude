@@ -1,0 +1,49 @@
+.topSheet{
+  .formTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial;
+    background: #fff;
+    color: rgb(30, 32, 34);
+    page-break-inside: auto;
+
+    tr{
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+  
+    & .label {
+      background: #f2f2f2;
+      font-weight: 500;
+    }
+  
+    & th.label {
+      font-weight: 700;
+    }
+  
+    & td,
+    & th {
+      border: 1px solid rgb(30, 32, 34);
+      padding: 8px;
+      /* line-height: 0; */
+    }
+  
+    & td:has(input),
+    & td:has(textarea),
+    & th:has(input),
+    & th:has(textarea) {
+      padding: 0px;
+    }
+  
+    & input,
+    & textarea {
+      width: 100%;
+      min-height: 34px;
+      /* min-height: 100%; */
+      padding-inline: 8px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+  }
+}
+
