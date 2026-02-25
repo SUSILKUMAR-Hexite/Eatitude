@@ -27,20 +27,23 @@
       padding: 8px;
     }
   
-    & td:has(input),
-    & td:has(textarea),
-    & th:has(input),
-    & th:has(textarea) {
+    & td:has(.input),
+    & td:has(.textarea),
+    & th:has(.input),
+    & th:has(.textarea) {
       padding: 0px;
     }
   
-    & input,
-    & textarea {
+    & .input,
+    & .textarea {
       width: 100%;
       min-height: 34px;
       padding-inline: 8px;
       font-weight: 500;
       font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-width: 180px;
     }
   }
 }
