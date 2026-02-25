@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        .text-xs {
+            font-size: 14px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .top-sheet {
+            width: 100%;
+            max-width: 768px;
+            padding-inline: 24px;
+            margin: 0 auto;
+            background: #fff;
+            color: rgb(30, 32, 34);
+
+            .top-sheet-logo {
+                width: 120px;
+                height: 120px;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                }
+            }
+
+            .form-table {
+                width: 100%;
+                border-collapse: collapse;
+                background: #fff;
+                color: rgb(30, 32, 34);
+                page-break-inside: auto;
+
+                tr {
+                    page-break-inside: avoid;
+                    page-break-after: auto;
+                }
+
+                & .label {
+                    background: #f2f2f2;
+                    font-weight: 500;
+                }
+
+                .text-sm {
+                    font-size: 14px;
+                }
+
+                & th.label {
+                    font-weight: 700;
+                }
+
+                & td,
+                & th {
+                    border: 1px solid rgb(30, 32, 34);
+                    padding: 8px;
+                }
+
+                & td:has(input),
+                & td:has(textarea),
+                & th:has(input),
+                & th:has(textarea) {
+                    padding: 0px;
+                }
+
+                & textarea {
+                    field-sizing: content;
+                }
+
+                & input,
+                & textarea {
+                    width: 98%;
+                    min-height: 34px;
+                    padding-inline: 8px;
+                    font-weight: 500;
+                    font-size: 14px;
+                    border: none;
+                    outline: none;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-sheet">
+        <div>
+            <div class="top-sheet-logo">
+                <img src="https://eatitude.com/eatitude_logo_orange_black.png" alt="Eatitude Logo" />
+            </div>
+        </div>
+        <div style="min-height: 50px"></div>
+        <br>
+        <table class="form-table">
+            <tbody>
+                <tr>
+                    <td class="label text-sm">
+                        <b>Interviewed By:</b>
+                    </td>
+                    <td colspan="4">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Name:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Father’s Name:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Date of Birth:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Marital Status:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Address:</b>
+                    </td>
+                    <td colspan="2">
+                        <textarea></textarea>
+                    </td>
+                    <td class="label text-sm">
+                        <b>Blood Group:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Date of Interview:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Date of Joining:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Department:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Designation:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Education:</b>
+                    </td>
+                    <td colspan="2">
+                        <textarea></textarea>
+                    </td>
+                    <td class="label text-sm">
+                        <b>Experience:</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Notes:</b>
+                    </td>
+                    <td colspan="4">
+                        <textarea></textarea>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th class="label text-sm" colspan="5">
+                        Recommended Salary
+                    </th>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Basic</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Incentive</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>H.R.A.</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Accommodation</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Conveyance</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Food</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>P.F.</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Laundry</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>E.S.I.</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Mobile</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>Professional Tax</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Total C.T.C.</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label text-sm">
+                        <b>T.D.S.</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                    <td class="label text-sm">
+                        <b>Take Home</b>
+                    </td>
+                    <td colspan="2">
+                        <input type="text" name="">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th class="label text-sm">Employee</th>
+                    <th class="label text-sm" colspan="3">
+                        Manager Culinary Operations
+                    </th>
+                    <th class="label text-sm">Employer</th>
+                </tr>
+
+                <tr style="height: 80px">
+                    <td>
+                        <textarea></textarea>
+                    </td>
+                    <td colspan="3">
+                        <textarea></textarea>
+                    </td>
+                    <td>
+                        <textarea></textarea>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th class="label text-sm"></th>
+                    <th class="label text-sm" colspan="3">
+                        Krithik <br /> (Eatitude Consultants)
+                    </th>
+                    <th class="label text-sm"></th>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <table style="min-height: 50px; width: 100%">
+            <tbody>
+                <tr class="text-xs text-center">
+                    <td class="label">
+                        <b style="width: 100%; display: inline-block; font-weight: 600; text-align: center">
+                            Plot 18, 2nd Floor Sector D VGP 2nd Main road ECR, Uthandi
+                            Chennai - 600 119.
+                        </b>
+                    </td>
+                </tr>
+                <tr class="text-xs text-center">
+                    <td class="text-align: center">www.eatitude.com</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

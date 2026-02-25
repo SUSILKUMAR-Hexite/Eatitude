@@ -2,30 +2,26 @@
 
 import Image from "next/image";
 import classes from "./top-sheet.module.css";
-import { useRef } from "react";
 
 export const TopSheet = () => {
   const { topSheet, formTable } = classes;
-  const formRef = useRef<HTMLDivElement>(null);
 
   const downloadPDF = async () => {
-    if (!formRef.current) return;
+    const res = await fetch("/api/generate-pdf", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        interviewedBy: "John",
+        name: "Alex",
+        fatherName: "David",
+        dob: "1998-02-10",
+        maritalStatus: "Single",
+      }),
+    });
 
-    const html2pdf = (await import("html2pdf.js")).default;
-
-    const pdfBlob = await html2pdf()
-      .set({
-        margin: 10,
-        filename: "interview-form.pdf",
-        html2canvas: { scale: 2 },
-        jsPDF: {
-          unit: "mm",
-          format: "a4",
-          orientation: "portrait",
-        },
-      })
-      .from(formRef.current)
-      .outputPdf("blob");
+    const pdfBlob = await res.blob();
 
     const url = URL.createObjectURL(pdfBlob);
     window.open(url, "_blank");
@@ -33,9 +29,8 @@ export const TopSheet = () => {
 
   return (
     <>
-      <div
+      <form
         className={`w-full max-w-3xl px-6 md:px-8 py-5 my-4 bg-white text-[rgb(30,32,34)] ${topSheet}`}
-        ref={formRef}
       >
         <div>
           <div className="w-[120px] aspect-square">
@@ -317,7 +312,7 @@ export const TopSheet = () => {
             </tr>
           </tbody>
         </table>
-      </div>
+      </form>
       <ul className="fixed bottom-5 right-5 z-10">
         <li className="w-14 h-14">
           <button
