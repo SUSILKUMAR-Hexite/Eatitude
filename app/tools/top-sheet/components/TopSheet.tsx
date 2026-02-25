@@ -4,7 +4,7 @@ import Image from "next/image";
 import classes from "./top-sheet.module.css";
 
 export const TopSheet = () => {
-  const { topSheet, formTable } = classes;
+  const { topSheet, label, formTable } = classes;
 
   const downloadPDF = async () => {
     const res = await fetch("/api/generate-pdf", {
@@ -49,7 +49,7 @@ export const TopSheet = () => {
         <table className={`${formTable}`}>
           <tbody>
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Interviewed By:</b>
               </td>
               <td colSpan={4}>
@@ -58,13 +58,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Name:</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Father’s Name:</b>
               </td>
               <td colSpan={2}>
@@ -73,13 +73,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Date of Birth:</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Marital Status:</b>
               </td>
               <td colSpan={2}>
@@ -88,13 +88,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Address:</b>
               </td>
               <td colSpan={2}>
                 <textarea></textarea>
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Blood Group:</b>
               </td>
               <td colSpan={2}>
@@ -103,13 +103,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Date of Interview:</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Date of Joining:</b>
               </td>
               <td colSpan={2}>
@@ -118,13 +118,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Department:</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Designation:</b>
               </td>
               <td colSpan={2}>
@@ -133,13 +133,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Education:</b>
               </td>
               <td colSpan={2}>
                 <textarea></textarea>
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Experience:</b>
               </td>
               <td colSpan={2}>
@@ -148,7 +148,7 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Notes:</b>
               </td>
               <td colSpan={4}>
@@ -157,19 +157,19 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <th className="label text-sm" colSpan={5}>
+              <th className={`${label} text-sm`} colSpan={5}>
                 Recommended Salary
               </th>
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Basic</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Incentive</b>
               </td>
               <td colSpan={2}>
@@ -178,13 +178,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>H.R.A.</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Accommodation</b>
               </td>
               <td colSpan={2}>
@@ -193,13 +193,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Conveyance</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Food</b>
               </td>
               <td colSpan={2}>
@@ -208,13 +208,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>P.F.</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Laundry</b>
               </td>
               <td colSpan={2}>
@@ -223,13 +223,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>E.S.I.</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Mobile</b>
               </td>
               <td colSpan={2}>
@@ -238,13 +238,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Professional Tax</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Total C.T.C.</b>
               </td>
               <td colSpan={2}>
@@ -253,13 +253,13 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>T.D.S.</b>
               </td>
               <td colSpan={2}>
                 <input type="text" />
               </td>
-              <td className="label text-sm">
+              <td className={`${label} text-sm`}>
                 <b>Take Home</b>
               </td>
               <td colSpan={2}>
@@ -268,11 +268,11 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <th className="label text-sm">Employee</th>
-              <th className="label text-sm" colSpan={3}>
+              <th className={`${label} text-sm`}>Employee</th>
+              <th className={`${label} text-sm`} colSpan={3}>
                 Manager Culinary Operations
               </th>
-              <th className="label text-sm">Employer</th>
+              <th className={`${label} text-sm`}>Employer</th>
             </tr>
 
             <tr style={{ height: "80px" }}>
@@ -288,11 +288,11 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <th className="label text-sm"></th>
-              <th className="label text-sm" colSpan={3}>
+              <th className={`${label} text-sm`}></th>
+              <th className={`${label} text-sm`} colSpan={3}>
                 Krithik <br /> (Eatitude Consultants)
               </th>
-              <th className="label text-sm"></th>
+              <th className={`${label} text-sm`}></th>
             </tr>
           </tbody>
         </table>
@@ -300,7 +300,7 @@ export const TopSheet = () => {
         <table className="w-full min-h-[50px]">
           <tbody>
             <tr className="text-xs text-center">
-              <td className="label">
+              <td className={`label`}>
                 <b className="font-semibold">
                   Plot 18, 2nd Floor Sector D VGP 2nd Main road ECR, Uthandi
                   Chennai - 600 119.

@@ -62,12 +62,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  experimental: {
-    serverComponentsExternalPackages: [
-      "puppeteer-core",
-      "@sparticuz/chromium"
-    ]
-  },
+  serverExternalPackages: [
+    "puppeteer-core",
+    "@sparticuz/chromium"
+  ]
 };
 
 export default nextConfig;

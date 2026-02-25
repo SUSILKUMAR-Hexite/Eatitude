@@ -14,7 +14,14 @@ export async function POST(req: Request) {
 
   const page = await browser.newPage();
 
+  await page.setViewport({
+    width: 1200,
+    height: 1600,
+  });
+
   await page.setContent(html, { waitUntil: "networkidle0" });
+
+//   await page.waitForSelector(".top-sheet");
 
   const pdf = await page.pdf({
     format: "A4",
