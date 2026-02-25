@@ -1,7 +1,7 @@
-import puppeteer from "puppeteer";
 import fs from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
+import { getBrowser } from "lib/browser";
 
 export async function POST(req: Request) {
   const data = await req.json();
@@ -10,7 +10,7 @@ export async function POST(req: Request) {
 
   let html = fs.readFileSync(filePath, "utf-8");
 
-  const browser = await puppeteer.launch({ args: ["--no-sandbox"] });
+  const browser = await getBrowser();
 
   const page = await browser.newPage();
 
