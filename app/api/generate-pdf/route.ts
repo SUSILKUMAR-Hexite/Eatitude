@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
 import { getBrowser } from "lib/browser";
+import puppeteer from "puppeteer-core";
+import chromium from "@sparticuz/chromium";
 
 export async function POST(req: Request) {
   const data = await req.json();
@@ -10,7 +12,26 @@ export async function POST(req: Request) {
 
   let html = fs.readFileSync(filePath, "utf-8");
 
-  const browser = await getBrowser();
+  let browser;
+
+  try {
+    if(process.env.VERCEL){
+        browser = await puppeteer.launch({
+          args: chromium.args,
+          executablePath: await chromium.executablePath(),
+          headless: true,
+        });
+    }
+    else{
+        const puppeteerLocal = await import("puppeteer");
+
+        browser = await puppeteerLocal.default.launch();
+    }
+
+  } catch (error) {
+    console.error("Error extracting styles:", error);
+    return new Response(JSON.stringify({ error: "Failed to extract styles." }), { status: 500 });
+  }
 
   const page = await browser.newPage();
 
@@ -20,8 +41,6 @@ export async function POST(req: Request) {
   });
 
   await page.setContent(html, { waitUntil: "networkidle0" });
-
-//   await page.waitForSelector(".top-sheet");
 
   const pdf = await page.pdf({
     format: "A4",

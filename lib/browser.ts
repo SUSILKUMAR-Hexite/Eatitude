@@ -1,23 +1,23 @@
-import puppeteer from "puppeteer";
-import puppeteerCore from "puppeteer-core";
+import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
 
 export async function getBrowser() {
-  const isVercel = process.env.VERCEL === "1";
+  try {
+    if(process.env.VERCEL){
+        return await puppeteer.launch({
+          args: chromium.args,
+          executablePath: await chromium.executablePath(),
+          headless: true,
+        });
+    }
+    else{
+        const puppeteerLocal = await import("puppeteer");
 
-  if (isVercel) {
-    return puppeteerCore.launch({
-      args: [...chromium.args, "--no-sandbox", "--disable-setuid-sandbox"],
-      executablePath: await chromium.executablePath(),
-      headless: true,
-      defaultViewport: {
-        width: 1280,
-        height: 1600,
-      },
-    });
+        return await puppeteerLocal.default.launch();
+    }
+
+  } catch (error) {
+    console.error("Error extracting styles:", error);
+    return new Response(JSON.stringify({ error: "Failed to extract styles." }), { status: 500 });
   }
-
-  return puppeteer.launch({
-    headless: true,
-  });
 }
