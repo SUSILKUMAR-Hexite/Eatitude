@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
   },
   serverExternalPackages: [
     "puppeteer-core",
-    "@sparticuz/chromium"
+    "@sparticuz/chromium-min"
   ]
 };
 
