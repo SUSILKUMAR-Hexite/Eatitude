@@ -1,23 +1,21 @@
-import puppeteer from "puppeteer-core";
+import puppeteer, {Browser} from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
 
-export async function getBrowser() {
-  try {
-    if(process.env.VERCEL){
-        return await puppeteer.launch({
-          args: chromium.args,
-          executablePath: await chromium.executablePath(),
-          headless: true,
-        });
-    }
-    else{
-        const puppeteerLocal = await import("puppeteer");
+let browser: Browser | null = null;
 
-        return await puppeteerLocal.default.launch();
-    }
+export async function getBrowser(): Promise<Browser> {
+  if (browser) return browser;
 
-  } catch (error) {
-    console.error("Error extracting styles:", error);
-    return new Response(JSON.stringify({ error: "Failed to extract styles." }), { status: 500 });
+  if (process.env.VERCEL) {
+    browser = await puppeteer.launch({
+      args: chromium.args,
+      executablePath: await chromium.executablePath(),
+      headless: true,
+    });
+  } else {
+    const puppeteerLocal = await import("puppeteer");
+    browser = await puppeteerLocal.default.launch();
   }
+
+  return browser;
 }
