@@ -3,7 +3,7 @@ import path from "path";
 import { NextResponse } from "next/server";
 import { getBrowser } from "lib/browser";
 import puppeteer from "puppeteer-core";
-import chromium from "@sparticuz/chromium-min";
+import chromium from "@sparticuz/chromium";
 
 export async function POST(req: Request) {
   const data = await req.json();
