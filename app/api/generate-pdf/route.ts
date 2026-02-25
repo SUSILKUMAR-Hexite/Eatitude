@@ -4,16 +4,14 @@ export const dynamic = "force-dynamic";
 import fs from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
-import puppeteer from "puppeteer-core";
-import chromium from "@sparticuz/chromium";
 import { getBrowser } from "lib/browser";
+
+const templatePath = path.join(process.cwd(), "templates/topSheet.html");
+const templateHTML = fs.readFileSync(templatePath, "utf-8");
 
 export async function POST(req: Request) {
   try {
     const data = await req.json();
-
-    const filePath = path.join(process.cwd(), "templates/topSheet.html");
-    const html = fs.readFileSync(filePath, "utf-8");
 
     const browser = await getBrowser();
     const page = await browser.newPage();
@@ -23,7 +21,7 @@ export async function POST(req: Request) {
       height: 1600,
     });
 
-    await page.setContent(html, { waitUntil: "domcontentloaded" });
+    await page.setContent(templateHTML, { waitUntil: "domcontentloaded" });
 
     await page.evaluate(async () => {
       const images = Array.from(document.images);
@@ -48,10 +46,10 @@ export async function POST(req: Request) {
     return new NextResponse(Buffer.from(pdf), {
       headers: {
         "Content-Type": "application/pdf",
+        "Content-Disposition": "inline; filename=document.pdf",
       },
     });
   } catch (error) {
-    console.error("Error extracting styles:", error);
     console.error("PDF generation error:", error);
 
     return new NextResponse(
