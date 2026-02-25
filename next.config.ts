@@ -62,10 +62,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  serverExternalPackages: [
-    "puppeteer-core",
-    "@sparticuz/chromium"
-  ]
+  outputFileTracingIncludes: {
+    "/api/generate-pdf": ["./node_modules/@sparticuz/chromium/bin/**/*"],
+  },
+  serverExternalPackages: ["puppeteer-core", "@sparticuz/chromium"],
 };
 
 export default nextConfig;
