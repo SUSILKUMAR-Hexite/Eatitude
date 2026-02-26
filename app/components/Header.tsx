@@ -10,7 +10,8 @@ const links = [
   {url: '/#our-story-section', name: 'Our Story'},
   {url: '/#our-services-section', name: 'Our Services'},
   // {url: '/#testimonials-section', name: 'Testimonials'},
-  {url: '/blog', name: 'Blogs'}
+  // {url: '/blog', name: 'Blogs'}
+  {url: '/career', name: 'Careers'}
 ]
 
 export const Header = () => {

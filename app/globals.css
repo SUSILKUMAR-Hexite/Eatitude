@@ -655,6 +655,15 @@ section:has(.light-ray) {
     hsl(0 0% 0% / 0)
   );
 
+  &:hover .marquee-scroller {
+    animation-play-state: paused;
+  }
+
+  .marquee-scroller {
+    --speed: 25s;
+    animation: scroll-reverse var(--speed) linear infinite;
+  }
+
   ul {
     gap: var(--gap);
     flex-shrink: 0;
@@ -1166,27 +1175,26 @@ div:has(> .no-scrollbar) {
   }
 }
 
-.careers-fields-block{
-
-  &:not(:first-child){
+.careers-fields-block {
+  &:not(:first-child) {
     @apply relative pt-6;
   }
 
-  &:not(:first-child)::before{
+  &:not(:first-child)::before {
     --dimension: 40px;
-      --h: 1px;
-      content: "";
-      z-index: -1;
-      width: 100%;
-      height: var(--h);
-      position: absolute;
-      border-radius: 1em;
-      inset: 0;
-      left: 50%;
-      translate: -50%;
-      border: var(--h) dashed #ee8f54;
-      -webkit-mask-image: linear-gradient(to right, #000, #0000);
-      mask-image: linear-gradient(to right, #0000, #000, #0000);
+    --h: 1px;
+    content: "";
+    z-index: -1;
+    width: 100%;
+    height: var(--h);
+    position: absolute;
+    border-radius: 1em;
+    inset: 0;
+    left: 50%;
+    translate: -50%;
+    border: var(--h) dashed #ee8f54;
+    -webkit-mask-image: linear-gradient(to right, #000, #0000);
+    mask-image: linear-gradient(to right, #0000, #000, #0000);
   }
 }
 
