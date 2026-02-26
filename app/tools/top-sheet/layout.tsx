@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Head from "next/head";
 
-export const CURRENT_URL = 'top-sheet';
+export const CURRENT_URL = "top-sheet";
 
 export const metadata: Metadata = {
   title: "Eatitude | Tools",
@@ -15,10 +15,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>
-  <Head>
+  return (
+    <>
+      <Head>
         <meta name="robots" content="noindex" />
       </Head>
-  {children}
-  </>;
+      {children}
+    </>
+  );
 }

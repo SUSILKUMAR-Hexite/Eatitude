@@ -2,23 +2,35 @@
 
 import Image from "next/image";
 import classes from "./top-sheet.module.css";
+import { useState } from "react";
 
 export const TopSheet = () => {
-  const { topSheet, label, formTable } = classes;
+  const { topSheet, label, formTable, spanFull, imageHolder } = classes;
 
-  const downloadPDF = async () => {
+  const [preview, setPreview] = useState<string | null>(null);
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => setPreview(reader.result as string);
+
+    reader.readAsDataURL(file);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const data = Object.fromEntries(formData.entries());
+
     const res = await fetch("/api/generate-pdf", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        interviewedBy: "John",
-        name: "Alex",
-        fatherName: "David",
-        dob: "1998-02-10",
-        maritalStatus: "Single",
-      }),
+      body: formData,
     });
 
     const pdfBlob = await res.blob();
@@ -30,9 +42,16 @@ export const TopSheet = () => {
   return (
     <>
       <form
-        className={`w-full max-w-3xl px-6 md:px-8 py-5 my-4 bg-white text-[rgb(30,32,34)] ${topSheet}`}
+        onSubmit={handleSubmit}
+        className={`w-full max-w-3xl px-6 md:px-8 py-5 my-4 bg-white text-[rgb(30,32,34)] ${topSheet} relative`}
       >
-        <div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            marginBottom: "12px",
+          }}
+        >
           <div className="w-[120px] aspect-square">
             <Image
               src="/eatitude_logo_orange_black.png"
@@ -43,9 +62,20 @@ export const TopSheet = () => {
               loading="eager"
             />
           </div>
+          <div className={imageHolder}>
+            <label htmlFor="candidate-photo">
+              {preview && <img src={preview} alt="Passport Size Photo" />}
+            </label>
+            <input
+              type="file"
+              name="candidate-photo"
+              accept="image/*"
+              id="candidate-photo"
+              hidden
+              onChange={handleImageChange}
+            />
+          </div>
         </div>
-        <div className="min-h-5" />
-        <br />
         <table className={`${formTable}`}>
           <tbody>
             <tr>
@@ -53,7 +83,7 @@ export const TopSheet = () => {
                 <b>Interviewed By:</b>
               </td>
               <td colSpan={4}>
-                <input type="text" />
+                <input type="text" name="interviewed-by" />
               </td>
             </tr>
 
@@ -62,13 +92,13 @@ export const TopSheet = () => {
                 <b>Name:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-name" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Father’s Name:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-father-name" />
               </td>
             </tr>
 
@@ -77,13 +107,13 @@ export const TopSheet = () => {
                 <b>Date of Birth:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-dob" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Marital Status:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-marital-status" />
               </td>
             </tr>
 
@@ -92,13 +122,13 @@ export const TopSheet = () => {
                 <b>Address:</b>
               </td>
               <td colSpan={2}>
-                <textarea></textarea>
+                <textarea name="candidate-address"></textarea>
               </td>
               <td className={`${label} text-sm`}>
                 <b>Blood Group:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-blood-group" />
               </td>
             </tr>
 
@@ -107,13 +137,13 @@ export const TopSheet = () => {
                 <b>Date of Interview:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-doi" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Date of Joining:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-doj" />
               </td>
             </tr>
 
@@ -122,13 +152,13 @@ export const TopSheet = () => {
                 <b>Department:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-department" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Designation:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-designation" />
               </td>
             </tr>
 
@@ -137,13 +167,13 @@ export const TopSheet = () => {
                 <b>Education:</b>
               </td>
               <td colSpan={2}>
-                <textarea></textarea>
+                <textarea name="candidate-education"></textarea>
               </td>
               <td className={`${label} text-sm`}>
                 <b>Experience:</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-experience" />
               </td>
             </tr>
 
@@ -152,7 +182,7 @@ export const TopSheet = () => {
                 <b>Notes:</b>
               </td>
               <td colSpan={4}>
-                <textarea />
+                <textarea className={spanFull} name="notes" />
               </td>
             </tr>
 
@@ -167,13 +197,13 @@ export const TopSheet = () => {
                 <b>Basic</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-basic-salary" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Incentive</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-incentive" />
               </td>
             </tr>
 
@@ -182,13 +212,13 @@ export const TopSheet = () => {
                 <b>H.R.A.</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-hra" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Accommodation</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-accommodation" />
               </td>
             </tr>
 
@@ -197,13 +227,13 @@ export const TopSheet = () => {
                 <b>Conveyance</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-conveyance" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Food</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-food" />
               </td>
             </tr>
 
@@ -212,13 +242,13 @@ export const TopSheet = () => {
                 <b>P.F.</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-pf" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Laundry</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-laundry" />
               </td>
             </tr>
 
@@ -227,13 +257,13 @@ export const TopSheet = () => {
                 <b>E.S.I.</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-esi" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Mobile</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-mobile" />
               </td>
             </tr>
 
@@ -242,13 +272,13 @@ export const TopSheet = () => {
                 <b>Professional Tax</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-professional-tax" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Total C.T.C.</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-ctc" />
               </td>
             </tr>
 
@@ -257,13 +287,13 @@ export const TopSheet = () => {
                 <b>T.D.S.</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-tds" />
               </td>
               <td className={`${label} text-sm`}>
                 <b>Take Home</b>
               </td>
               <td colSpan={2}>
-                <input type="text" />
+                <input type="text" name="candidate-take-home" />
               </td>
             </tr>
 
@@ -277,13 +307,16 @@ export const TopSheet = () => {
 
             <tr style={{ height: "80px" }}>
               <td>
-                <textarea></textarea>
+                <textarea className={spanFull} name="employee"></textarea>
               </td>
               <td colSpan={3}>
-                <textarea></textarea>
+                <textarea
+                  className={spanFull}
+                  name="culinary-operations"
+                ></textarea>
               </td>
               <td>
-                <textarea></textarea>
+                <textarea className={spanFull} name="employer"></textarea>
               </td>
             </tr>
 
@@ -312,35 +345,14 @@ export const TopSheet = () => {
             </tr>
           </tbody>
         </table>
-      </form>
-      <ul className="fixed bottom-5 right-5 z-10">
-        <li className="w-14 h-14">
-          <button
-            className="w-full h-full flashy-cta cursor-pointer group"
-            title="Download as PDF"
-            onClick={downloadPDF}
-          >
-            <span className="flex items-center justify-center w-full h-full font-medium z-1 backface-hidden relative backdrop-blur-md text-xs md:text-sm">
-              <div className="w-[50%] aspect-square text-amber-600 opacity-80 group-hover:opacity-100 transition-opacity">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="100%"
-                  height="100%"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  color="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M12 3v13M7 12l5 5 5-5M20 21H4" />
-                </svg>
-              </div>
+        <div className="text-right">
+          <button type="submit" className="relative flashy-cta cursor-pointer">
+            <span className="flex items-center justify-center w-full h-full font-medium z-1 backface-hidden relative backdrop-blur-md text-xs md:text-sm px-4 py-2">
+              Generate PDF
             </span>
           </button>
-        </li>
-      </ul>
+        </div>
+      </form>
     </>
   );
 };

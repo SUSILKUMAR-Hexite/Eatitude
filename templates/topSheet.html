@@ -43,6 +43,13 @@
                 }
             }
 
+            .passport-size-photo {
+                width: 140px;
+                height: 180px;
+                aspect-ratio: 7/9;
+                object-fit: cover;
+            }
+
             .form-table {
                 width: 100%;
                 border-collapse: collapse;
@@ -105,13 +112,14 @@
 
 <body>
     <div class="top-sheet">
-        <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-block: 16px">
             <div class="top-sheet-logo">
                 <img src="https://eatitude.com/eatitude_logo_orange_black.png" alt="Eatitude Logo" />
             </div>
+            <div>
+                <img src="{{candidatePhoto}}" class="passport-size-photo" />
+            </div>
         </div>
-        <div style="min-height: 50px"></div>
-        <br>
         <table class="form-table">
             <tbody>
                 <tr>
@@ -119,7 +127,7 @@
                         <b>Interviewed By:</b>
                     </td>
                     <td colspan="4">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{interviewedBy}}</div>
                     </td>
                 </tr>
 
@@ -128,13 +136,13 @@
                         <b>Name:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateName}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Father’s Name:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateFatherName}}</div>
                     </td>
                 </tr>
 
@@ -143,13 +151,13 @@
                         <b>Date of Birth:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateDOB}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Marital Status:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateMaritalStatus}}</div>
                     </td>
                 </tr>
 
@@ -158,13 +166,13 @@
                         <b>Address:</b>
                     </td>
                     <td colspan="2">
-                        <div class="textarea" contenteditable="true"></div>
+                        <div class="textarea" contenteditable="true">{{candidateAddress}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Blood Group:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateBloodGroup}}</div>
                     </td>
                 </tr>
 
@@ -173,13 +181,13 @@
                         <b>Date of Interview:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateDOI}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Date of Joining:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateDOJ}}</div>
                     </td>
                 </tr>
 
@@ -188,13 +196,13 @@
                         <b>Department:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateDepartment}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Designation:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateDesignation}}</div>
                     </td>
                 </tr>
 
@@ -203,13 +211,13 @@
                         <b>Education:</b>
                     </td>
                     <td colspan="2">
-                        <div class="textarea" contenteditable="true"></div>
+                        <div class="textarea" contenteditable="true">{{candidateEducation}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Experience:</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateExperience}}</div>
                     </td>
                 </tr>
 
@@ -218,7 +226,7 @@
                         <b>Notes:</b>
                     </td>
                     <td colspan="4">
-                        <div class="textarea" contenteditable="true"></div>
+                        <div class="textarea" contenteditable="true">{{notes}}</div>
                     </td>
                 </tr>
 
@@ -233,13 +241,13 @@
                         <b>Basic</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateBasicSalary}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Incentive</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateIncentive}}</div>
                     </td>
                 </tr>
 
@@ -248,13 +256,13 @@
                         <b>H.R.A.</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateHRA}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Accommodation</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateAccommodation}}</div>
                     </td>
                 </tr>
 
@@ -263,13 +271,13 @@
                         <b>Conveyance</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateConveyance}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Food</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateFood}}</div>
                     </td>
                 </tr>
 
@@ -278,13 +286,13 @@
                         <b>P.F.</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidatePF}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Laundry</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateLaundry}}</div>
                     </td>
                 </tr>
 
@@ -293,13 +301,13 @@
                         <b>E.S.I.</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateESI}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Mobile</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateMobile}}</div>
                     </td>
                 </tr>
 
@@ -308,13 +316,13 @@
                         <b>Professional Tax</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateProfessionalTax}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Total C.T.C.</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateCTC}}</div>
                     </td>
                 </tr>
 
@@ -323,13 +331,13 @@
                         <b>T.D.S.</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateTDS}}</div>
                     </td>
                     <td class="label text-sm">
                         <b>Take Home</b>
                     </td>
                     <td colspan="2">
-                        <div class="input" contenteditable="true"></div>
+                        <div class="input" contenteditable="true">{{candidateTakeHome}}</div>
                     </td>
                 </tr>
 
@@ -343,13 +351,14 @@
 
                 <tr style="height: 80px">
                     <td>
-                        <div class="textarea" contenteditable="true"></div>
+                        <div class="textarea" contenteditable="true" style="justify-content: center">{{employee}}</div>
                     </td>
                     <td colspan="3">
-                        <div class="textarea" contenteditable="true"></div>
+                        <div class="textarea" contenteditable="true" style="justify-content: center">
+                            {{culinaryOperations}}</div>
                     </td>
                     <td>
-                        <div class="textarea" contenteditable="true"></div>
+                        <div class="textarea" contenteditable="true" style="justify-content: center">{{employer}}</div>
                     </td>
                 </tr>
 
