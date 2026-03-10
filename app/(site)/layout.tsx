@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Montserrat, Poppins } from "next/font/google";
-import "./globals.css";
+import "./index.css";
 import Script from "next/script";
-import { Footer, Header } from "./components";
-import { Notice } from "./components/Notice";
+import { Footer, Header } from "../components";
+import { Notice } from "../components/Notice";
 
 const montserrat = Montserrat({
   subsets: ["latin"],

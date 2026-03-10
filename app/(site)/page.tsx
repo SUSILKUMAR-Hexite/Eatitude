@@ -1,10 +1,10 @@
-import { AchievementsSection, CareersSection, ContactUsSection, HeroSection, OurProcessSection, OurServicesSection, OurStorySection, ResultSection, TrustedBySection, WhatWeDoSection, WhoWeServeSection } from "@/sections";
+import { AchievementsSection, CareersSection, ContactUsSection, HeroSection, OurProcessSection, OurServicesSection, OurStorySection, ResultSection, TrustedBySection, WhatWeDoSection, WhoWeServeSection } from "@/(site)/sections";
 
-import { fetchQueryData } from "./utils/fetchQueryData";
+import { fetchQueryData } from "@/utils/fetchQueryData";
 import groupByParent from "@/utils/groupByParent";
 import { SectionObjType } from "@/utils/types";
 import React from "react";
-import { pageRenderer } from "./utils/pageRenderer";
+import { pageRenderer } from "@/utils/pageRenderer";
 
 const BLOCK_NAME = "EatitudeLandingPageLandingPageBlock";
 

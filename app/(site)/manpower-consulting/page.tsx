@@ -1,7 +1,7 @@
 import { Card, MixedWords, Section, CTA, OutroSection } from "@/components";
 import { JSX } from "react";
 import { Marquee } from "@/components/WhoWeServe";
-import { CareerCards } from "@/sections";
+import { CareerCards } from "@/(site)/sections";
 
 const headingClass =
   "font-bold text-lg md:text-xl lg:text-2xl policy-heading bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent relative";

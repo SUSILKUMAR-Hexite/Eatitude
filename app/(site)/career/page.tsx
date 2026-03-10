@@ -1,5 +1,5 @@
 import { MixedWords, CTA, OutroSection } from "@/components";
-import { CareerCards } from "@/sections";
+import { CareerCards } from "@/(site)/sections";
 import { JSX } from "react";
 import { CareersForm } from "./components/CareersForm";
 import { fetchQueryData } from "@/utils/fetchQueryData";

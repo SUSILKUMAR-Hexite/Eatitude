@@ -3,7 +3,7 @@
 
 import { MixedWords, OutroSection, Section } from "@/components";
 import { JSX } from "react";
-import { AchievementsBody, WhatWeDoBody } from "@/sections";
+import { AchievementsBody, WhatWeDoBody } from "@/(site)/sections";
 import { FancyCard } from "@/components/FancyCard";
 
 // const QUERY: string = `query indexPageData {

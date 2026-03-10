@@ -345,7 +345,7 @@ export const TopSheet = () => {
             </tr>
           </tbody>
         </table>
-        <div className="text-right">
+        <div className="fixed right-5 bottom-5">
           <button type="submit" className="relative flashy-cta cursor-pointer">
             <span className="flex items-center justify-center w-full h-full font-medium z-1 backface-hidden relative backdrop-blur-md text-xs md:text-sm px-4 py-2">
               Generate PDF

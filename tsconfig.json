@@ -22,7 +22,8 @@
     "paths": {
       "@/*": ["app/*"],
       "@components/*": ["app/components/*"],
-      "@components": ["app/components"]
+      "@components": ["app/components"],
+      "@utils": ["app/utils"]
     }
   },
   "include": [
