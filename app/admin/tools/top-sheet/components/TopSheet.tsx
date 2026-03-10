@@ -44,6 +44,7 @@ export const TopSheet = () => {
       <form
         onSubmit={handleSubmit}
         className={`w-full max-w-3xl px-6 md:px-8 py-5 my-4 bg-white text-[rgb(30,32,34)] ${topSheet} relative`}
+        style={{viewTransitionName: 'top-sheet-preview'}}
       >
         <div
           style={{

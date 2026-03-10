@@ -527,3 +527,132 @@ body {
     text-shadow: 2px 2px 0px #181a1b1f;
   }
 }
+
+.with-hovering-badge {
+  position: relative;
+  --intend: 2.25em;
+
+  @media (min-width: 640px) {
+    --intend: 2.25em;
+  }
+
+  @media (min-width: 768px) {
+    --intend: 2.75em;
+  }
+
+  @media (min-width: 1024px) {
+    --intend: 3em;
+  }
+
+  &.top-left {
+    --mask: radial-gradient(var(--intend) at 0 0, #0000 98%, #000 99%);
+
+    .card {
+      .card-text {
+        @apply ml-4;
+
+        @media (min-width: 640px) {
+          @apply ml-4;
+        }
+
+        @media (min-width: 768px) {
+          @apply ml-6;
+        }
+
+        @media (min-width: 1024px) {
+          @apply ml-8;
+        }
+      }
+    }
+
+    .card::after {
+      right: calc(100% - var(--intend));
+      left: unset;
+    }
+
+    .badge {
+      left: calc(-1 * var(--wh) / 2);
+      right: unset;
+    }
+  }
+
+  &.top-right {
+    --mask: radial-gradient(var(--intend) at 100% 0, #0000 98%, #000 99%);
+
+    .card {
+      .card-text {
+        @apply mr-4;
+
+        @media (min-width: 640px) {
+          @apply mr-4;
+        }
+
+        @media (min-width: 768px) {
+          @apply mr-6;
+        }
+
+        @media (min-width: 1024px) {
+          @apply mr-8;
+        }
+      }
+    }
+
+    .card::after {
+      right: unset;
+      left: calc(100% - var(--intend));
+    }
+
+    .badge {
+      left: unset;
+      right: calc(-1 * var(--wh) / 2);
+    }
+  }
+
+  .card {
+    mask: var(--mask);
+
+    &::after {
+      content: "";
+      position: absolute;
+      width: calc(var(--intend) * 2);
+      height: calc(var(--intend) * 2);
+      top: calc(-1 * var(--intend));
+      border-radius: 50%;
+      border: 1px solid #606060;
+      background: transparent;
+      pointer-events: none;
+      background-position-y: calc(2em);
+    }
+  }
+
+  .badge {
+    @apply backdrop-blur-lg;
+    background: linear-gradient(
+      to bottom,
+      rgb(12 12 12 / 80%),
+      rgb(24 26 27 / 80%)
+    );
+
+    --wh: 3.5em;
+    width: var(--wh);
+    height: var(--wh);
+    position: absolute;
+    top: calc(-1 * var(--wh) / 2);
+    border-radius: 50%;
+    box-shadow:
+      rgb(96, 96, 96) 1px 1px 2px inset,
+      rgb(41, 26, 16) -1px -1px 1px inset;
+
+    @media (min-width: 640px) {
+      --wh: 3.5em;
+    }
+
+    @media (min-width: 768px) {
+      --wh: 4.5em;
+    }
+
+    @media (min-width: 1024px) {
+      --wh: 5em;
+    }
+  }
+}
