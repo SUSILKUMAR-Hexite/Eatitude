@@ -16,7 +16,7 @@ export default async function Tools() {
           <figure>
             <div className="w-[120px] lg:w-[150px] rounded-lg overflow-hidden shadow-2xl">
               <Image
-                src="/top-sheet-preview.png"
+                src="/top-sheet-preview.PNG"
                 alt="Top Sheet Preview"
                 className="object-contain w-full h-full"
                 width={200}
