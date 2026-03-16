@@ -299,9 +299,15 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <th className={`${label} text-sm`}>&nbsp;</th>
-              <th className={`${label} text-sm`} colSpan={3}>&nbsp;</th>
-              <th className={`${label} text-sm`}>&nbsp;</th>
+              <th className={`${label} text-sm`}>
+                <input type="text" name="label-1"/>
+              </th>
+              <th className={`${label} text-sm`} colSpan={3}>
+                <input type="text" name="label-2"/>
+              </th>
+              <th className={`${label} text-sm`}>
+                <input type="text" name="label-3"/>
+              </th>
             </tr>
 
             <tr style={{ height: "80px" }}>
@@ -320,9 +326,15 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <th className={`${label} text-sm`}>&nbsp;</th>
-              <th className={`${label} text-sm`} colSpan={3}>&nbsp;</th>
-              <th className={`${label} text-sm`}>&nbsp;</th>
+              <th className={`${label} text-sm`}>
+                <input type="text" name="label-4"/>
+              </th>
+              <th className={`${label} text-sm`} colSpan={3}>
+                <input type="text" name="label-5"/>
+              </th>
+              <th className={`${label} text-sm`}>
+                <input type="text" name="label-6"/>
+              </th>
             </tr>
           </tbody>
         </table>

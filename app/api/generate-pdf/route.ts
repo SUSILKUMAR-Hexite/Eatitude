@@ -45,6 +45,12 @@ export async function POST(req: Request) {
     const employee = data.get("employee") ?? "";
     const culinaryOperations = data.get("culinary-operations") ?? "";
     const employer = data.get("employer") ?? "";
+    const label1 = data.get("label-1");
+    const label2 = data.get("label-2");
+    const label3 = data.get("label-3");
+    const label4 = data.get("label-4");
+    const label5 = data.get("label-5");
+    const label6 = data.get("label-6");
 
     const photoFile = data.get("candidate-photo") as File | null;
 
@@ -87,7 +93,13 @@ export async function POST(req: Request) {
       employee,
       culinaryOperations,
       employer,
-      candidatePhoto
+      candidatePhoto,
+      label1,
+      label2,
+      label3,
+      label4,
+      label5,
+      label6
     };
 
     const browser = await getBrowser();

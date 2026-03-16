@@ -26,6 +26,12 @@
       padding: 8px;
     }
 
+    & th input{
+      font-weight: 600;
+      text-align: center;
+      text-transform: capitalize;
+    }
+
     & td:has(input),
     & td:has(textarea),
     & th:has(input),
