@@ -106,6 +106,8 @@ export async function POST(req: Request) {
 
     await page.setContent(html, { waitUntil: "domcontentloaded" });
 
+    await page.evaluateHandle('document.fonts.ready');
+
     await page.evaluate(async () => {
       const images = Array.from(document.images);
       await Promise.all(

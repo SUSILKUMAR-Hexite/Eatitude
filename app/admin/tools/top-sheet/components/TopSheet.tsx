@@ -53,7 +53,7 @@ export const TopSheet = () => {
             marginBottom: "12px",
           }}
         >
-          <div className="w-[120px] aspect-square">
+          <div className="w-[180px] aspect-square">
             <Image
               src="/eatitude_logo_orange_black.png"
               alt="Eatitude Logo"
@@ -84,7 +84,7 @@ export const TopSheet = () => {
                 <b>Interviewed By:</b>
               </td>
               <td colSpan={4}>
-                <input type="text" name="interviewed-by" />
+                <input type="text" name="interviewed-by" className={spanFull}/>
               </td>
             </tr>
 
@@ -299,11 +299,9 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <th className={`${label} text-sm`}>Employee</th>
-              <th className={`${label} text-sm`} colSpan={3}>
-                Manager Culinary Operations
-              </th>
-              <th className={`${label} text-sm`}>Employer</th>
+              <th className={`${label} text-sm`}>&nbsp;</th>
+              <th className={`${label} text-sm`} colSpan={3}>&nbsp;</th>
+              <th className={`${label} text-sm`}>&nbsp;</th>
             </tr>
 
             <tr style={{ height: "80px" }}>
@@ -322,11 +320,9 @@ export const TopSheet = () => {
             </tr>
 
             <tr>
-              <th className={`${label} text-sm`}></th>
-              <th className={`${label} text-sm`} colSpan={3}>
-                Krithik <br /> (Eatitude Consultants)
-              </th>
-              <th className={`${label} text-sm`}></th>
+              <th className={`${label} text-sm`}>&nbsp;</th>
+              <th className={`${label} text-sm`} colSpan={3}>&nbsp;</th>
+              <th className={`${label} text-sm`}>&nbsp;</th>
             </tr>
           </tbody>
         </table>
