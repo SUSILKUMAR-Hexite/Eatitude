@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server"
 
 export function proxy(req: NextRequest) {
 
-  const token = req.cookies.get("admin_token")
+  const token = req.cookies.get("admin_token")?.value;
   const path = req.nextUrl.pathname
 
   const isLoginPage = path === "/admin"
@@ -16,7 +16,14 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(new URL("/admin/tools", req.url))
   }
 
-  return NextResponse.next()
+  const res = NextResponse.next()
+
+  res.headers.set(
+    "Cache-Control",
+    "no-store, no-cache, must-revalidate, proxy-revalidate"
+  )
+
+  return res
 }
 
 export const config = {

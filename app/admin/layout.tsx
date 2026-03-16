@@ -1,7 +1,7 @@
 import { Montserrat, Poppins } from "next/font/google";
 import "./index.css";
 import Head from "next/head";
-import LogoutButton from "./components/LogOutBtn";
+export const dynamic = "force-dynamic";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
