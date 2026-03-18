@@ -8,3 +8,4 @@ export * from './Header';
 export * from './MobileNavigation';
 export * from './OutroSection';
 export * from './Services';
+export * from './Accordion';

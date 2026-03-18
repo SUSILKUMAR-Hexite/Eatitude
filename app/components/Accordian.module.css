@@ -1,0 +1,43 @@
+.accordionCard {
+  .bullets {
+    li {
+      position: relative;
+
+      &::before {
+        --size: 0.5em;
+        content: "";
+        width: var(--size);
+        aspect-ratio: 1/1;
+        background: linear-gradient(to bottom right, #e5a178, #a7653d);
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        border-radius: 50%;
+      }
+
+      b {
+        font-weight: 600;
+      }
+    }
+  }
+  .content {
+    position: relative;
+
+    &::before {
+      content: "";
+      border: 1px dashed #ee8f54;
+      width: 0;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 2px;
+      -webkit-mask-image: linear-gradient(#000, #0000);
+      mask-image: linear-gradient(#000, #0000);
+    }
+
+    b {
+      font-weight: 600;
+    }
+  }
+}
