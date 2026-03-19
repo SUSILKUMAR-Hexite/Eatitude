@@ -8,7 +8,7 @@ const descriptionClassName =
 const secondaryTitleClassName =
   "font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center";
 
-const ServicesRenderer = ({ services }: { services: any }) => {
+export const ServicesRenderer = ({ services }: { services: any }) => {
   return (
     <ul className="w-full grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(320px,0.6fr))] gap-4 justify-center">
       {services.map((service: any, index: number) => {
