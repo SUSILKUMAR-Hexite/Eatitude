@@ -8,7 +8,7 @@ import { NavLinksClient } from "./NavLinksClient";
 const links = [
   {url: '/', name: 'Home'},
   {url: '/#our-story-section', name: 'Our Story'},
-  {url: '/#our-services-section', name: 'Our Services'},
+  {url: '/services', name: 'Our Services'},
   // {url: '/#testimonials-section', name: 'Testimonials'},
   // {url: '/blog', name: 'Blogs'}
   {url: '/career', name: 'Careers'}

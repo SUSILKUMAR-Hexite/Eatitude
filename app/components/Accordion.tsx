@@ -88,7 +88,7 @@ export const Accordion = ({ accordionData }: { accordionData: any[] }) => {
                         key={`level-2-${subIndex}`}
                         className="pl-4"
                       >
-                        <span dangerouslySetInnerHTML={{__html: subLabel}}/>
+                        <span dangerouslySetInnerHTML={{__html: subLabel}} className="text-xs md:text-sm lg:text-base"/>
                         {subLists && (
                           <div>
                             <ul className="ml-3 mt-3 flex flex-col gap-4">
@@ -99,9 +99,8 @@ export const Accordion = ({ accordionData }: { accordionData: any[] }) => {
                                   return (
                                     <li
                                       key={`level-3-${subChildIndex}`}
-                                      className="text-xs md:text-sm lg:text-base xl:text-lg text-pretty"
                                     >
-                                      <span>{subChildLabel}</span>
+                                      <span className="text-xs md:text-sm lg:text-base xl:text-lg text-pretty">{subChildLabel}</span>
                                     </li>
                                   );
                                 }

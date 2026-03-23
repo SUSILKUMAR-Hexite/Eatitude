@@ -185,7 +185,7 @@ export default async function RestaurantConsulting() {
               {
                 title: "Training & SOPs",
                 description:
-                  "Build a culture of consistency with structured training programs and standard operating procedures.",
+                  "Build a culture of consistency with structured training programs and standard operating procedures by <b>Chef Koushik (The Mad Chef India)</b>",
               },
             ]}
           />
@@ -294,9 +294,9 @@ export default async function RestaurantConsulting() {
         />
         <StatsRendererTwo
           stats={[
-            { count: "35%", label: "Food Cost Reduction", description: "Average food cost reduction achieved for our clients in the first year of F&B consulting" },
+            { count: "30%", label: "Food Cost Reduction", description: "Average food cost reduction achieved for our clients in the first year of F&B consulting" },
             { count: "20%", label: "Labour Cost Savings", description: "Through roster optimization, SOP implementation, and cross-training programs" },
-            { count: "40%", label: "Wastage Reduction", description: "Via better forecasting, portioning standards, and procurement controls" },
+            // { count: "40%", label: "Wastage Reduction", description: "Via better forecasting, portioning standards, and procurement controls" },
             { count: "3×", label: "ROI on Consulting Fees", description: "Average return on investment reported by restaurant clients within 6 months" },
           ]}
         />

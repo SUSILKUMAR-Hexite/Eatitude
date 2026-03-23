@@ -186,7 +186,7 @@ export default async function CafeConsulting() {
               content:
                 "<a href='/contact'><span>Talk to Our F&B Experts</span></a>",
             }}
-            className="text-xs lg:text-sm hidden md:inline-block text-center whitespace-nowrap"
+            className="text-xs lg:text-sm text-center whitespace-nowrap"
           />
         </div>
       </Section>
