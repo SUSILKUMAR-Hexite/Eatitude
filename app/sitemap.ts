@@ -32,6 +32,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "/services", priority: 0.8 },
     { url: "/services/restaurant-consulting", priority: 0.8 },
     { url: "/services/cafe-consulting", priority: 0.8 },
+    { url: "/services/cloud-kitchen-consulting", priority: 0.8 },
+    { url: "/services/qsr-consulting", priority: 0.8 },
     { url: "/menu-innovation-and-strategy", priority: 0.8 },
     { url: "/menu-innovation-and-strategy", priority: 0.8 },
     { url: "/manpower-consulting", priority: 0.8 },

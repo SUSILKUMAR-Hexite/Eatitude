@@ -16,6 +16,8 @@ export const ServicesRenderer = ({ services }: { services: any }) => {
 
         const numBadge = `${index + 1}.`;
 
+        const serviceLink = service.link
+
         const serviceTitleProps = {
           attributes: {
             content: `<em>${title}</em>`,
@@ -23,6 +25,7 @@ export const ServicesRenderer = ({ services }: { services: any }) => {
           className:
             "font-bold text-lg md:text-xl lg:text-2xl leading-8 md:leading-10",
           tag: "h3" as keyof JSX.IntrinsicElements,
+          ...(serviceLink && {href: serviceLink})
         };
 
         return (
@@ -38,7 +41,9 @@ export const ServicesRenderer = ({ services }: { services: any }) => {
               </div>
               <div className="flex-1">
                 <MixedWords {...serviceTitleProps} />
-                <p className="mt-2 leading-6 md:leading-7 text-xs md:text-sm font-light" dangerouslySetInnerHTML={{__html: description}}/>
+                {
+                  description && <p className="mt-2 leading-6 md:leading-7 text-xs md:text-sm font-light" dangerouslySetInnerHTML={{__html: description}}/>
+                }
               </div>
             </Card>
           </li>
@@ -196,21 +201,25 @@ export default async function Services() {
             services={[
               {
                 title: "Restaurant Consulting Services",
+                link: '/services/restaurant-consulting',
                 description:
                   "Strategic guidance for launching and scaling successful restaurants.<br/> We help streamline operations, improve profitability, and build strong restaurant brands.",
               },
               {
                 title: "Café Consulting Services",
+                link: '/services/cafe-consulting',
                 description:
                   "End-to-end consulting for specialty cafés and coffee concepts.<br/> We assist with café setup, menu planning, workflow design, and brand identity.",
               },
               {
                 title: "Cloud Kitchen Consulting",
+                link: '/services/cloud-kitchen-consulting',
                 description:
                   "Build profitable delivery-focused kitchen models with optimized operations.<br/> Our consulting covers kitchen setup, delivery strategy, menu design, and cost control.",
               },
               {
                 title: "QSR Consulting",
+                link: '/services/qsr-consulting',
                 description:
                   "Develop efficient and scalable quick service restaurant models.<br/> We focus on speed of service, standardized operations, and franchise-ready systems.",
               },

@@ -7,10 +7,12 @@ export const MixedWords = ({
   attributes,
   className,
   tag,
+  href,
   anim = true,
 }: {
   attributes: AttrsType;
   className?: string;
+  href?: string;
   tag?: keyof JSX.IntrinsicElements;
   anim?: boolean;
 }) => {
@@ -21,20 +23,32 @@ export const MixedWords = ({
   const content = parse(html, {
     replace: (domNode: any) => {
       if (domNode.type === "tag") {
+        const children = domToReact(domNode.children);
+
+        const InnerTag = (href ? "a" : "span") as "a" | "span";
+        const linkProps = href ? { href } : {};
+
         switch (domNode.name) {
           case "strong":
-            return <span className="bold">{domToReact(domNode.children)}</span>;
+            return (
+              <InnerTag {...linkProps} className="bold">
+                {children}
+              </InnerTag>
+            );
           case "mark":
             return (
-              <span className={clsx("highlight", { "no-anim": !anim })}>
-                {domToReact(domNode.children)}
-              </span>
+              <InnerTag
+                {...linkProps}
+                className={clsx("highlight", { "no-anim": !anim })}
+              >
+                {children}
+              </InnerTag>
             );
           case "em":
             return (
-              <span className="gradient-bold">
-                {domToReact(domNode.children)}
-              </span>
+              <InnerTag {...linkProps} className="gradient-bold">
+                {children}
+              </InnerTag>
             );
         }
       }
