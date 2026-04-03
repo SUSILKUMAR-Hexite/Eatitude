@@ -32,7 +32,7 @@ export const Header = () => {
       }}
     >
       <nav className="max-w-7xl mx-auto px-6 md:px-10 flex gap-4 items-center">
-        <div className="w-24 h-20 min-w-24">
+        <div className="w-24 h-20 md:w-32 md:h-28 min-w-24">
           <Link href="/">
             <Image
               src="/eatitude_logo_orange_white.svg"
