@@ -1,6 +1,5 @@
 "use client";
 
-import { sendFormData } from "@/server/actions";
 import { Card } from "./Card";
 import { JSX, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -397,9 +396,23 @@ export const ContactForm = ({ block }: { block: any }) => {
 
       normalizeOthersFields(formData);
 
-      const result = await sendFormData(formData, { token, id, hash });
+      formData.append("token", token);
+      formData.append("formId", String(id));
+      formData.append("hash", hash);
 
-      if (result) {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) {
+        router.push("/");
+        return;
+      }
+
+      const result = await response.json();
+
+      if (result.success) {
         router.push("/thank-you");
       } else {
         router.push("/");
@@ -536,7 +549,7 @@ export const ContactForm = ({ block }: { block: any }) => {
                                         {option.label}
                                       </option>
                                     );
-                                  }
+                                  },
                                 )}
                               </select>
                               {fieldName === "client-fb" &&
