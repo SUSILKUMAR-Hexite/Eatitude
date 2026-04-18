@@ -52,8 +52,6 @@ export async function POST(req: Request) {
 
   const data = await response.json();
 
-  console.log("WP Response:", data);
-
   return NextResponse.json({
     success: data?.status === "mail_sent",
   });
