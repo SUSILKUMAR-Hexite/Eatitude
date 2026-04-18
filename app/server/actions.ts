@@ -1,56 +1,64 @@
-// "use server"
+"use server"
 
-// const END_POINT = process.env.BASE_URL || "";
+// const FORM_ID = 269;
 
-// const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET || "";
+// const ID = "2de0d9b";
 
-// const FORM_SECRET_KEY = process.env.FORM_SECRET_KEY || "";
+// const FORM_ID = 246;
 
-// export async function sendFormData(formData: FormData, formAttrs: {token: string, id: number, hash: string}) {
-//     const {token, id:FORM_ID, hash: ID} = formAttrs;
+// const ID = "56cbb7d";
 
-//     if(!token) return false;
-//     if(!TURNSTILE_SECRET) return false;
+const END_POINT = process.env.BASE_URL || "";
 
-//     // Verifying Turnstile token
-//     const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-//         method: "POST",
-//         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-//         body: new URLSearchParams({
-//             secret: TURNSTILE_SECRET,
-//             response: token,
-//         })
-//     });
+const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET || "";
 
-//     const verifyJson = await verifyRes.json();
+const FORM_SECRET_KEY = process.env.FORM_SECRET_KEY || "";
 
-//     if (!verifyJson.success) {
-//         console.log("Turnstile failed:", verifyJson);
-//         return false;
-//     }
+export async function sendFormData(formData: FormData, formAttrs: {token: string, id: number, hash: string}) {
+    const {token, id:FORM_ID, hash: ID} = formAttrs;
 
-//     formData.append('_wpcf7_unit_tag', ID);
+    if(!token) return false;
+    if(!TURNSTILE_SECRET) return false;
 
-//     console.log(formData);
+    // Verifying Turnstile token
+    const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+            secret: TURNSTILE_SECRET,
+            response: token,
+        })
+    });
 
-//     try{
-//         const response = await fetch(`${END_POINT}/wp-json/contact-form-7/v1/contact-forms/${FORM_ID}/feedback`, {
-//             method: "POST",
-//             body: formData,
-//             headers: {
-//                 "x-internal-secret": FORM_SECRET_KEY
-//             }
-//         });
+    const verifyJson = await verifyRes.json();
 
-//         const data = await response.json();
+    if (!verifyJson.success) {
+        console.log("Turnstile failed:", verifyJson);
+        return false;
+    }
 
-//         console.log(data);
+    formData.append('_wpcf7_unit_tag', ID);
 
-//         return data?.status === "mail_sent";
-//     }
-//     catch(error){
-//         console.error("Error in submitting form:", error);
+    console.log(formData);
+
+    try{
+        const response = await fetch(`${END_POINT}/wp-json/contact-form-7/v1/contact-forms/${FORM_ID}/feedback`, {
+            method: "POST",
+            body: formData,
+            headers: {
+                "x-internal-secret": FORM_SECRET_KEY
+            }
+        });
+
+        const data = await response.json();
+
+        console.log(data);
+
+        return data?.status === "mail_sent";
+    }
+    catch(error){
+        console.error("Error in submitting form:", error);
         
-//         return false;
-//     }
-// }
+        return false;
+    }
+}
