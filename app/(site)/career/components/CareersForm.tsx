@@ -1,6 +1,5 @@
 "use client";
 
-import { sendFormData } from "@/server/actions";
 import { Card, MixedWords } from "@/components";
 import clsx from "clsx";
 import { useCallback, useState, useEffect, JSX } from "react";
@@ -281,7 +280,7 @@ const fields = [
             fieldId: "career-recent-photo",
             fieldType: "file",
             required: true,
-            instructions: "Upload a PNG or JPG image (max 2 MB)"
+            instructions: "Upload a PNG or JPG image (max 2 MB)",
           },
           {
             fieldLabel: "Current Salary Slip",
@@ -289,7 +288,7 @@ const fields = [
             fieldId: "career-salary-slip",
             fieldType: "file",
             required: true,
-            instructions: "Upload a PDF (max 2 MB)"
+            instructions: "Upload a PDF (max 2 MB)",
           },
           {
             fieldLabel: "Current Appointment Letter",
@@ -297,7 +296,7 @@ const fields = [
             fieldId: "career-appointment-letter",
             fieldType: "file",
             required: true,
-            instructions: "Upload a PDF (max 2 MB)"
+            instructions: "Upload a PDF (max 2 MB)",
           },
         ],
       },
@@ -447,7 +446,9 @@ const FieldRenderer = React.memo(
         <label htmlFor={fieldId} className={clsx("w-fit", { required })}>
           {fieldLabel}
         </label>
-        {fieldData.instructions && <span className="text-xs opacity-70">{fieldData.instructions}</span>}
+        {fieldData.instructions && (
+          <span className="text-xs opacity-70">{fieldData.instructions}</span>
+        )}
         {isFile && (
           <input
             type="file"
@@ -663,17 +664,31 @@ export const CareersForm = ({ block }: { block: any }) => {
       return;
     }
 
-    try{
-      const result = await sendFormData(formData, { token, id, hash });
+    try {
+      formData.append("token", token);
+      formData.append("formId", String(id));
+      formData.append("hash", hash);
 
-      if(result){
+      const response = await fetch("/api/career", {
+        method: "POST",
+        body: formData,
+      });
+
+      if(!response.ok){
+        router.push("/");
+        return;
+      }
+
+      const result = await response.json();
+
+      if (result.success) {
         router.push("/thank-you?type=career");
-      } else{
+      } else {
         router.push("/");
       }
-    } catch{
+    } catch {
       console.log("Something went wrong");
-    } finally{
+    } finally {
       setLoading(false);
     }
   };
@@ -724,9 +739,11 @@ export const CareersForm = ({ block }: { block: any }) => {
                       }}
                     />
                   )}
-                  {fieldObj.fieldCategory && <span className="block mb-6 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
-                    {fieldObj.fieldCategory}
-                  </span>}
+                  {fieldObj.fieldCategory && (
+                    <span className="block mb-6 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
+                      {fieldObj.fieldCategory}
+                    </span>
+                  )}
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-x-8 gap-y-4">
                     {fieldObj.fields.map((field: any, fieldIndex: number) => (
                       <FieldRenderer
