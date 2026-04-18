@@ -5,6 +5,12 @@ const imagePathEnv = process.env.WP_IMAGES_URL || "";
 const isLocal = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "10mb",
+    },
+  },
+
   async redirects() {
     return [
       {
