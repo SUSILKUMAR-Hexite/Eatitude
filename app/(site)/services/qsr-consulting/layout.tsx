@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { BASE_URL } from "../layout";
 
-const CURRENT_URL = 'qsr-consulting';
+const CURRENT_URL = "qsr-consulting";
 
 export const metadata: Metadata = {
   title: "Eatitude | QSR Consulting – Build Fast & Scalable Food Brands",
-  description: "QSR consulting services to design fast, efficient, and profitable quick service restaurants | Expert menu, workflow, and cost optimization",
+  description:
+    "QSR consulting services to design fast, efficient, and profitable quick service restaurants | Expert menu, workflow, and cost optimization",
   alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
+    canonical: `${process.env.SITE_URL}/${BASE_URL}/${CURRENT_URL}`,
   },
 };
 
