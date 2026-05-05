@@ -231,6 +231,7 @@ export default async function Services() {
               },
               {
                 title: "Hospitality Consulting (F&B-Focused)",
+                link: '/services/hospitality-consulting',
                 description:
                   "Expert advisory services for hospitality businesses with a strong F&B component. <br/>We optimize dining concepts, guest experiences, and revenue opportunities.",
               },
