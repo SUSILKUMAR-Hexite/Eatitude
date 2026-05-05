@@ -225,6 +225,7 @@ export default async function Services() {
               },
               {
                 title: "Food & Beverage Business Consulting",
+                link: '/services/food-beverage-business-consulting',
                 description:
                   "Comprehensive consulting for all types of F&B ventures. <br/>We help entrepreneurs develop strategies for growth, branding, and operational success.",
               },
