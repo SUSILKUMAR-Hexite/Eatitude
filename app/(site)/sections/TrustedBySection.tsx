@@ -2,8 +2,10 @@ import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
 import { fetchQueryData } from "@/utils/fetchQueryData";
 import { GroupedEditorBlock } from "@/utils/types";
-import { Section, Card } from "@components";
+import { Section } from "@components";
+import { Stagger } from "@/components/motion/Stagger";
 import Image from "next/image";
+import clsx from "clsx";
 
 const TRUSTED_BY_QUERY = `query indexPageData {
    acfOptionsTrustedBy {
@@ -22,7 +24,10 @@ const TRUSTED_BY_QUERY = `query indexPageData {
   }
 }`;
 
-const TrustedByBody = async () => {
+type Client = { trustedByTitle: string; trustedByLink: string | null; trustedByLogo: { title: string; link: string } };
+
+/** Logo wall: grayscale logos in a hairline grid, coloured on hover, staggered in. */
+const TrustedByBody = async ({ className }: { className?: string }) => {
   const data = await fetchQueryData(TRUSTED_BY_QUERY);
 
   if (!data) return null;
@@ -32,60 +37,56 @@ const TrustedByBody = async () => {
   if (!clients) return null;
 
   return (
-    <div className="max-w-5xl my-6">
-      <ul className="flex flex-wrap gap-2 lg:gap-4 justify-center">
-        {clients.map((client: any, index: number) => {
+    <div className={clsx("w-full", className)}>
+      <Stagger as="ul" className="hairline-grid grid grid-cols-2 border-t border-line sm:grid-cols-3 lg:grid-cols-5">
+        {(clients as Client[]).map((client, index: number) => {
           const { trustedByTitle, trustedByLink, trustedByLogo } = client;
 
           const { title, link } = trustedByLogo;
 
           const wrapperClass =
-            "trusted-by-wrapper w-full h-full relative rounded-xl overflow-hidden";
+            "group relative flex aspect-[4/3] w-full items-center justify-center p-8";
 
           const Children = () => (
             <>
-              <div className="absolute w-full h-full flex items-center justify-center p-2">
-                <h6 className="font-bold text-sm md:text-base lg:text-lg text-center">
-                  {trustedByTitle}
-                </h6>
-              </div>
               <Image
                 src={link}
                 alt={`${title}'s Logo`}
-                className="w-full h-full object-contain aspect-square"
+                className="max-h-20 w-auto object-contain opacity-60 grayscale transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                 width={160}
                 height={160}
                 sizes="(min-width: 1024px) 160px, 112px"
               />
+              <h6 className="absolute bottom-3 left-4 text-xs font-medium text-muted opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                {trustedByTitle}
+              </h6>
             </>
           );
 
           return (
             <li key={`trusted-by-${index}`}>
-              <Card className="flex p-0.5 rounded-xl w-full md:w-fit overflow-hidden max-w-28 max-h-28 lg:max-w-40 lg:max-h-40">
-                {trustedByLink ? (
-                  <a href={link} className={wrapperClass}>
-                    <Children />
-                  </a>
-                ) : (
-                  <div className={wrapperClass}>
-                    <Children />
-                  </div>
-                )}
-              </Card>
+              {trustedByLink ? (
+                <a href={link} className={wrapperClass}>
+                  <Children />
+                </a>
+              ) : (
+                <div className={wrapperClass}>
+                  <Children />
+                </div>
+              )}
             </li>
           );
         })}
-      </ul>
+      </Stagger>
     </div>
   );
 };
 
 const extendedClassMap = {
   ...classMap,
-  descriptionContainer: "max-w-[600px]",
-  description:
-    "text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base",
+  descriptionContainer: "max-w-2xl",
+  description: "text-lead font-light text-muted",
+  trustedByBody: "mt-14",
 };
 
 const extendedComponentMap = {
@@ -99,13 +100,14 @@ export const TrustedBySection = ({
   blocks: GroupedEditorBlock[];
 }) => {
   return (
-    <Section className="my-6 pt-16 trusted-by">
-      <div className="light-ray" />
-      <BlockRenderer
-        blocks={blocks}
-        classMap={extendedClassMap}
-        componentMap={extendedComponentMap}
-      />
+    <Section className="py-24 md:py-32">
+      <div className="container-x flex flex-col gap-6">
+        <BlockRenderer
+          blocks={blocks}
+          classMap={extendedClassMap}
+          componentMap={extendedComponentMap}
+        />
+      </div>
     </Section>
   );
 };

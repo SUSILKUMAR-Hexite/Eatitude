@@ -1,4 +1,6 @@
-import { Card, MixedWords, Section } from "@components";
+import { MixedWords, Section } from "@components";
+import { SectionHeading } from "./SectionHeading";
+import { Stagger } from "./motion/Stagger";
 import { JSX } from "react";
 
 const defaultSVG = `<svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -27,7 +29,7 @@ const foodTruckIcon = `<svg xmlns="http://www.w3.org/2000/svg" xml:space="preser
 
 const bistroIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" xml:space="preserve" viewBox="0 0 45.001 45.001" fill="currentColor"><path d="M42.73 21.939c-.525-8.071-6.996-14.56-15.197-15.313.066-.182.109-.375.109-.58a1.707 1.707 0 0 0-3.412 0c0 .205.043.398.106.58-8.197.753-14.668 7.242-15.195 15.313h-2.27c0 1.139.924 2.063 2.064 2.063h1.851c-2.144 1.083-5.095 3.995-5.095 3.995l6.771 6.841 2.418-1.446h13.78l9.389-9.39h4.889c1.14 0 2.063-.924 2.063-2.063H42.73zm-14.886 6.99h-6.438c-.914 0-3.063-1.996-3.063-1.996h5.714c2.605 0 3.916-2.05 4.359-2.931h6.01c-2.356 1.33-6.582 4.927-6.582 4.927zM4.08 27.562l9.021 9.021-4.08 4.078L0 31.64l4.08-4.078z"/></svg>`;
 
-const iconReference: any = {
+const iconReference: Record<string, string> = {
   "1": pubIcon,
   "2": fineDiningIcon,
   "3": casualDiningIcon,
@@ -93,12 +95,14 @@ const defaultServices = [
   },
 ];
 
-const ServiceCards = ({ services }: { services: any }) => {
+type AudienceService = { serviceTitle: string; serviceDescription: string };
+
+const ServiceCards = ({ services }: { services: AudienceService[] }) => {
   if(services?.length !== Object.keys(iconReference).length) return;
 
   return (
-    <ul className="my-4 w-full lg:my-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(350px,0.6fr))] gap-4 justify-center">
-      {services.map((service: any, index: number) => {
+    <Stagger as="ul" className="hairline-grid mt-14 grid w-full grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-5">
+      {services.map((service, index: number) => {
         const { serviceTitle, serviceDescription } = service;
 
         const serviceTitleProps = {
@@ -106,41 +110,45 @@ const ServiceCards = ({ services }: { services: any }) => {
             content: `<em>${serviceTitle}</em>`,
           },
           className:
-            "font-bold text-sm md:text-base lg:text-lg leading-6 flex-1",
+            "text-base font-semibold leading-snug md:text-lg",
           tag: "h3" as keyof JSX.IntrinsicElements,
         };
 
         return (
           <li className="w-full" key={`career-card-${index}`}>
-            <Card className="p-5 md:p-6 lg:p-8 rounded-2xl">
-              <div className="flex gap-4 mb-1 md:mb-2 lg:mb-3 items-center">
+            <div className="group flex h-full flex-col gap-8 p-6 transition-colors duration-200 hover:bg-surface lg:p-7">
+              <div className="flex items-start justify-between">
                 <div
-                  className="w-6 h-6 md:w-8 md:h-8"
-                  style={{ color: "#E96F24" }}
+                  className="h-10 w-10 text-muted transition-[color,transform] duration-300 ease-[var(--ease-out-expo)] group-hover:-translate-y-1 group-hover:text-brand"
                   dangerouslySetInnerHTML={{
                     __html: iconReference[`${index + 1}`] || defaultSVG,
                   }}
                 />
-                <MixedWords {...serviceTitleProps} />
+                <span aria-hidden className="tile-index" data-num={String(index + 1).padStart(2, "0")} />
               </div>
-              <h3 className="leading-6 md:leading-7 text-xs md:text-sm font-light">
-                {serviceDescription}
-              </h3>
-            </Card>
+              <div className="mt-auto flex flex-col gap-2">
+                <MixedWords {...serviceTitleProps} />
+                <h3 className="text-sm font-light leading-6 text-muted">
+                  {serviceDescription}
+                </h3>
+              </div>
+            </div>
           </li>
         );
       })}
-    </ul>
+    </Stagger>
   );
 };
 
-export const Services = ({ services = defaultServices }: { services?: any }) => {
+export const Services = ({ services = defaultServices }: { services?: AudienceService[] }) => {
   return (
-    <Section animate={false} className="relative max-w-5xl my-6">
-      <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
-        Who Needs This Service?
-      </h2>
-      <ServiceCards services={services} />
+    <Section className="py-24 md:py-32">
+      <div className="container-x">
+        <SectionHeading>
+          <h2>Who Needs This Service?</h2>
+        </SectionHeading>
+        <ServiceCards services={services} />
+      </div>
     </Section>
   );
 };

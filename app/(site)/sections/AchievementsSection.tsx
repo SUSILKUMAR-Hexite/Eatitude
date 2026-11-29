@@ -1,8 +1,11 @@
-import { Card, Section } from "@components";
+import { Section } from "@components";
 import { GroupedEditorBlock } from "@/utils/types";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
 import { fetchQueryData } from "@/utils/fetchQueryData";
+import { Odometer } from "@/components/motion/Odometer";
+import { Stagger } from "@/components/motion/Stagger";
+import clsx from "clsx";
 
 const ACHIEVEMENTS_QUERY = `query indexPageData {
   acfOptionsAchievements {
@@ -17,7 +20,10 @@ const ACHIEVEMENTS_QUERY = `query indexPageData {
   }
 }`;
 
-export const AchievementsBody = async () => {
+type Achievement = { achievementTitle: string; achievementStats: number | string; achievementIcon: string };
+
+/** Horizontal band of big numbers separated by hairlines; each rolls like an odometer. */
+export const AchievementsBody = async ({ className }: { className?: string } = {}) => {
   const data = await fetchQueryData(ACHIEVEMENTS_QUERY);
 
   if(!data) return null;
@@ -28,39 +34,35 @@ export const AchievementsBody = async () => {
     if(!achievements) return null;
 
   return (
-    <div>
-      <ul className="flex flex-wrap gap-4 justify-center">
-        {achievements.map((achievement: any, index: number) => {
+    <div className={clsx("w-full", className)}>
+      <Stagger as="ul" className="hairline-grid grid grid-cols-2 border-t border-line md:grid-cols-4 xl:grid-cols-7">
+        {(achievements as Achievement[]).map((achievement, index: number) => {
           const { achievementTitle, achievementStats, achievementIcon } =
             achievement;
           return (
             <li key={`achievement-${index}`}>
-              <Card className="p-6 flex gap-4 rounded-xl md:w-fit">
+              <div className="flex h-full flex-col gap-10 px-4 py-7 sm:px-6 lg:py-9">
                 <div
-                  className="achievement-icon w-6 h-6 lg:w-8 lg:h-8"
+                  className="achievement-icon h-6 w-6 text-brand"
                   title={`${achievementTitle} Icon`}
                   dangerouslySetInnerHTML={{ __html: achievementIcon }}
-                  style={{ color: "#E96F24" }}
                 />
-                <div className="achievement-body flex flex-col flex-1 gap-4">
-                  <p className="text-sm md:text-base lg:text-lg font-semibold">
+                <div className="mt-auto flex flex-col-reverse gap-2">
+                  <p className="min-h-10 text-sm font-medium leading-5 text-muted">
                     {achievementTitle}
                   </p>
                   <span className="sr-only">{achievementStats}</span>
-                  <span
-                    className="w-40 h-8 md:h-10 mb-4 md:mb-6 text-3xl md:text-4xl font-bold"
-                    style={
-                      {
-                        "--achievement-count": achievementStats,
-                      } as React.CSSProperties
-                    }
+                  <Odometer
+                    digits={String(achievementStats)}
+                    suffix="+"
+                    className="text-[clamp(2.1rem,1.4rem+2.2vw,3.3rem)] font-bold tracking-[-0.04em] text-text"
                   />
                 </div>
-              </Card>
+              </div>
             </li>
           );
         })}
-      </ul>
+      </Stagger>
     </div>
   );
 };
@@ -70,20 +72,25 @@ const extendedComponentMap = {
   achievementsBody: AchievementsBody,
 };
 
+const extendedClassMap = {
+  ...classMap,
+  achievementsBody: "mt-14 lg:mt-20",
+};
+
 export const AchievementsSection = ({
   blocks,
 }: {
   blocks: GroupedEditorBlock[];
 }) => {
   return (
-    <Section className="max-w-5xl relative my-6">
-      <div className="bubble orange top-left opacity-40 blur-[2px]" />
-      <div className="bubble gray bottom-right opacity-40 blur-[2px]" />
-      <BlockRenderer
-        classMap={classMap}
-        componentMap={extendedComponentMap}
-        blocks={blocks}
-      />
+    <Section className="border-y border-line bg-surface/40 py-24 md:py-32">
+      <div className="container-x">
+        <BlockRenderer
+          classMap={extendedClassMap}
+          componentMap={extendedComponentMap}
+          blocks={blocks}
+        />
+      </div>
     </Section>
   );
 };

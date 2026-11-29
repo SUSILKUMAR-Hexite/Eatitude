@@ -3,36 +3,47 @@ import Image from "next/image";
 import { ClassMapType, GroupedEditorBlock } from "@/utils/types";
 import { classMap, componentMap } from "@/pageUtils";
 import { BlockRenderer } from "@/utils/BlockRenderer";
+import { Parallax } from "@/components/motion/Parallax";
 
-const OurStoryCoverImage = ({ block }: { block: any }) => {
-  const { attributes } = block.innerBlocks[0];
+/** Founder portrait in a tall framed panel: clip-path reveal + scroll parallax. */
+const OurStoryCoverImage = ({ block, className }: { block: GroupedEditorBlock; className?: string }) => {
+  const attributes = block.innerBlocks[0]?.attributes ?? {};
 
-  const { alt, url, title } = attributes;
+  const { url, title } = attributes;
 
   return (
-    <figure className="w-60 md:w-80 min-w-60 md:min-w-80 aspect-square mb-6 md:mb-0 bubbles md:self-start">
-      <Image
-        src={url}
-        alt={title}
-        title={title}
-        className="w-full h-full object-contain"
-        style={{ filter: "drop-shadow(2px 4px 6px rgba(0,0,0,.25)" }}
-        width={400}
-        height={400}
-        sizes="(min-width: 768px) 400px, 90vw"
-      />
+    <figure className={className}>
+      <div data-reveal="clip" className="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
+        <div aria-hidden className="absolute left-1/2 top-[12%] aspect-square w-[78%] -translate-x-1/2 rounded-full border border-brand/40" />
+        <div aria-hidden className="absolute left-1/2 top-[20%] aspect-square w-[58%] -translate-x-1/2 rounded-full border border-line" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ember to-transparent" />
+        <Parallax className="absolute inset-0 flex items-end justify-center" distance={36}>
+          <Image
+            src={url}
+            alt={title}
+            title={title}
+            className="h-[94%] w-auto max-w-none object-contain"
+            style={{ filter: "drop-shadow(0 30px 40px rgba(0,0,0,.45))" }}
+            width={859}
+            height={1024}
+            sizes="(min-width: 1024px) 34vw, 90vw"
+          />
+        </Parallax>
+        <div aria-hidden className="absolute bottom-0 left-0 h-px w-1/3 bg-brand" />
+      </div>
     </figure>
   );
 };
 
 const extendedClassMap: ClassMapType = {
   ...classMap,
-  ourStoryTertiaryWrapper: "flex flex-col gap-4 max-w-[500px] md:max-w-full",
-  ourStoryArticle:
-    "flex flex-col my-4 mx-0 md:mx-8 max-w-[500px] md:max-w-full md:flex-row gap-8 md:gap-4 items-center",
-  description: "leading-7 md:leading-8 text-sm md:text-base lg:text-lg",
-  descriptionCnt: "leading-7 md:leading-8 text-sm md:text-base lg:text-lg",
-  ourStoryFigureCaption: "flex flex-col gap-4",
+  leading: "section-head reveal lg:col-span-8",
+  ourStoryTertiaryWrapper: "reveal flex flex-col gap-6 lg:col-span-6 lg:col-start-7",
+  ourStoryArticle: "grid items-start gap-12 lg:col-span-12 lg:grid-cols-12 lg:gap-x-10",
+  description: "text-lead font-light text-text/80",
+  descriptionCnt: "text-lead font-light text-text/80",
+  ourStoryFigure: "lg:sticky lg:top-32 lg:col-span-5",
+  ourStoryFigureCaption: "dropcap-first reveal flex flex-col gap-6 lg:col-span-6 lg:col-start-7 lg:pt-8",
 };
 
 const tagMap = {
@@ -51,83 +62,15 @@ export const OurStorySection = ({
   blocks: GroupedEditorBlock[];
 }) => {
   return (
-    <Section className="max-w-5xl" id="our-story-section">
-      <BlockRenderer
-        classMap={extendedClassMap}
-        componentMap={extendedComponentMap}
-        blocks={blocks}
-        tagMap={tagMap}
-      />
+    <Section className="py-24 md:py-32 lg:py-40" id="our-story-section">
+      <div className="container-x grid gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-20">
+        <BlockRenderer
+          classMap={extendedClassMap}
+          componentMap={extendedComponentMap}
+          blocks={blocks}
+          tagMap={tagMap}
+        />
+      </div>
     </Section>
   );
 };
-
-// export const OurStorySection = () => {
-//   return (
-//     <Section className="max-w-5xl" id="our-story-section">
-//       <SectionLeading
-//         title={"Our Story"}
-//         subtitle={"The Journey That Defines Us"}
-//       />
-//       <div className="flex flex-col my-4 mx-0 md:mx-8 max-w-[500px] md:max-w-full gap-4">
-//         <article className="flex flex-col md:flex-row gap-8 md:gap-4 items-center">
-//           <figure className="w-60 md:w-80 min-w-60 md:min-w-80 aspect-square mb-6 md:mb-0 bubbles md:self-start">
-//             <Image
-//               src="/chef-holding-forks.png"
-//               alt="Chef Holding Forks"
-//               className="w-full h-full object-contain"
-//               style={{ filter: "drop-shadow(2px 4px 6px rgba(0,0,0,.25)" }}
-//               width={400}
-//               height={400}
-//             />
-//           </figure>
-//           <figcaption className="flex flex-col gap-4">
-//             <MixedWords
-//               className="leading-7 md:leading-8 text-sm md:text-base lg:text-lg"
-//               tag="p"
-//             >
-//               Chef Koushik S., fondly known as{" "}
-//               <span className="highlight">The Mad Chef</span>, found his love
-//               for cooking at just five years old. A graduate of IHM Bangalore
-//               with over 25 years in the F&B industry, he has built a reputation
-//               as one of India’s most innovative food and beverage consultants,
-//               fusing creativity with business insight.
-//             </MixedWords>
-//             <MixedWords
-//               className="leading-7 md:leading-8 text-sm md:text-base lg:text-lg"
-//               tag="p"
-//             >
-//               A defining moment came in 2003, when{" "}
-//               <span className="highlight">Mukesh Ambani</span> introduced him as
-//               The Mad Chef to{" "}
-//               <span className="highlight">Amitabh Bachchan</span>—setting the
-//               stage for a bold culinary journey.
-//             </MixedWords>
-//           </figcaption>
-//         </article>
-//       </div>
-//         <div className="flex flex-col gap-4 max-w-[500px] md:max-w-full">
-//           <MixedWords
-//             className="leading-7 md:leading-8 text-sm md:text-base lg:text-lg mix-blend-difference"
-//             tag="p"
-//           >
-//             As an F&B consultant, Chef Koushik has worked with global kitchens,
-//             appeared in movies and top TV shows like{" "}
-//             <span className="highlight">MasterChef Tamil</span>,{" "}
-//             <span className="highlight">Top Cooku Dupe Cooku</span>, and{" "}
-//             <span className="highlight">Cook With Comali</span>, and guided
-//             numerous brands toward scalable success.
-//           </MixedWords>
-//           <MixedWords
-//             className="leading-7 md:leading-10 text-sm md:text-base lg:text-lg"
-//             tag="p"
-//           >
-//             Eatitude was founded to simplify the journey from food idea to
-//             profitable brand. Today, we’re a leading food and beverage
-//             consulting company helping local and global food and beverage
-//             businesses streamline operations, cut costs, and scale sustainably.
-//           </MixedWords>
-//         </div>
-//     </Section>
-//   );
-// };

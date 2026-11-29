@@ -1,39 +1,18 @@
 import clsx from "clsx";
+import { Stagger } from "./motion/Stagger";
 
-export const WhoWeServe = ({
-  marqueeData,
-  hidden = false,
-}: {
-  marqueeData: any;
-  hidden?: boolean;
-}) => {
-  return (
-    <ul
-      className="flex min-w-full justify-around"
-      aria-label={hidden ? "hidden" : undefined}
-    >
-      {marqueeData.map(({ weServeFor }: { weServeFor: string}, index: number) => (
-        <li key={`we-serve-for-${index}`}>
-          <span>{weServeFor}</span>
-        </li>
-      ))}
-    </ul>
-  );
-};
+type WeServeFor = { weServeFor: string };
 
-export const Marquee = ({
-  marqueeData,
-  isReverse = false,
-}: {
-  marqueeData: any;
-  isReverse?: boolean;
-}) => {
-  return (
-    <div
-      className={clsx("flex w-full max-w-fit overflow-hidden marquee", { 'reverse': isReverse})}
-    >
-      <WhoWeServe marqueeData={marqueeData} />
-      <WhoWeServe marqueeData={marqueeData} hidden={true} />
-    </div>
-  );
-};
+/**
+ * Interactive pill grid of the businesses Eatitude serves (replaces the old
+ * marquee). Pills stagger in; hovering one fills it orange.
+ */
+export const PillCloud = ({ items, className }: { items: WeServeFor[]; className?: string }) => (
+  <Stagger as="ul" className={clsx("flex flex-wrap content-start gap-2.5", className)}>
+    {items.map(({ weServeFor }, index: number) => (
+      <li key={`we-serve-for-${index}`}>
+        <span className="pill">{weServeFor}</span>
+      </li>
+    ))}
+  </Stagger>
+);

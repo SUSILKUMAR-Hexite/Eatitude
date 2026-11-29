@@ -9,6 +9,7 @@ import { JsonLd } from "../components/JsonLd";
 import { pageMetadata } from "@/utils/pageMetadata";
 import { organizationSchema } from "@/utils/schema";
 import { SITE, SITE_URL } from "@/utils/site";
+import { MotionManager } from "../components/motion/MotionManager";
 
 // Montserrat is a variable font: one file covers every weight.
 const montserrat = Montserrat({
@@ -51,13 +52,21 @@ export const viewport: Viewport = {
 
 const GTM_ID = "GTM-M94BPDVR";
 
+// Runs before first paint: enables the scroll-reveal styles. If the motion
+// runtime has not started after 4s (script blocked/failed), the class is
+// removed again so no content can stay hidden.
+const JS_FLAG = `document.documentElement.classList.add("js");setTimeout(function(){if(!window.__eatitudeMotion)document.documentElement.classList.remove("js")},4000);`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
+      </head>
       <body
         className={`${montserrat.variable} ${poppins.variable} antialiased`}
       >
@@ -70,13 +79,16 @@ export default function RootLayout({
           ></iframe>
         </noscript>
         <JsonLd data={organizationSchema()} />
-        <div className="flex flex-col min-h-full">
-          <Notice/>
+        <div className="site-shell flex flex-col min-h-full">
+          <Notice />
           <Header />
-          <Breadcrumbs />
-          {children}
+          <div className="site-body flex flex-1 flex-col">
+            <Breadcrumbs />
+            {children}
+          </div>
           <Footer />
         </div>
+        <MotionManager />
         {/* Loads after the page is interactive so it does not block rendering. */}
         <Script id="gtm" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}

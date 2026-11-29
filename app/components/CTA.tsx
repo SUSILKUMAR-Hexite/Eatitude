@@ -1,46 +1,44 @@
-import parse, { domToReact } from "html-react-parser";
+import parse, { domToReact, type DOMNode, type Element, type HTMLReactParserOptions } from "html-react-parser";
 import clsx from "clsx";
+import { MagneticButton } from "./motion/MagneticButton";
 
+/**
+ * Parses the WordPress CTA markup `<a href="…"><span>Label</span></a>` and
+ * renders it as the site button. href/target behaviour is unchanged
+ * (always opens in a new tab, as before). Add `cta-outline` to className for
+ * the secondary variant.
+ */
 export const CTA = ({
   attributes,
-  className
+  className,
 }: {
-  attributes: any,
-  className?: string
+  attributes: { content?: string } | undefined;
+  className?: string;
 }) => {
-  const html = attributes?.content ?? '';
+  const html = attributes?.content ?? "";
 
-  const options = {
-    replace: (domNode: any) => {
-      if (domNode.type === "tag") {
-        if (domNode.name === "a") {
-          const href = domNode.attribs?.href || "#";
+  const options: HTMLReactParserOptions = {
+    replace: (domNode: DOMNode) => {
+      if (domNode.type !== "tag") return;
+      const node = domNode as Element;
 
-          return (
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={clsx(
-                "flashy-cta border-none outline-none relative cursor-pointer bg-[#181A1B]",
-                className
-              )}
-            >
-              {domToReact(domNode.children, options)}
-            </a>
-          );
-        }
+      if (node.name === "a") {
+        const href = node.attribs?.href || "#";
 
-        if (domNode.name === "span") {
-          return (
-            <span
-              className="block font-medium z-1 backface-hidden py-2 px-6 md:px-8 relative backdrop-blur-md text-xs md:text-sm"
-              style={{ lineHeight: "inherit" }}
-            >
-              {domToReact(domNode.children, options)}
-            </span>
-          );
-        }
+        return (
+          <MagneticButton
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={clsx("cta", className)}
+          >
+            {domToReact(node.children as DOMNode[], options)}
+          </MagneticButton>
+        );
+      }
+
+      if (node.name === "span") {
+        return <span className="cta-label">{domToReact(node.children as DOMNode[], options)}</span>;
       }
     },
   };

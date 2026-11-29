@@ -2,9 +2,11 @@ import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
 import { fetchQueryData } from "@/utils/fetchQueryData";
 import { GroupedEditorBlock } from "@/utils/types";
-import { Card, Section } from "@components";
+import { Section } from "@components";
 import { JSX } from "react";
 import { MixedWords } from "@/components/MixedWords";
+import { StickySteps } from "@/components/motion/StickySteps";
+import clsx from "clsx";
 
 const WHAT_WE_DO_QUERY = `query indexPageData {
  acfOptionsWhatWeDo {
@@ -17,7 +19,13 @@ const WHAT_WE_DO_QUERY = `query indexPageData {
   }
 }`;
 
-export const WhatWeDoBody = async () => {
+type WhatWeDo = { whatWeDoTitle: string; whatWeDoDescription: string };
+
+/**
+ * Sticky-scroll steps: the pinned left column shows the current step number
+ * and title (desktop); the items scroll on the right. Stacked on mobile.
+ */
+export const WhatWeDoBody = async ({ className }: { className?: string } = {}) => {
   const data = await fetchQueryData(WHAT_WE_DO_QUERY);
 
   if (!data) return null;
@@ -25,50 +33,54 @@ export const WhatWeDoBody = async () => {
   const { whatWeDo } = data?.acfOptionsWhatWeDo?.whatWeDo;
 
   if (!whatWeDo) return null;
+
+  const items = whatWeDo as WhatWeDo[];
+  const steps = items.map((item, index) => ({
+    num: String(index + 1).padStart(2, "0"),
+    title: item.whatWeDoTitle,
+  }));
+
   return (
-    <ul className="flex flex-col gap-4 md:gap-8 max-w-2xl my-4 md:my-6">
-      {whatWeDo.map((whatWeDoInfo: any, index: number) => {
-        const { whatWeDoTitle, whatWeDoDescription } = whatWeDoInfo;
+    <StickySteps steps={steps} className={clsx("w-full", className)}>
+      <ul className="flex flex-col">
+        {items.map((whatWeDoInfo, index: number) => {
+          const { whatWeDoTitle, whatWeDoDescription } = whatWeDoInfo;
 
-        const numBadge = `${index + 1}.`;
+          const numBadge = `${index + 1}.`;
 
-        const whatWeDoTitleProps = {
-          attributes: {
-            content: `<em>${whatWeDoTitle}</em>`,
-          },
-          className:
-            "font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10",
-          tag: "h3" as keyof JSX.IntrinsicElements,
-        };
+          const whatWeDoTitleProps = {
+            attributes: {
+              content: `<em>${whatWeDoTitle}</em>`,
+            },
+            className: "text-display-md font-bold",
+            tag: "h3" as keyof JSX.IntrinsicElements,
+          };
 
-        return (
-          <li key={`what-we-do-card-${index}`}>
-            <Card className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-6 px-5 md:px-8 py-4 md:py-6 rounded-2xl">
-              <div>
-                <span
-                  className="text-5xl md:text-7xl font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent leading-number relative"
-                  data-num={numBadge}
-                >
-                  {numBadge}
-                </span>
-              </div>
-              <div className="flex-1">
+          return (
+            <li
+              key={`what-we-do-card-${index}`}
+              data-step={index}
+              className="flex flex-col justify-center border-t border-line py-12 lg:min-h-[62vh] lg:py-16"
+            >
+              <div className="reveal flex flex-col gap-5">
+                <span className="text-sm font-semibold tabular-nums tracking-[0.2em] text-brand">{numBadge}</span>
                 <MixedWords {...whatWeDoTitleProps} />
-                <p className="mt-2 md:mt-3 leading-6 md:leading-7 text-xs md:text-sm font-light">
+                <p className="max-w-xl text-lead font-light text-muted">
                   {whatWeDoDescription}
                 </p>
               </div>
-            </Card>
-          </li>
-        );
-      })}
-    </ul>
+            </li>
+          );
+        })}
+      </ul>
+    </StickySteps>
   );
 };
 
 const extendedClassMap = {
   ...classMap,
-  fancyCTA: "leading-6 text-center",
+  whatWeDoBody: "mt-6",
+  fancyCTA: "mt-6 self-start",
 };
 
 const extendedComponentMap = {
@@ -82,14 +94,14 @@ export const WhatWeDoSection = ({
   blocks: GroupedEditorBlock[];
 }) => {
   return (
-    <Section className="relative max-w-5xl my-6">
-      <div className="bubble orange top-left opacity-50" />
-      <div className="bubble gray bottom-right opacity-50" />
-      <BlockRenderer
-        classMap={extendedClassMap}
-        componentMap={extendedComponentMap}
-        blocks={blocks}
-      />
+    <Section className="border-t border-line py-24 md:py-32 lg:py-40">
+      <div className="container-x flex flex-col items-start gap-10">
+        <BlockRenderer
+          classMap={extendedClassMap}
+          componentMap={extendedComponentMap}
+          blocks={blocks}
+        />
+      </div>
     </Section>
   );
 };

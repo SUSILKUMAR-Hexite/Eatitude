@@ -78,7 +78,7 @@ export default async function Home() {
   const sectionsArray: SectionObjType[] = pageRenderer(innerBlocks, sectionMapper);
 
   return (
-      <main className="flex flex-col justify-center items-center overflow-hidden min-w-[300px]">
+      <main className="flex min-w-[300px] flex-col">
         <JsonLd data={websiteSchema()} />
         {sectionsArray.map((sectionObj: SectionObjType) => {
           const { id, component } = sectionObj;

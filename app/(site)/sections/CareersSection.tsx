@@ -2,8 +2,10 @@ import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
 import { fetchQueryData } from "@/utils/fetchQueryData";
 import { GroupedEditorBlock } from "@/utils/types";
-import { Card, Section, MixedWords } from "@components";
+import { Section, MixedWords } from "@components";
+import { Stagger } from "@/components/motion/Stagger";
 import { JSX } from "react";
+import clsx from "clsx";
 
 const careersCoverSVG = `<svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M33.4068 12.2149V20.1319H46.337V11.9873C46.9919 11.7831 47.5919 11.4328 48.0917 10.9628C48.5914 10.4929 48.9778 9.91545 49.2217 9.27425C49.6486 8.14376 49.6092 6.89004 49.1123 5.78856C48.6153 4.68707 47.7014 3.82792 46.5714 3.39985C45.9281 3.16112 45.2389 3.07165 44.556 3.13822C44.2934 2.49697 43.9016 1.9166 43.4051 1.43321C42.9086 0.949832 42.318 0.573775 41.6699 0.328434C40.5308 -0.100145 39.2757 -0.104854 38.1334 0.315166C36.9912 0.735186 36.0381 1.55193 35.448 2.61633C33.3454 2.50732 31.3178 3.72962 30.537 5.8063C30.0701 7.03684 30.11 8.40227 30.6479 9.60348C31.1858 10.8047 32.1778 11.7437 33.4068 12.2149ZM47.6833 71.8446H14.252V80H65.7466V71.8446H47.6833ZM37.6896 28.9782L40.5566 32.1137L43.5258 29.2289C41.5898 28.9951 39.6386 28.9113 37.6896 28.9782Z" fill="#181A1B"/>
@@ -23,20 +25,18 @@ const CAREERS_QUERY = `query indexPageData {
   }
 }`;
 
-const CareerBadge = () => {
+type Career = { careerTitle: string; careerDescription: string; careerIcon: string };
+
+const CareerBadge = ({ className }: { className?: string }) => {
   return (
-    <div className="careers-badge relative">
+    <div className={clsx("relative grid h-24 w-24 place-items-center", className)}>
+      <span aria-hidden className="absolute inset-0 animate-[ha-spin_24s_linear_infinite] rounded-full border border-dashed border-copper/60 motion-reduce:animate-none" />
       <div
-        className="p-4 w-fit h-fit bg-linear-to-b from-[#e5a178] to-[#a7653d]"
-        style={{
-          color: "#181A1B",
-          borderRadius: "50%",
-          boxShadow:
-            "rgba(0, 0, 0, 0.25) 0px 10px 20px, inset 0px 0px 4px rgba(0,0,0,.25)",
-        }}
+        className="grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full bg-copper-gradient"
+        style={{ color: "#181A1B" }}
       >
         <div
-          className="w-8 h-8 md:w-10 md:h-10"
+          className="h-9 w-9"
           dangerouslySetInnerHTML={{ __html: careersCoverSVG }}
         />
       </div>
@@ -44,7 +44,14 @@ const CareerBadge = () => {
   );
 };
 
-export const CareerCards = async () => {
+const ArrowIcon = () => (
+  <svg aria-hidden viewBox="0 0 24 24" className="row-arrow mt-1.5">
+    <path d="M5 19 19 5m0 0H9m10 0v10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/** Open roles as a vertical list with hairline separators and a hover arrow. */
+export const CareerCards = async ({ className }: { className?: string } = {}) => {
   const data = await fetchQueryData(CAREERS_QUERY);
 
   if (!data) return null;
@@ -54,8 +61,8 @@ export const CareerCards = async () => {
   if (!careers) return null;
 
   return (
-    <ul className="my-4 w-full lg:my-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(350px,0.6fr))] gap-4 justify-center">
-      {careers.map((career: any, index: number) => {
+    <Stagger as="ul" className={clsx("w-full border-t border-line", className)}>
+      {(careers as Career[]).map((career, index: number) => {
         const { careerTitle, careerDescription, careerIcon } = career;
 
         const careerTitleProps = {
@@ -63,38 +70,42 @@ export const CareerCards = async () => {
             content: `<em>${careerTitle}</em>`,
           },
           className:
-            "font-bold text-sm md:text-base lg:text-lg leading-6 flex-1",
+            "text-lg font-semibold leading-snug md:text-xl",
           tag: "h3" as keyof JSX.IntrinsicElements,
         };
 
         return (
-          <li className="w-full" key={`career-card-${index}`}>
-            <Card className="p-5 md:p-6 lg:p-8 rounded-2xl">
-              <div className="flex gap-4 mb-1 md:mb-2 lg:mb-3 items-center">
-                <div
-                  className="w-6 h-6 md:w-8 md:h-8"
-                  style={{ color: "#E96F24" }}
-                  dangerouslySetInnerHTML={{ __html: careerIcon }}
-                />
+          <li className="hover-row w-full border-b border-line" key={`career-card-${index}`}>
+            <div className="grid grid-cols-[auto_1fr_auto] items-start gap-4 py-6 md:gap-6 md:py-7">
+              <div
+                className="mt-0.5 h-7 w-7 text-brand"
+                dangerouslySetInnerHTML={{ __html: careerIcon }}
+              />
+              <div>
                 <MixedWords {...careerTitleProps} />
+                <p className="mt-1.5 text-sm font-light leading-6 text-muted">
+                  {careerDescription}
+                </p>
               </div>
-              <p className="leading-6 md:leading-7 text-xs md:text-sm font-light">
-                {careerDescription}
-              </p>
-            </Card>
+              <ArrowIcon />
+            </div>
           </li>
         );
       })}
-    </ul>
+    </Stagger>
   );
 };
 
 const extendedClassMap = {
   ...classMap,
-  careersTertiaryWrapper: "flex gap-4 md:gap-6 flex-col md:flex-row",
-  careersTertiaryContainer: "flex-1 flex flex-col gap-4 max-w-3xl",
-  description: "leading-6 md:leading-8 text-xs md:text-sm lg:text-base",
-  descriptionCnt: "leading-6 md:leading-8 text-xs md:text-sm lg:text-base",
+  leading: "section-head reveal lg:col-span-5 lg:row-start-1",
+  careersTertiaryWrapper: "reveal flex flex-col gap-8 lg:col-span-5 lg:row-start-2 lg:self-start",
+  careersTertiaryContainer:
+    "flex flex-col gap-5 [&>p:first-child]:text-display-sm [&>p:first-child]:font-semibold [&>p:first-child]:text-text",
+  description: "text-base font-light leading-7 text-muted md:text-lg md:leading-8",
+  descriptionCnt: "text-base font-light leading-7 text-muted md:text-lg md:leading-8",
+  careersBody: "lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1",
+  fancyCTA: "mt-2 self-start justify-self-start lg:col-span-6 lg:col-start-7 lg:row-start-3",
 };
 
 const extendedComponentMap = {
@@ -109,14 +120,14 @@ export const CareersSection = ({
   blocks: GroupedEditorBlock[];
 }) => {
   return (
-    <Section id="careers-section" className="relative max-w-5xl my-6">
-      <div className="bubble orange top-left opacity-30" />
-      <div className="bubble gray bottom-right opacity-30" />
-      <BlockRenderer
-        classMap={extendedClassMap}
-        componentMap={extendedComponentMap}
-        blocks={blocks}
-      />
+    <Section id="careers-section" className="py-24 md:py-32 lg:py-40">
+      <div className="container-x grid gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] lg:gap-x-10 lg:gap-y-10">
+        <BlockRenderer
+          classMap={extendedClassMap}
+          componentMap={extendedComponentMap}
+          blocks={blocks}
+        />
+      </div>
     </Section>
   );
 };

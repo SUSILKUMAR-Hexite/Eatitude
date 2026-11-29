@@ -9,13 +9,15 @@ export const componentMap = {
   subtitleCnt: MixedWords,
 }
 
+// Default styles for the shared WordPress anchors. `section-head` renders the
+// index eyebrow + display title + muted subtitle pattern (see index.css).
 export const classMap: ClassMapType = {
-  leading: 'flex flex-col gap-3 md:gap-5',
-  title: 'font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center',
-  titleCnt: 'font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center',
-  subtitle: 'text-sm md:text-base lg:text-lg text-center font-extralight',
-  subtitleCnt: 'text-sm md:text-base lg:text-lg text-center font-extralight',
-  description: '',
+  leading: 'section-head reveal',
+  title: '',
+  titleCnt: '',
+  subtitle: '',
+  subtitleCnt: '',
+  description: 'text-lead font-light text-muted',
   fancyCTA: '',
 }
 

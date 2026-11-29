@@ -12,6 +12,7 @@
     "@sparticuz/chromium": "^143.0.4",
     "clsx": "^2.1.1",
     "html-react-parser": "^5.2.10",
+    "motion": "^12.43.0",
     "next": "^16.0.8",
     "puppeteer": "^24.37.5",
     "puppeteer-core": "^24.37.5",

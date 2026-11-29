@@ -34,22 +34,24 @@ export const Breadcrumbs = ({ items }: { items?: Crumb[] }) => {
   return (
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <nav aria-label="Breadcrumb" className="w-full max-w-7xl mx-auto px-6 md:px-10 pt-4">
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs md:text-sm font-light text-[#a9acae]">
+      <nav aria-label="Breadcrumb" className="container-x pt-6 md:pt-8">
+        <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-alt text-[0.7rem] font-normal tracking-[0.12em] text-muted tabular-nums md:text-xs">
           {crumbs.map((crumb, index) => {
             const isLast = index === crumbs.length - 1;
             return (
-              <li key={crumb.path} className="flex items-center gap-2">
+              <li key={crumb.path} className="flex items-center gap-2.5">
                 {isLast ? (
-                  <span aria-current="page" className="text-[#e27735] line-clamp-1">
+                  <span aria-current="page" className="text-brand-soft line-clamp-1">
                     {crumb.name}
                   </span>
                 ) : (
                   <>
-                    <Link href={crumb.path} className="hover:text-[#e27735] transition-colors">
+                    <Link href={crumb.path} className="crumb-link">
                       {crumb.name}
                     </Link>
-                    <span aria-hidden>/</span>
+                    <span aria-hidden className="text-line-strong">
+                      /
+                    </span>
                   </>
                 )}
               </li>

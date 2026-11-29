@@ -1,14 +1,27 @@
-import clsx from "clsx"
-import { SectionAnimator } from "./SectionAnimator"
+import clsx from "clsx";
 
-export const Section = ({className, children, id, animate = true}:{className?: string, children: React.ReactNode, id?: string, animate?: boolean}) => {
-    return(
-        <>
-            <section className={clsx("min-h-svh w-full flex flex-col items-center justify-center gap-4 md:gap-6 lg:gap-8 px-6", className)} id={id}>
-                {animate && <SectionAnimator/>}
-                {children}
-            </section>
-        </>
-
-    )
-}
+/**
+ * Page section. Layout (container, grid, spacing) is chosen by each caller;
+ * this only provides the semantic wrapper. `animate` is kept for backwards
+ * compatibility and no longer does anything (reveals use <Reveal>/<Stagger>).
+ */
+export const Section = ({
+  className,
+  children,
+  id,
+  ...rest
+}: {
+  className?: string;
+  children: React.ReactNode;
+  id?: string;
+  animate?: boolean;
+  "aria-labelledby"?: string;
+}) => {
+  const { animate: _animate, ...attrs } = rest;
+  void _animate;
+  return (
+    <section className={clsx("relative w-full", className)} id={id} {...attrs}>
+      {children}
+    </section>
+  );
+};
