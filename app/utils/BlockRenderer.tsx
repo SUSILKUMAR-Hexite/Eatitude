@@ -4,7 +4,9 @@ import React, { JSX } from "react";
 type BlockRendererProps = {
   blocks?: GroupedEditorBlock[];
   classMap?: ClassMapType;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
   componentMap?: Record<string, React.ComponentType<any>>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
   acfData?: Record<string, any>;
   tagMap?: Record<string, string>;
 };

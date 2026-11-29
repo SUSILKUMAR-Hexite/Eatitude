@@ -37,7 +37,9 @@ export const SiteHeader = ({
 
   // Scroll state, written straight to data attributes (no re-render per frame).
   const lockRef = useRef(false);
-  lockRef.current = menuOpen || megaOpen;
+  useEffect(() => {
+    lockRef.current = menuOpen || megaOpen;
+  }, [menuOpen, megaOpen]);
 
   useEffect(() => {
     const header = headerRef.current;

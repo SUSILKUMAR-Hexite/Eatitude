@@ -10,7 +10,7 @@ const GroupHeading = ({ attrs }: { attrs: AttrsType }) => {
 
   const Tag = `h${level}` as keyof JSX.IntrinsicElements;
 
-  const classNames = "text-2xl md:text-3xl secondary font-medium";
+  const classNames = "secondary mt-6 text-display-sm font-semibold text-text";
 
   return (
     <Tag className={classNames} dangerouslySetInnerHTML={{ __html: content }} />
@@ -18,7 +18,7 @@ const GroupHeading = ({ attrs }: { attrs: AttrsType }) => {
 };
 
 const GroupText = ({ attrs }: { attrs: AttrsType }) => {
-  const classNames = "font-light blog-text";
+  const classNames = "blog-text";
 
   const data = {
     attributes: attrs,
@@ -34,7 +34,7 @@ export const GroupWithOnlyText = ({ block }: { block: GroupedEditorBlock }) => {
   const blocks = block.innerBlocks ?? [];
 
   return (
-    <div className="flex flex-col gap-1 md:gap-2 my-2">
+    <div className="my-2 flex flex-col gap-4">
       {blocks.map((block: GroupedEditorBlock) => {
         const { clientId, type } = block;
 

@@ -3,6 +3,7 @@ import { webPageSchema } from "@/utils/schema";
 import { DESCRIPTION, PATH, TITLE } from "./layout";
 import { BlogCard } from "@/components/BlogCard";
 import { fetchQueryData } from "@/utils/fetchQueryData";
+import { Stagger } from "@/components/motion/Stagger";
 
 const QUERY: string = `query indexPageData {
   posts {
@@ -46,28 +47,27 @@ export default async function Blogs() {
   if (!blogInfos) return null;
 
   return (
-    <main className="flex justify-center overflow-hidden min-w-[300px] flex-1">
+    <main className="flex min-w-[300px] flex-1 flex-col">
       <JsonLd data={webPageSchema("CollectionPage", { name: TITLE, description: DESCRIPTION, path: PATH })} />
-      <div className="w-full max-w-7xl px-6 md:px-10 py-5 flex flex-col gap-4 mt-4 items-center">
-        <div className="light-ray"></div>
-        <div className="flex flex-col gap-3 md:gap-5 items-center w-full">
-          <h1 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10">
+      <section className="relative w-full border-b border-line">
+        <div className="page-hero container-x flex flex-col items-start gap-6 pb-14 pt-10 md:pb-20 md:pt-14">
+          <h1 className="page-title font-bold">
             Blogs
           </h1>
-          <h2 className="text-sm md:text-base lg:text-lg font-extralight text-center">
+          <h2 className="max-w-2xl text-lead font-light text-muted">
             Fresh Insights, Tasty Trends - Explore Our Blog!
           </h2>
         </div>
-        <div className="my-6">
-          {
-            <ul className="lg:my-10 flex flex-wrap gap-10 pr-5 md:pr-0 justify-center w-fit">
-              {blogInfos.map(({ node: blogInfo }: { node: any }) => {
-                return <BlogCard key={blogInfo.id} blogInfo={blogInfo} />;
-              })}
-            </ul>
-          }
+      </section>
+      <section className="relative w-full py-16 md:py-24">
+        <div className="container-x">
+          <Stagger as="ul" className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+            {blogInfos.map(({ node: blogInfo }: { node: Parameters<typeof BlogCard>[0]["blogInfo"] }, index: number) => {
+              return <BlogCard key={blogInfo.id} blogInfo={blogInfo} featured={index === 0} />;
+            })}
+          </Stagger>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

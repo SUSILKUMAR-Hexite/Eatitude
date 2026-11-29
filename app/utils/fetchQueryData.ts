@@ -2,6 +2,7 @@ import {cache} from 'react';
 
 const END_POINT = process.env.WP_GRAPHQL_URL ?? "";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
 export const fetchQueryData = cache(async (query: string, variables: Record<string, any> = {}) => {
   if(!END_POINT) throw new Error("WP_GRAPHQL_URL is not set");
 

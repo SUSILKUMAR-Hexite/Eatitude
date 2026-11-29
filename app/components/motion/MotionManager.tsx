@@ -91,19 +91,8 @@ const run = (el: HTMLElement) => {
     return;
   }
 
-  if (el.classList.contains("mark")) {
-    const stroke = el.querySelector("svg");
-    if (!stroke) return done(el);
-    animate(stroke, { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }, {
-      duration: 0.9,
-      ease: EASE,
-      delay: 0.25 + delay,
-    }).then(() => done(el));
-    return;
-  }
-
-  if (el.classList.contains("em")) {
-    // The shimmer itself is a CSS animation keyed off [data-revealed].
+  if (el.classList.contains("mark") || el.classList.contains("em")) {
+    // The brush stroke draw (mark) and shimmer (em) are CSS keyed off [data-revealed].
     return done(el);
   }
 
@@ -160,16 +149,26 @@ export const MotionManager = () => {
   }, []);
 
   useEffect(() => {
-    let frame = requestAnimationFrame(scan);
+    let frame = 0;
+    const start = () => {
+      frame = requestAnimationFrame(scan);
+      observer.observe(document.body, { childList: true, subtree: true });
+    };
+    // Wait until the browser is idle so streamed segments have hydrated before
+    // reveal attributes are written to their elements.
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(() => start(), { timeout: 1200 })
+      : window.setTimeout(() => start(), 300);
 
     // Catch content that streams in after the first scan (Suspense, client lists).
     const observer = new MutationObserver(() => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(scan);
     });
-    observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       cancelAnimationFrame(frame);
       observer.disconnect();
     };

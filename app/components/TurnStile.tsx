@@ -11,12 +11,14 @@ const Turnstile = ({ onVerify }: {onVerify: (token: string) => void}) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   // True straight away if the script was loaded by an earlier visit to a form page.
   const [ready, setReady] = useState(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Cloudflare global has no types
     () => typeof window !== "undefined" && !!(window as any).turnstile
   );
 
   const markReady = useCallback(() => setReady(true), []);
 
   useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Cloudflare global has no types
     const w: any = window;
 
     if (!ready || !w.turnstile || !containerRef.current) return;

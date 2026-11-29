@@ -2,11 +2,11 @@ import parse, { domToReact, type DOMNode, type Element } from "html-react-parser
 import { JSX } from "react";
 import clsx from "clsx";
 import { AttrsType } from "@/utils/types";
-import { BrushStroke } from "./motion/DrawUnderline";
 
 /**
  * Renders WordPress inline markup with its meaning kept:
- *   <mark>   → highlighted phrase (orange + a brush stroke that draws itself in)
+ *   <mark>   → highlighted phrase (orange + a brush stroke that draws itself in;
+ *              the stroke is a ::after pseudo-element so the page text is unchanged)
  *   <em>     → orange gradient text (one-off shimmer when it first appears)
  *   <strong>/<b> → bold
  * The legacy class names (highlight / gradient-bold / bold) are kept for /admin.
@@ -36,7 +36,6 @@ export const renderInline = (html: string, { href, anim = true }: { href?: strin
               data-anim={anim ? "" : undefined}
             >
               {children}
-              {anim && <BrushStroke />}
             </InnerTag>
           );
         case "em":

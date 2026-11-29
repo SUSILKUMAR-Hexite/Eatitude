@@ -13,6 +13,7 @@ const POSTS_QUERY = `query llmsPosts {
 }`;
 
 export async function GET() {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
   let posts: any[] = [];
   try {
     const data = await fetchQueryData(POSTS_QUERY);

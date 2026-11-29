@@ -105,7 +105,8 @@ const main = async () => {
   await page.setViewport({ width: 1440, height: 900 });
 
   const results = {};
-  const routes = [...ROUTES];
+  // ONLY=/,/about-us limits the run to some routes.
+  const routes = process.env.ONLY ? process.env.ONLY.split(",") : [...ROUTES];
 
   for (let i = 0; i < routes.length; i++) {
     const route = routes[i];

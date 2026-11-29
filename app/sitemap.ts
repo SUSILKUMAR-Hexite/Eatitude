@@ -22,6 +22,7 @@ const gmtToDate = (gmt?: string) => (gmt ? new Date(gmt + "Z") : undefined);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const data = await fetchQueryData(getAllBlogsQuery);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
   const posts: any[] = data?.posts?.nodes ?? [];
 
   const postRoutes: Route[] = posts.map((post) => ({

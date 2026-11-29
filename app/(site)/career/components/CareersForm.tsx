@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, MixedWords } from "@/components";
+import { MixedWords } from "@/components";
 import clsx from "clsx";
 import { useCallback, useState, useEffect, JSX } from "react";
 import React from "react";
@@ -47,7 +47,23 @@ const validateFiles = (formData: FormData) => {
   return { error: "", name: "" };
 };
 
-const fields = [
+type FieldValue = string | number | File | undefined;
+type FieldOption = { value: string; label: string; id?: string };
+type FieldDef = {
+  fieldLabel: string;
+  fieldName?: string;
+  fieldId?: string;
+  fieldType?: string;
+  required?: boolean;
+  fieldPlaceHolder?: string;
+  instructions?: string;
+  min?: number;
+  options?: FieldOption[];
+  subFields?: FieldDef[];
+};
+type FieldSection = { fieldCategory?: string; fields: FieldDef[] };
+
+const fields: FieldSection[] = [
   {
     fieldCategory: "Personal & Contact Details",
     fields: [
@@ -331,11 +347,11 @@ const fields = [
 ];
 
 const getCategoryIndex = (
-  sections: any[],
+  sections: FieldSection[],
   fieldName: string,
 ): number | null => {
   for (let i = 0; i < sections.length; i++) {
-    const search = (items: any[]): boolean => {
+    const search = (items: FieldDef[]): boolean => {
       for (const item of items) {
         if (item.fieldName === fieldName) return true;
         if (item.subFields && search(item.subFields)) return true;
@@ -358,13 +374,13 @@ const FieldRenderer = React.memo(
     valueMap,
     onChange,
   }: {
-    fieldData: any;
+    fieldData: FieldDef;
     index: number;
     showNumber?: boolean;
-    renderCustomField?: (field: any, value: any) => React.ReactNode;
-    value?: any;
-    valueMap?: Record<string, any>;
-    onChange?: (name: string, value: any) => void;
+    renderCustomField?: (field: FieldDef, value: FieldValue) => React.ReactNode;
+    value?: FieldValue;
+    valueMap?: Record<string, FieldValue>;
+    onChange?: (name: string, value: FieldValue) => void;
   }) => {
     const fieldLabel = fieldData.fieldLabel;
     const hasSubFields =
@@ -376,17 +392,17 @@ const FieldRenderer = React.memo(
 
     if (hasSubFields) {
       return (
-        <fieldset className="career-field-group" {...fieldCountProp}>
+        <fieldset className="career-field-group field" {...fieldCountProp}>
           <span>{fieldLabel}</span>
-          <div className="flex flex-col gap-4 mt-2 field-tree">
-            {fieldData.subFields.map((subField: any, subIndex: number) => (
+          <div className="field-tree mt-4 flex flex-col gap-6">
+            {fieldData.subFields?.map((subField, subIndex: number) => (
               <FieldRenderer
                 key={subField.fieldName}
                 index={subIndex}
                 fieldData={subField}
                 showNumber={false}
                 renderCustomField={renderCustomField}
-                value={valueMap?.[subField.fieldName]}
+                value={valueMap?.[subField.fieldName ?? ""]}
                 onChange={onChange}
                 valueMap={valueMap}
               />
@@ -404,7 +420,7 @@ const FieldRenderer = React.memo(
       if (custom)
         return (
           <div
-            className={showNumber ? "career-field" : "career-nested-field"}
+            className={clsx(showNumber ? "career-field" : "career-nested-field", "field")}
             {...fieldCountProp}
           >
             <label htmlFor={fieldId} className={clsx("w-fit", { required })}>
@@ -440,14 +456,18 @@ const FieldRenderer = React.memo(
 
     return (
       <div
-        className={showNumber ? "career-field" : "career-nested-field"}
+        className={clsx(showNumber ? "career-field" : "career-nested-field", "field", {
+          "is-float": (isInput || isNumber || isTextArea) && !placeHolder,
+          "sm:col-span-2": isRadio || isTextArea,
+        })}
+        data-filled={value !== undefined && value !== "" && !(value instanceof File) ? "" : undefined}
         {...fieldCountProp}
       >
         <label htmlFor={fieldId} className={clsx("w-fit", { required })}>
           {fieldLabel}
         </label>
         {fieldData.instructions && (
-          <span className="text-xs opacity-70">{fieldData.instructions}</span>
+          <span className="-mt-1 mb-2 text-xs font-light text-muted">{fieldData.instructions}</span>
         )}
         {isFile && (
           <input
@@ -456,7 +476,7 @@ const FieldRenderer = React.memo(
             name={fieldName}
             id={fieldId}
             {...acceptAttrs}
-            onChange={(e) => onChange?.(fieldName, e.target.files?.[0])}
+            onChange={(e) => onChange?.(fieldName ?? "", e.target.files?.[0])}
           />
         )}
         {isInput && (
@@ -465,8 +485,8 @@ const FieldRenderer = React.memo(
             required={required}
             name={fieldName}
             id={fieldId}
-            value={value || ""}
-            onChange={(e) => onChange?.(fieldName, e.target.value)}
+            value={(value as string | number | undefined) || ""}
+            onChange={(e) => onChange?.(fieldName ?? "", e.target.value)}
           />
         )}
         {isNumber && (
@@ -476,8 +496,8 @@ const FieldRenderer = React.memo(
             name={fieldName}
             id={fieldId}
             min={fieldData.min}
-            value={value || ""}
-            onChange={(e) => onChange?.(fieldName, e.target.value)}
+            value={(value as string | number | undefined) || ""}
+            onChange={(e) => onChange?.(fieldName ?? "", e.target.value)}
           />
         )}
         {isDate && (
@@ -486,8 +506,8 @@ const FieldRenderer = React.memo(
             required={required}
             name={fieldName}
             id={fieldId}
-            value={value || ""}
-            onChange={(e) => onChange?.(fieldName, e.target.value)}
+            value={(value as string | number | undefined) || ""}
+            onChange={(e) => onChange?.(fieldName ?? "", e.target.value)}
             {...(fieldName === "client-dob"
               ? { max: new Date().toISOString().split("T")[0] }
               : fieldName === "client-joining-date"
@@ -501,11 +521,11 @@ const FieldRenderer = React.memo(
               id={fieldId}
               name={fieldName}
               required={required}
-              value={value || ""}
-              onChange={(e) => onChange?.(fieldName, e.target.value)}
+              value={(value as string | number | undefined) || ""}
+              onChange={(e) => onChange?.(fieldName ?? "", e.target.value)}
             >
               <option value="">Select</option>
-              {fieldData.options.map((option: any, index: number) => {
+              {fieldData.options?.map((option, index: number) => {
                 return (
                   <option
                     key={`${fieldName}-option-${index}`}
@@ -524,13 +544,13 @@ const FieldRenderer = React.memo(
             name={fieldName}
             placeholder={placeHolder}
             required={required}
-            value={value || ""}
-            onChange={(e) => onChange?.(fieldName, e.target.value)}
+            value={(value as string | number | undefined) || ""}
+            onChange={(e) => onChange?.(fieldName ?? "", e.target.value)}
           ></textarea>
         )}
         {isRadio && (
           <ul>
-            {fieldData.options.map((option: any, index: number) => (
+            {fieldData.options?.map((option, index: number) => (
               <li key={`${fieldName}-option-${index}`}>
                 <label>
                   <input
@@ -539,7 +559,7 @@ const FieldRenderer = React.memo(
                     id={option.id}
                     value={option.value}
                     checked={value === option.value}
-                    onChange={() => onChange?.(fieldName, option.value)}
+                    onChange={() => onChange?.(fieldName ?? "", option.value)}
                   />
                   <span>{option.label}</span>
                 </label>
@@ -552,14 +572,16 @@ const FieldRenderer = React.memo(
   },
 );
 
-export const CareersForm = ({ block }: { block: any }) => {
-  const { id, hash } = block?.innerBlocks[0].attributes;
+FieldRenderer.displayName = "FieldRenderer";
 
-  if (!id || !hash) return null;
+type CareersFormBlock = { innerBlocks: { attributes?: { id?: string | number; hash?: string } }[] };
+
+export const CareersForm = ({ block }: { block: CareersFormBlock }) => {
+  const { id, hash } = block?.innerBlocks[0]?.attributes ?? {};
 
   const router = useRouter();
 
-  const [formValues, setFormValues] = useState<Record<string, any>>({
+  const [formValues, setFormValues] = useState<Record<string, FieldValue>>({
     "client-work": "Yes",
   });
   const [categoryErrors, setCategoryErrors] = useState<Record<number, string>>(
@@ -575,7 +597,7 @@ export const CareersForm = ({ block }: { block: any }) => {
   const [loading, setLoading] = useState(false);
   const [token, setToken] = useState("");
 
-  const setFieldValue = useCallback((name: string, value: any) => {
+  const setFieldValue = useCallback((name: string, value: FieldValue) => {
     setCategoryErrors({});
     setFormValues((prev) => ({ ...prev, [name]: value }));
   }, []);
@@ -584,7 +606,7 @@ export const CareersForm = ({ block }: { block: any }) => {
     const dob = formValues["client-dob"];
     if (!dob) return;
 
-    const birth = new Date(dob);
+    const birth = new Date(String(dob));
     const today = new Date();
 
     let age = today.getFullYear() - birth.getFullYear();
@@ -605,9 +627,9 @@ export const CareersForm = ({ block }: { block: any }) => {
 
     const errors: Record<number, string> = {};
 
-    const checkField = (f: any) => {
-      if (f.required && !formValues[f.fieldName]) {
-        const idx = getCategoryIndex(fields, f.fieldName);
+    const checkField = (f: FieldDef) => {
+      if (f.required && !formValues[f.fieldName ?? ""]) {
+        const idx = getCategoryIndex(fields, f.fieldName ?? "");
         if (idx !== null && !errors[idx]) {
           errors[idx] = "Please fill all required fields";
         }
@@ -620,6 +642,7 @@ export const CareersForm = ({ block }: { block: any }) => {
     for (const [key, val] of Object.entries(formValues)) {
       if (
         (key.includes("phone") || key.includes("number")) &&
+        typeof val === "string" &&
         val &&
         !isValidPhoneNumber(val)
       ) {
@@ -643,7 +666,7 @@ export const CareersForm = ({ block }: { block: any }) => {
     const formData = new FormData();
     Object.entries(formValues).forEach(([k, v]) => {
       if (Array.isArray(v)) v.forEach((x) => formData.append(k, x));
-      else formData.append(k, v);
+      else formData.append(k, v instanceof Blob ? v : String(v));
     });
 
     const { error, name } = validateFiles(formData);
@@ -667,7 +690,7 @@ export const CareersForm = ({ block }: { block: any }) => {
     try {
       formData.append("token", token);
       formData.append("formId", String(id));
-      formData.append("hash", hash);
+      formData.append("hash", hash as string);
 
       const response = await fetch("/api/career", {
         method: "POST",
@@ -694,7 +717,7 @@ export const CareersForm = ({ block }: { block: any }) => {
   };
 
   const renderCustomField = useCallback(
-    (field: any, value: any) => {
+    (field: FieldDef, value: FieldValue) => {
       if (field.fieldType !== "tel") return null;
 
       return (
@@ -703,10 +726,10 @@ export const CareersForm = ({ block }: { block: any }) => {
           international
           defaultCountry="IN"
           countryCallingCodeEditable={false}
-          value={value || ""}
+          value={(value as string | undefined) || ""}
           onChange={(v) => {
             setCategoryErrors({});
-            setFieldValue(field.fieldName, v);
+            setFieldValue(field.fieldName ?? "", v);
           }}
         />
       );
@@ -714,17 +737,19 @@ export const CareersForm = ({ block }: { block: any }) => {
     [setFieldValue],
   );
 
+  if (!id || !hash) return null;
+
   return (
     <>
-      <form className="career-form w-fit lg:w-full" onSubmit={handleSubmit}>
-        <Card className="p-8 lg:p-12 min-w-[300px] flex flex-col gap-2 rounded-2xl">
-          <div className="career-fields flex flex-col lg:justify-between gap-8">
-            {fields.map((fieldObj: any, index: number) => {
+      <form className="career-form w-full" onSubmit={handleSubmit}>
+        <div className="flex flex-col gap-2 border border-line bg-surface/40 p-6 sm:p-8 md:p-12">
+          <div className="career-fields flex flex-col gap-16">
+            {fields.map((fieldObj, index: number) => {
               return (
                 <div
                   id={`career-category-${index}`}
                   key={`field-index-${index}`}
-                  className="sm:min-w-[250] md:min-w-[300] careers-fields-block"
+                  className="careers-fields-block min-w-0 scroll-mt-32"
                 >
                   {categoryErrors[index] && (
                     <MixedWords
@@ -734,24 +759,25 @@ export const CareersForm = ({ block }: { block: any }) => {
                         },
                         anim: false,
                         className:
-                          "font-bold text-sm md:text-base lg:text-lg leading-6 flex-1 text-center mb-4",
+                          "mb-6 border-l-2 border-brand pl-4 text-sm font-semibold leading-6 md:text-base",
                         tag: "p" as keyof JSX.IntrinsicElements,
                       }}
                     />
                   )}
                   {fieldObj.fieldCategory && (
-                    <span className="block mb-6 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
+                    <span className="category mb-8 flex items-baseline gap-4 border-b border-line pb-4 text-display-sm font-semibold">
+                      <span aria-hidden className="tile-index" data-num={String(index + 1).padStart(2, "0")} />
                       {fieldObj.fieldCategory}
                     </span>
                   )}
-                  <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-x-8 gap-y-4">
-                    {fieldObj.fields.map((field: any, fieldIndex: number) => (
+                  <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">
+                    {fieldObj.fields.map((field, fieldIndex: number) => (
                       <FieldRenderer
                         key={`field-${fieldIndex}`}
                         index={fieldIndex}
                         fieldData={field}
                         renderCustomField={renderCustomField}
-                        value={formValues[field.fieldName]}
+                        value={formValues[field.fieldName ?? ""]}
                         valueMap={formValues}
                         onChange={setFieldValue}
                       />
@@ -761,17 +787,19 @@ export const CareersForm = ({ block }: { block: any }) => {
               );
             })}
           </div>
-          <button
-            className="px-2 py-1.5 mt-4 text-[#181A1B] font-bold cursor-pointer rounded-4xl self-end min-w-[200px]"
-            disabled={!token || loading}
-          >
-            {!token || loading ? (
-              <div className="loader mx-auto" />
-            ) : (
-              <span>Submit</span>
-            )}
-          </button>
-        </Card>
+          <div className="mt-12 flex justify-end border-t border-line pt-8">
+            <button
+              className="form-submit"
+              disabled={!token || loading}
+            >
+              {!token || loading ? (
+                <span className="loader"><span /><span /><span /></span>
+              ) : (
+                <span>Submit</span>
+              )}
+            </button>
+          </div>
+        </div>
       </form>
       <TurnStile onVerify={(t: string) => setToken(t)} />
     </>

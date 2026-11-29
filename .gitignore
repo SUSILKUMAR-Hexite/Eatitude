@@ -47,3 +47,6 @@ Thumbs.db
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# TypeScript incremental build info
+tsconfig.tsbuildinfo

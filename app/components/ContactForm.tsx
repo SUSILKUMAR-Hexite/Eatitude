@@ -1,6 +1,5 @@
 "use client";
 
-import { Card } from "./Card";
 import { JSX, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import TurnStile from "@components/TurnStile";
@@ -44,7 +43,19 @@ const FIELD_OPTIONS = {
   ],
 };
 
-const fields = [
+type Option = { value: string; label: string };
+type FieldDef = {
+  fieldLabel: string;
+  fieldName: string;
+  fieldId: string;
+  fieldType: string;
+  required: boolean;
+  fieldPlaceHolder?: string;
+  options?: Option[];
+};
+type FieldGroup = { fieldCategory: string; fields: FieldDef[] };
+
+const fields: FieldGroup[] = [
   {
     fieldCategory: "Basic Details",
     fields: [
@@ -344,10 +355,17 @@ const normalizeOthersFields = (formData: FormData) => {
   });
 };
 
-export const ContactForm = ({ block }: { block: any }) => {
-  const { id, hash } = block?.innerBlocks[0].attributes;
+/** Marks a field wrapper as filled so its floating label stays up. */
+const syncFilled = (target: EventTarget | null) => {
+  const el = target as HTMLInputElement | null;
+  if (!el || typeof el.value !== "string" || !el.closest) return;
+  el.closest(".field")?.toggleAttribute("data-filled", el.value !== "");
+};
 
-  if (!id || !hash) return;
+type ContactFormBlock = { innerBlocks: { attributes?: { id?: string | number; hash?: string } }[] };
+
+export const ContactForm = ({ block }: { block: ContactFormBlock }) => {
+  const { id, hash } = block?.innerBlocks[0]?.attributes ?? {};
 
   const router = useRouter();
 
@@ -361,15 +379,17 @@ export const ContactForm = ({ block }: { block: any }) => {
 
   const [phone, setPhone] = useState<string | undefined>();
 
-  const phoneInputRef = useRef<any>(null);
+  const phoneInputRef = useRef<HTMLInputElement | null>(null);
 
   const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState({ status: false, msg: "" });
 
+  if (!id || !hash) return;
+
   const handleError = (msg: string) => setError({ status: msg !== "", msg });
 
-  const selectHandler = (event: any, fieldName: string) => {
+  const selectHandler = (event: React.ChangeEvent<HTMLSelectElement>, fieldName: string) => {
     const value = event.target.value;
 
     if (fieldName === "client-fb") setSelectedFormat(value);
@@ -432,30 +452,33 @@ export const ContactForm = ({ block }: { block: any }) => {
             },
             anim: false,
             className:
-              "font-bold text-sm md:text-base lg:text-lg leading-6 flex-1",
+              "border-l-2 border-brand pl-4 text-sm font-semibold leading-6 md:text-base",
             tag: "p" as keyof JSX.IntrinsicElements,
           }}
         />
       )}
       <form
-        className="contact-form w-fit lg:w-full"
+        className="contact-form w-full"
         onSubmit={formSubmitHandler}
+        onInput={(e) => syncFilled(e.target)}
+        onChange={(e) => syncFilled(e.target)}
       >
-        <Card className="p-6 md:p-8 min-w-[300px] flex flex-col gap-2 rounded-2xl">
-          <div className="contact-fields flex flex-col lg:flex-row lg:justify-between gap-6">
-            {fields.map((field: any, index: number) => {
+        <div className="flex flex-col gap-2 border border-line bg-surface/40 p-6 sm:p-8 md:p-10">
+          <div className="contact-fields flex flex-col gap-14">
+            {fields.map((field, index: number) => {
               const { fieldCategory, fields: subFields } = field;
 
               return (
                 <div
                   key={`field-index-${index}`}
-                  className="sm:min-w-[250] md:min-w-[300]"
+                  className="min-w-0"
                 >
-                  <span className="block mb-4 category text-lg md:text-xl tracking-wide font-extrabold bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent text-center">
+                  <span className="category mb-8 flex items-baseline gap-4 border-b border-line pb-4 text-display-sm font-semibold">
+                    <span aria-hidden className="tile-index" data-num={String(index + 1).padStart(2, "0")} />
                     {fieldCategory}
                   </span>
-                  <div className="flex flex-col gap-4">
-                    {subFields.map((subField: any, index: number) => {
+                  <div className="grid gap-x-8 gap-y-7 md:grid-cols-2">
+                    {subFields.map((subField, index: number) => {
                       const {
                         fieldLabel,
                         fieldName,
@@ -475,9 +498,15 @@ export const ContactForm = ({ block }: { block: any }) => {
 
                       const placeHolder = subField?.fieldPlaceHolder ?? "";
 
+                      // Floating labels only where no placeholder would sit under them.
+                      const floats = (isInput || isTextArea) && !placeHolder;
+
                       return (
                         <div
-                          className="contact-field"
+                          className={clsx("contact-field field", {
+                            "is-float": floats,
+                            "md:col-span-2": isTextArea,
+                          })}
                           data-field-num={`${index + 1}.`}
                           key={`sub-field-index-${index}`}
                         >
@@ -507,9 +536,9 @@ export const ContactForm = ({ block }: { block: any }) => {
                                   setPhone(value);
                                   if (error.status) handleError("");
                                 }}
-                                ref={phoneInputRef}
+                                // The library types this ref as a component, but it forwards it to the <input>.
+                                ref={phoneInputRef as unknown as React.RefObject<never>}
                                 placeholder="Phone number"
-                                re
                               />
 
                               <input
@@ -529,7 +558,7 @@ export const ContactForm = ({ block }: { block: any }) => {
                             ></textarea>
                           )}
                           {isSelect && (
-                            <div className="flex flex-col gap-2">
+                            <div className="flex flex-col gap-4">
                               <select
                                 id={fieldId}
                                 name={fieldName}
@@ -539,8 +568,8 @@ export const ContactForm = ({ block }: { block: any }) => {
                                 required={required}
                               >
                                 <option value="">Select</option>
-                                {subField.options.map(
-                                  (option: any, index: number) => {
+                                {subField.options?.map(
+                                  (option, index: number) => {
                                     return (
                                       <option
                                         key={`${fieldName}-option-${index}`}
@@ -586,17 +615,19 @@ export const ContactForm = ({ block }: { block: any }) => {
               );
             })}
           </div>
-          <button
-            className="px-2 py-1.5 mt-4 text-[#181A1B] font-bold cursor-pointer rounded-4xl self-end min-w-[200px]"
-            disabled={!token || loading}
-          >
-            {!token || loading ? (
-              <div className="loader mx-auto" />
-            ) : (
-              <span>Submit</span>
-            )}
-          </button>
-        </Card>
+          <div className="mt-12 flex justify-end border-t border-line pt-8">
+            <button
+              className="form-submit"
+              disabled={!token || loading}
+            >
+              {!token || loading ? (
+                <span className="loader"><span /><span /><span /></span>
+              ) : (
+                <span>Submit</span>
+              )}
+            </button>
+          </div>
+        </div>
       </form>
       <TurnStile onVerify={(t: string) => setToken(t)} />
     </>

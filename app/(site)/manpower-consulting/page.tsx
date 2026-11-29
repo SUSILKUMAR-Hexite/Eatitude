@@ -1,21 +1,17 @@
-import { Card, MixedWords, Section, CTA, OutroSection } from "@/components";
+import { MixedWords, CTA, OutroSection, SectionHeading } from "@/components";
 import { JSX } from "react";
-import { Marquee } from "@/components/WhoWeServe";
 import { CareerCards } from "@/(site)/sections";
-
-const headingClass =
-  "font-bold text-lg md:text-xl lg:text-2xl policy-heading bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent relative";
+import { PageHero, titleXL } from "@/components/service";
 
 const primaryTextClass =
-  "leading-7 md:leading-8 text-sm md:text-base lg:text-lg policy-primary-text";
+  "text-lead font-light text-text/80 text-pretty";
 
 export default async function ManPowerConsulting() {
   const titleProps = {
     attributes: {
       content: `Restaurant Manpower <em>Supplier Services</em><br/> for Skilled, Reliable Staff`,
     },
-    className:
-      "font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center",
+    className: "text-display-sm font-semibold text-text/90",
     tag: "h2" as keyof JSX.IntrinsicElements,
   };
 
@@ -23,48 +19,45 @@ export default async function ManPowerConsulting() {
     attributes: {
       content: '<a href="/contact"><span>Apply for Jobs</span></a>',
     },
-    className:
-      "text-xs lg:text-sm inline-block w-fit text-center self-center whitespace-nowrap",
+    className: "whitespace-nowrap",
   };
 
   return (
-    <main className="flex flex-col justify-center items-center overflow-hidden min-w-[300px] flex-1 min-h-svh">
-      <Section animate={false} className="py-8">
-        <div className="light-ray" />
-        <div className="flex flex-col items-center gap-3 md:gap-5">
-          <h1 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
-            Restaurant Staffing Solutions
-          </h1>
-          <MixedWords {...titleProps} />
-          <p className="text-center leading-6 max-w-4xl md:leading-7 text-xs md:text-sm lg:text-base">
-            Boost your restaurant's efficiency and customer satisfaction with
-            Eatitude's premier manpower solutions. Trust us for professional
-            staffing services.
-          </p>
-          <CTA {...CTAProps} />
-        </div>
-      </Section>
-      <div>
-        <div className="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-5xl mx-auto px-6 py-8">
-          <div className="flex flex-col gap-2">
-            <h3>
-              <strong
-                data-text="Our Job Openings"
-                className={`${headingClass}`}
-              >
-                Our Job Openings
-              </strong>
-            </h3>
-            <p className={`${primaryTextClass}`}>
-              Explore exciting career opportunities with us! Browse our latest
-              job openings and find a role that fuels your passion and advances
-              your career in the dynamic food and beverage industry.
-            </p>
+    <main className="flex min-w-[300px] flex-1 flex-col">
+      <PageHero>
+        <h1 className={titleXL}>
+          Restaurant Staffing Solutions
+        </h1>
+        <MixedWords {...titleProps} />
+        <p className={`${primaryTextClass} max-w-2xl`}>
+          Boost your restaurant&apos;s efficiency and customer satisfaction with
+          Eatitude&apos;s premier manpower solutions. Trust us for professional
+          staffing services.
+        </p>
+        <CTA {...CTAProps} />
+      </PageHero>
+      <section className="relative w-full border-t border-line py-20 md:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <SectionHeading>
+              <h3>
+                <strong className="font-bold">
+                  Our Job Openings
+                </strong>
+              </h3>
+              <p>
+                Explore exciting career opportunities with us! Browse our latest
+                job openings and find a role that fuels your passion and advances
+                your career in the dynamic food and beverage industry.
+              </p>
+            </SectionHeading>
+          </div>
+          <div className="flex flex-col items-start gap-10 lg:col-span-6 lg:col-start-7">
             <CareerCards/>
             <CTA {...CTAProps}/>
           </div>
         </div>
-      </div>
+      </section>
       <OutroSection/>
     </main>
   );

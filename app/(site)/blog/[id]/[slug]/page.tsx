@@ -158,7 +158,7 @@ export default async function Blog({
     attributes: {
       content: metaDesc,
     },
-    className: "blog-text font-light text-left italic text-pretty",
+    className: "text-lead font-light italic text-muted text-pretty",
     tag: "p" as keyof JSX.IntrinsicElements,
   };
 
@@ -195,19 +195,21 @@ export default async function Blog({
         dateModified: toIso(post.modifiedGmt ?? post.dateGmt),
       })}
     />
-    <main className="flex justify-center overflow-hidden min-w-[300px] flex-1">
-      <div className="w-full max-w-5xl px-6 md:px-10 flex flex-col gap-4 items-center">
-        <div className="flex flex-col gap-3 md:gap-5 items-center w-full mt-10 mb-5 blog-body">
+    <main className="flex min-w-[300px] flex-1 flex-col">
+      <div className="container-x flex flex-col gap-4 pb-24">
+        <div className="blog-body flex w-full flex-col gap-8 pt-10 md:pt-14">
           <FeaturedImage {...featuredImageData} />
+          <div className="mx-auto flex w-full max-w-[68ch] flex-col gap-8">
           <BlogInfoStrip {...blogInfoStripData} />
           <MixedWords {...metaDescProps} />
-          <div className="flex flex-col gap-2 md:gap-4 mt-2">
+          <div className="prose-body flex flex-col gap-4">
             <BlockRenderer
               classMap={classMap}
               componentMap={componentMap}
               blocks={blocks}
               tagMap={tagMap}
             />
+          </div>
           </div>
         </div>
         <div></div>

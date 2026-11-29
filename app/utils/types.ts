@@ -6,6 +6,7 @@ export type EditorBlock = {
   attributes?: {
     content?: string;
     level?: number;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
     [key: string]: any;
   };
 };
@@ -34,6 +35,7 @@ export type ClassMapKey = keyof ClassMapType;
 export interface AttrsType {
   content?: string;
     level?: number;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
     [key: string]: any;
     anchor?: ClassMapKey
 }

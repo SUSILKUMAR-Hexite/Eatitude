@@ -1,70 +1,30 @@
-// import { ContactForm } from "@/components/OldContactForm";
-// import { fetchQueryData } from "@/utils/fetchQueryData";
+import { PolicyToc } from "@/components/PolicyToc";
 
-import { Section } from "@/components";
+const pointsClass = "block scroll-mt-32 text-display-sm font-semibold text-text";
 
-// const QUERY: string = `query indexPageData {
-//   nodeByUri(uri: "/") {
-//     ... on Page {
-//       id
-//       editorBlocks {
-//         clientId
-//         type
-//         parentClientId
-//         ... on CoreParagraph {
-//           anchor
-//           attributes {
-//             content
-//             anchor
-//           }
-//         }
-//         ... on CoreGroup {
-//           anchor
-//         }
-//         ... on CoreHeading {
-//           anchor
-//           attributes {
-//             content
-//             level
-//             anchor
-//           }
-//         }
-//         ... on CoreImage {
-//           anchor
-//           attributes {
-//             alt
-//             url
-//             title
-//           }
-//         }
-//       }
-//     }
-//   }
-// }`;
-
-const pointsClass = "font-bold text-lg md:text-xl lg:text-2xl policy-heading bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent relative";
-
-const primaryTextClass = "leading-7 md:leading-8 text-sm md:text-base lg:text-lg policy-primary-text";
+const primaryTextClass = "prose-body";
 
 export default async function PrivacyPolicy() {
-  // const data = await fetchQueryData(QUERY);
-
-  // console.log(data);
 
   return (
-    <main className="flex justify-center overflow-hidden min-w-[300px] flex-1 min-h-svh">
-      <Section className="py-8">
-        <div className="light-ray" />
-        <div className="flex flex-col gap-3 md:gap-5">
-          <h1 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
+    <main className="flex min-w-[300px] flex-1 flex-col">
+      <section className="relative w-full border-b border-line">
+        <div className="page-hero container-x flex flex-col gap-6 pb-14 pt-10 md:pb-20 md:pt-14">
+          <h1 className="page-title font-bold">
             Privacy Policy
           </h1>
         </div>
-        <div className="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-5xl mx-auto">
+      </section>
+      <section className="relative w-full py-16 md:py-24">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+          <aside className="lg:col-span-3">
+            <PolicyToc />
+          </aside>
+          <article id="policy-article" className="flex max-w-[68ch] flex-col gap-12 lg:col-span-8 lg:col-start-5 [&>div]:gap-4 [&>div]:border-t [&>div]:border-line [&>div]:pt-10 [&_strong.highlight]:font-semibold [&_strong.highlight]:text-brand-soft">
           {/* 1 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="1. Introduction" className={`${pointsClass}`}>1. Introduction</strong>
+              <strong data-text="1. Introduction" data-toc className={`${pointsClass}`}>1. Introduction</strong>
             </p>
             <p className={`${primaryTextClass}`}>
               Welcome to Eatitude.com. At Eatitude, we are committed to
@@ -78,7 +38,7 @@ export default async function PrivacyPolicy() {
           {/* 2 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="2. Information We Collect" className={`${pointsClass}`}>2. Information We Collect</strong>
+              <strong data-text="2. Information We Collect" data-toc className={`${pointsClass}`}>2. Information We Collect</strong>
             </p>
             <p className={`${primaryTextClass}`}>
               We may collect information about you in a variety of ways. The
@@ -111,14 +71,14 @@ export default async function PrivacyPolicy() {
           {/* 3 */}
           <div className="flex flex-col gap-2">
             <p className={`${primaryTextClass}`}>
-              <strong data-text="3. Use of Your Information" className={`${pointsClass}`}>3. Use of Your Information</strong>
+              <strong data-text="3. Use of Your Information" data-toc className={`${pointsClass}`}>3. Use of Your Information</strong>
             </p>
             <p className={`${primaryTextClass}`}>
               Having accurate information about you permits us to provide you
               with a smooth, efficient, and customized experience. Specifically,
               we may use information collected about you via the Site to:
             </p>
-            <ul className={`${primaryTextClass} policy-lists`}>
+            <ul className={`${primaryTextClass} dash-list flex flex-col gap-2`}>
               <li>Create and manage your account.</li>
               <li>
                 Process your transactions and send you related information.
@@ -141,7 +101,7 @@ export default async function PrivacyPolicy() {
           {/* 4 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="4. Disclosure of Your Information" className={`${pointsClass}`}>4. Disclosure of Your Information</strong>
+              <strong data-text="4. Disclosure of Your Information" data-toc className={`${pointsClass}`}>4. Disclosure of Your Information</strong>
             </p>
             <p className={`${primaryTextClass}`}>
               We may share information we have collected about you in certain
@@ -179,7 +139,7 @@ export default async function PrivacyPolicy() {
           {/* 5 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="5. Security of Your Information" className={`${pointsClass}`}>5. Security of Your Information</strong>
+              <strong data-text="5. Security of Your Information" data-toc className={`${pointsClass}`}>5. Security of Your Information</strong>
             </p>
             <p className={`${primaryTextClass}`}>
               We use administrative, technical, and physical security measures
@@ -194,7 +154,7 @@ export default async function PrivacyPolicy() {
           {/* 6 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="6. Policy for Children" className={`${pointsClass}`}>6. Policy for Children</strong>
+              <strong data-text="6. Policy for Children" data-toc className={`${pointsClass}`}>6. Policy for Children</strong>
             </p>
             <p className={`${primaryTextClass}`}>
               We do not knowingly solicit information from or market to children
@@ -208,7 +168,7 @@ export default async function PrivacyPolicy() {
           {/* 7 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="7. Changes to This Privacy Policy" className={`${pointsClass}`}>7. Changes to This Privacy Policy</strong>
+              <strong data-text="7. Changes to This Privacy Policy" data-toc className={`${pointsClass}`}>7. Changes to This Privacy Policy</strong>
             </p>
             <p className={`${primaryTextClass}`}>
               We may update this Privacy Policy from time to time in order to
@@ -222,7 +182,7 @@ export default async function PrivacyPolicy() {
           {/* 8 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="8. Contact Us" className={`${pointsClass}`}>8. Contact Us</strong>
+              <strong data-text="8. Contact Us" data-toc className={`${pointsClass}`}>8. Contact Us</strong>
             </p>
             <p className={`${primaryTextClass}`}>
               If you have questions or comments about this Privacy Policy,
@@ -232,8 +192,9 @@ export default async function PrivacyPolicy() {
               </a>
             </p>
           </div>
+        </article>
         </div>
-      </Section>
+      </section>
     </main>
   );
 }

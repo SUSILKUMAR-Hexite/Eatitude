@@ -1,4 +1,5 @@
-import { MixedWords, CTA, OutroSection } from "@/components";
+import { MixedWords, OutroSection, SectionHeading } from "@/components";
+import { PageHero, titleXL } from "@/components/service";
 import { CareerCards } from "@/(site)/sections";
 import { JSX } from "react";
 import { CareersForm } from "./components/CareersForm";
@@ -61,8 +62,7 @@ const extendedTagMap = {
 
 const extendedClassMap = {
   ...classMap,
-  careerFormSection:
-    "flex gap-4 items-center justify-center w-full px-2 flex-col",
+  careerFormSection: "flex w-full min-w-0 flex-col gap-6",
 };
 
 const extendedComponentMap = {
@@ -70,11 +70,9 @@ const extendedComponentMap = {
   careerFormSection: CareersForm,
 };
 
-const headingClass =
-  "font-bold text-lg md:text-xl lg:text-2xl policy-heading bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent relative";
+const headingClass = "text-display-md font-bold";
 
-const primaryTextClass =
-  "leading-7 md:leading-8 text-sm md:text-base lg:text-lg policy-primary-text";
+const primaryTextClass = "text-lead font-light text-muted";
 
 export default async function Career() {
   const data = await fetchQueryData(QUERY);
@@ -89,48 +87,45 @@ export default async function Career() {
     attributes: {
       content: `Join <em>Our Team</em>`,
     },
-    className:
-      "font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center",
+    className: titleXL,
     tag: "h1" as keyof JSX.IntrinsicElements,
   };
 
-  const CTAProps = {
-    attributes: {
-      content: '<a href="/contact"><span>Apply for Jobs</span></a>',
-    },
-    className:
-      "text-xs lg:text-sm inline-block w-fit text-center whitespace-nowrap self-center",
-  };
-
   return (
-    <main className="flex flex-col justify-center items-center overflow-hidden min-w-[300px] flex-1 min-h-svh">
-      <div className="flex flex-col gap-4 md:gap-6 lg:gap-8 mx-auto w-full px-6 pt-8">
-        <div className="flex flex-col gap-3 md:gap-5">
-          <MixedWords {...titleProps} />
+    <main className="flex min-w-[300px] flex-1 flex-col">
+      <PageHero>
+        <MixedWords {...titleProps} />
+      </PageHero>
+      <section className="relative w-full border-t border-line py-20 md:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+          <SectionHeading className="lg:col-span-5 lg:self-start lg:sticky lg:top-32">
+            <h2>
+              <strong data-text="Our Job Openings" className={`${headingClass}`}>
+                Our Job Openings
+              </strong>
+            </h2>
+            <p className={`${primaryTextClass}`}>
+              Explore exciting career opportunities with us! Browse our latest job
+              openings and find a role that fuels your passion and advances your
+              career in the dynamic food and beverage industry.
+            </p>
+          </SectionHeading>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <CareerCards />
+            {/* <CTA {...CTAProps} /> */}
+          </div>
         </div>
-        <div className="flex flex-col gap-3 md:gap-5 max-w-5xl mx-auto w-full">
-          <h2>
-            <strong data-text="Our Job Openings" className={`${headingClass}`}>
-              Our Job Openings
-            </strong>
-          </h2>
-          <p className={`${primaryTextClass}`}>
-            Explore exciting career opportunities with us! Browse our latest job
-            openings and find a role that fuels your passion and advances your
-            career in the dynamic food and beverage industry.
-          </p>
-          <CareerCards />
-          {/* <CTA {...CTAProps} /> */}
+      </section>
+      <section className="relative w-full border-t border-line py-20 md:py-28">
+        <div className="container-x flex flex-col gap-12">
+          <BlockRenderer
+            classMap={extendedClassMap}
+            componentMap={extendedComponentMap}
+            tagMap={extendedTagMap}
+            blocks={innerBlocks}
+          />
         </div>
-      </div>
-      <div className="flex flex-col gap-12 w-full max-w-6xl items-center justify-center mt-10">
-        <BlockRenderer
-          classMap={extendedClassMap}
-          componentMap={extendedComponentMap}
-          tagMap={extendedTagMap}
-          blocks={innerBlocks}
-        />
-      </div>
+      </section>
       <OutroSection />
     </main>
   );

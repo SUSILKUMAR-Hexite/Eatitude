@@ -1,49 +1,8 @@
-// import { ContactForm } from "@/components/OldContactForm";
-// import { fetchQueryData } from "@/utils/fetchQueryData";
-
-import { MixedWords, OutroSection, Section } from "@/components";
+import { MixedWords, OutroSection, SectionHeading } from "@/components";
 import { JSX } from "react";
 import { AchievementsBody, WhatWeDoBody } from "@/(site)/sections";
-import { FancyCard } from "@/components/FancyCard";
-
-// const QUERY: string = `query indexPageData {
-//   nodeByUri(uri: "/") {
-//     ... on Page {
-//       id
-//       editorBlocks {
-//         clientId
-//         type
-//         parentClientId
-//         ... on CoreParagraph {
-//           anchor
-//           attributes {
-//             content
-//             anchor
-//           }
-//         }
-//         ... on CoreGroup {
-//           anchor
-//         }
-//         ... on CoreHeading {
-//           anchor
-//           attributes {
-//             content
-//             level
-//             anchor
-//           }
-//         }
-//         ... on CoreImage {
-//           anchor
-//           attributes {
-//             alt
-//             url
-//             title
-//           }
-//         }
-//       }
-//     }
-//   }
-// }`;
+import { Block, PageHero, titleXL } from "@/components/service";
+import { Stagger } from "@/components/motion/Stagger";
 
 const data = [
   {title: 'Innovation', description: 'We push the boundaries of creativity to deliver cutting-edge culinary and operational solutions.', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 32 32" fill="currentColor"><path d="M16 7a8.36 8.36 0 0 0-8 8 8.4 8.4 0 0 0 2.29 5.7A4.56 4.56 0 0 1 12 24a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1 4.46 4.46 0 0 1 1.69-3.28A7.87 7.87 0 0 0 24 15a8.17 8.17 0 0 0-2.44-5.83A7.67 7.67 0 0 0 16 7Zm4.34 12.28A6.87 6.87 0 0 0 18.09 23h-4.18a7 7 0 0 0-2.2-3.71A6.41 6.41 0 0 1 10 15a6.29 6.29 0 0 1 6-6 5.63 5.63 0 0 1 4.13 1.6A6.16 6.16 0 0 1 22 15a5.93 5.93 0 0 1-1.69 4.28ZM19 26h-6a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2ZM18 29h-4a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2ZM16 5a1 1 0 0 0 1-1V2a1 1 0 0 0-2 0v2a1 1 0 0 0 1 1ZM5 14H3a1 1 0 0 0 0 2h2a1 1 0 0 0 0-2ZM29 14h-2a1 1 0 0 0 0 2h2a1 1 0 0 0 0-2ZM25.9 5.1a1 1 0 0 0-1.41 0l-1.42 1.41a1 1 0 0 0 0 1.42 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l1.41-1.42a1 1 0 0 0 0-1.41ZM8.93 7.93a1 1 0 0 0 0-1.42L7.51 5.1A1 1 0 0 0 6.1 6.51l1.41 1.42a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29Z"/></svg>'},
@@ -51,17 +10,41 @@ const data = [
   {title: 'Excellence', description: 'Our commitment to excellence ensures that we maintain the highest standards in every aspect of our service, delivering outstanding results for our clients.', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="currentColor"  viewBox="0 0 32 32"><path d="M29.81 4.42a1 1 0 0 0-1.26-.31l-1.31.65.65-1.31a1 1 0 0 0-1.6-1.16l-4 4A1 1 0 0 0 22 7v1.59l-6.71 6.7a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l6.7-6.71H25a1 1 0 0 0 .71-.29l4-4a1 1 0 0 0 .1-1.29Z"/><path d="M13.09 15.29a2.38 2.38 0 0 1 .15-.45.08.08 0 0 1 0-.05 2.83 2.83 0 0 1 .62-.91l2.81-2.81A5.2 5.2 0 0 0 16 11a5 5 0 1 0 5 5 5.2 5.2 0 0 0-.07-.69l-2.81 2.81a2.9 2.9 0 0 1-.9.62h-.06a2.38 2.38 0 0 1-.45.15h-.11a3 3 0 0 1-1.2 0h-.11a2.38 2.38 0 0 1-.45-.15h-.05a3 3 0 0 1-1.53-1.53.08.08 0 0 1 0-.05 2.38 2.38 0 0 1-.15-.45v-.11a3 3 0 0 1 0-1.2Z"/><path d="M19.87 7.89A8.8 8.8 0 0 0 16 7a9 9 0 1 0 9 9 8.8 8.8 0 0 0-.89-3.87l-1.52 1.53a7 7 0 1 1-4.25-4.25Z"/><path d="M27.12 11.12a3 3 0 0 1-1 .65A10.83 10.83 0 0 1 27 16 11 11 0 1 1 16 5a10.83 10.83 0 0 1 4.23.85 3 3 0 0 1 .65-1l.63-.64A12.86 12.86 0 0 0 16 3a13 13 0 1 0 13 13 12.86 12.86 0 0 0-1.24-5.51Z"/></svg>'}
 ]
 
+/** Values as three tall columns with large icons. */
+const ValuesColumns = ({ infos }: { infos: { title: string; description: string; icon: string }[] }) => (
+  <Stagger as="ul" className="grid w-full border-t border-line md:grid-cols-3">
+    {infos.map((info, index) => {
+      const titleProps = {
+        attributes: { content: `<em>${info.title}</em>` },
+        className: "text-display-sm font-bold uppercase tracking-[0.02em]",
+        tag: "h3" as keyof JSX.IntrinsicElements,
+      };
+      return (
+        <li
+          key={`value-${index}`}
+          className="group relative flex flex-col gap-10 border-b border-line py-10 md:min-h-[30rem] md:border-b-0 md:border-l md:px-8 md:py-12 md:first:border-l-0 md:first:pl-0 lg:px-10"
+        >
+          <span aria-hidden data-num={String(index + 1).padStart(2, "0")} className="tile-index" />
+          <div
+            className="h-20 w-20 text-brand transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-2 md:h-24 md:w-24"
+            dangerouslySetInnerHTML={{ __html: info.icon }}
+          />
+          <div className="mt-auto flex flex-col gap-4">
+            <MixedWords {...titleProps} />
+            <span className="text-base font-light leading-7 text-muted">{info.description}</span>
+          </div>
+        </li>
+      );
+    })}
+  </Stagger>
+);
+
 export default async function AboutUs() {
-  // const data = await fetchQueryData(QUERY);
-
-  // console.log(data);
-
   const titleProps = {
     attributes: {
       content: `<em>Turning Culinary</em> Visions Into Reality`,
     },
-    className:
-      "font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center",
+    className: titleXL,
     tag: "h1" as keyof JSX.IntrinsicElements,
   };
 
@@ -69,75 +52,75 @@ export default async function AboutUs() {
     attributes: {
       content: `About <em>Eatitude</em>`,
     },
-    className:
-      "font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center",
+    className: "text-display-md",
     tag: "h2" as keyof JSX.IntrinsicElements,
   };
 
   return (
-    <main className="flex flex-col justify-center items-center overflow-hidden min-w-[300px] flex-1 min-h-svh">
-      <Section animate={false} className="py-8">
-        <div className="light-ray" />
-        <div className="flex flex-col items-center gap-3 md:gap-5">
-          <MixedWords {...titleProps} />
-          <p className="text-center leading-6 max-w-4xl md:leading-7 text-xs md:text-sm lg:text-base text-balance">
-            Eatitude began as a Food & Beverage Business Consulting. Serving the
-            F&B Industry for over 2 decades, founded on a passion for
-            transforming traditional dining experiences. Today, we help
-            restaurants, cafés, cloud kitchens and hospitality brands innovate and thrive in the competitive food and beverage
-            industry.
-          </p>
+    <main className="flex min-w-[300px] flex-1 flex-col">
+      <PageHero>
+        <MixedWords {...titleProps} />
+        <p className="max-w-2xl text-lead font-light text-text/80 text-pretty">
+          Eatitude began as a Food & Beverage Business Consulting. Serving the
+          F&B Industry for over 2 decades, founded on a passion for
+          transforming traditional dining experiences. Today, we help
+          restaurants, cafés, cloud kitchens and hospitality brands innovate and thrive in the competitive food and beverage
+          industry.
+        </p>
+      </PageHero>
+      <section className="relative w-full border-t border-line py-20 md:py-28">
+        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+          <SectionHeading className="lg:col-span-5">
+            <MixedWords {...anotherTitleProps} />
+          </SectionHeading>
+          <div className="dropcap-first reveal flex flex-col gap-6 lg:col-span-6 lg:col-start-7 lg:pt-16">
+            <p className="text-lead font-light text-text/80 text-pretty">
+              Today, we help restaurants, cafés, cloud kitchens and hospitality
+              brands innovate and thrive in the competitive food
+              and beverage industry.
+            </p>
+            <p className="text-lead font-light text-text/80 text-pretty">
+              Our mission is to empower food and beverage establishments to
+              maximize their potential. We provide comprehensive solutions that
+              save time, reduce costs, and increase profitability, helping our
+              clients succeed in an ever-evolving marketplace.
+            </p>
+          </div>
         </div>
-      </Section>
-      <Section className="relative max-w-5xl my-6">
-        <div className="bubble orange top-left opacity-50" />
-        <div className="bubble gray bottom-right opacity-50" />
-        <div className="flex flex-col gap-3 md:gap-5">
-          <MixedWords {...anotherTitleProps} />
-          <p className="text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base text-balance">
-            Today, we help restaurants, cafés, cloud kitchens and hospitality
-            brands innovate and thrive in the competitive food
-            and beverage industry.
-          </p>
-          <p className="text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base text-balance">
-            Our mission is to empower food and beverage establishments to
-            maximize their potential. We provide comprehensive solutions that
-            save time, reduce costs, and increase profitability, helping our
-            clients succeed in an ever-evolving marketplace.
-          </p>
+      </section>
+      <section className="relative w-full border-y border-line bg-surface/40 py-20 md:py-28">
+        <div className="container-x flex flex-col gap-14">
+          <SectionHeading>
+            <h2>
+              Our Achievements
+            </h2>
+            <p>
+              At Eatitude, we specialize in every aspect of restaurant creation
+              and management
+            </p>
+          </SectionHeading>
+          <AchievementsBody/>
         </div>
-      </Section>
-      <Section className="max-w-5xl relative my-6">
-        <div className="flex flex-col items-center gap-3 md:gap-5">
-          <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
-            Our Achievements
-          </h2>
-          <p className="text-sm md:text-base lg:text-lg text-center font-extralight">
-            At Eatitude, we specialize in every aspect of restaurant creation
-            and management
-          </p>
-        </div>
-        <AchievementsBody/>
-      </Section>
-      <Section className="max-w-5xl relative my-6">
-        <div className="flex flex-col items-center gap-3 md:gap-5">
-          <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
+      </section>
+      <Block>
+        <SectionHeading>
+          <h2>
             Discover Eatitude
           </h2>
-          <p className="text-sm md:text-base lg:text-lg text-center font-extralight">
+          <p>
             At Eatitude, we specialize in every aspect of restaurant creation and management
           </p>
-        </div>
+        </SectionHeading>
         <WhatWeDoBody/>
-      </Section>
-      <Section className="max-w-5xl relative my-6">
-        <div className="flex flex-col items-center gap-3 md:gap-5">
-          <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
+      </Block>
+      <Block border>
+        <SectionHeading>
+          <h2>
             Our Values
           </h2>
-        </div>
-        <FancyCard infos={data}/>
-      </Section>
+        </SectionHeading>
+        <ValuesColumns infos={data}/>
+      </Block>
       <OutroSection/>
     </main>
   );

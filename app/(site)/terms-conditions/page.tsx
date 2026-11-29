@@ -1,72 +1,30 @@
-// import { ContactForm } from "@/components/OldContactForm";
-// import { fetchQueryData } from "@/utils/fetchQueryData";
+import { PolicyToc } from "@/components/PolicyToc";
 
-import { Section } from "@/components";
+const pointsClass = "block scroll-mt-32 text-display-sm font-semibold text-text";
 
-// const QUERY: string = `query indexPageData {
-//   nodeByUri(uri: "/") {
-//     ... on Page {
-//       id
-//       editorBlocks {
-//         clientId
-//         type
-//         parentClientId
-//         ... on CoreParagraph {
-//           anchor
-//           attributes {
-//             content
-//             anchor
-//           }
-//         }
-//         ... on CoreGroup {
-//           anchor
-//         }
-//         ... on CoreHeading {
-//           anchor
-//           attributes {
-//             content
-//             level
-//             anchor
-//           }
-//         }
-//         ... on CoreImage {
-//           anchor
-//           attributes {
-//             alt
-//             url
-//             title
-//           }
-//         }
-//       }
-//     }
-//   }
-// }`;
-
-const pointsClass =
-  "font-bold text-lg md:text-xl lg:text-2xl policy-heading bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent relative";
-
-const primaryTextClass =
-  "leading-7 md:leading-8 text-sm md:text-base lg:text-lg policy-primary-text";
+const primaryTextClass = "prose-body";
 
 export default async function TermsConditions() {
-  // const data = await fetchQueryData(QUERY);
-
-  // console.log(data);
 
   return (
-    <main className="flex justify-center overflow-hidden min-w-[300px] flex-1 min-h-svh">
-      <Section className="py-8">
-        <div className="light-ray" />
-        <div className="flex flex-col gap-3 md:gap-5">
-          <h1 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
+    <main className="flex min-w-[300px] flex-1 flex-col">
+      <section className="relative w-full border-b border-line">
+        <div className="page-hero container-x flex flex-col gap-6 pb-14 pt-10 md:pb-20 md:pt-14">
+          <h1 className="page-title font-bold">
             Terms & Conditions
           </h1>
         </div>
-        <div className="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-5xl mx-auto">
+      </section>
+      <section className="relative w-full py-16 md:py-24">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+          <aside className="lg:col-span-3">
+            <PolicyToc />
+          </aside>
+          <article id="policy-article" className="flex max-w-[68ch] flex-col gap-12 lg:col-span-8 lg:col-start-5 [&>div]:gap-4 [&>div]:border-t [&>div]:border-line [&>div]:pt-10 [&_strong.highlight]:font-semibold [&_strong.highlight]:text-brand-soft">
           {/* 1 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="Introduction" className={`${pointsClass}`}>
+              <strong data-text="Introduction" data-toc className={`${pointsClass}`}>
                 Introduction
               </strong>
             </p>
@@ -87,7 +45,7 @@ export default async function TermsConditions() {
           {/* 2 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="Cookies" className={`${pointsClass}`}>
+              <strong data-text="Cookies" data-toc className={`${pointsClass}`}>
                 Cookies
               </strong>
             </p>
@@ -106,7 +64,7 @@ export default async function TermsConditions() {
           {/* 3 */}
           <div className="flex flex-col gap-2">
             <p className={`${primaryTextClass}`}>
-              <strong data-text="License" className={`${pointsClass}`}>
+              <strong data-text="License" data-toc className={`${pointsClass}`}>
                 License
               </strong>
             </p>
@@ -118,7 +76,7 @@ export default async function TermsConditions() {
               set in these terms and conditions.
             </p>
             <p className={`${primaryTextClass}`}>You must not:</p>
-            <ul className={`${primaryTextClass} policy-lists`}>
+            <ul className={`${primaryTextClass} dash-list flex flex-col gap-2`}>
               <li>Republish material from Eatitude</li>
               <li>Sell, rent, or sub-license material from Eatitude</li>
               <li>Reproduce, duplicate, or copy material from Eatitude</li>
@@ -131,7 +89,7 @@ export default async function TermsConditions() {
           {/* 4 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="User Comments" className={`${pointsClass}`}>
+              <strong data-text="User Comments" data-toc className={`${pointsClass}`}>
                 User Comments
               </strong>
             </p>
@@ -156,7 +114,7 @@ export default async function TermsConditions() {
             <p className={`${primaryTextClass}`}>
               You warrant and represent that:
             </p>
-            <ul className={`${primaryTextClass} policy-lists`}>
+            <ul className={`${primaryTextClass} dash-list flex flex-col gap-2`}>
               <li>
                 You are entitled to post the Comments on our website and have
                 all necessary licenses and consents to do so;
@@ -187,7 +145,7 @@ export default async function TermsConditions() {
             <p>
               <strong
                 data-text="Hyperlinking to our Content"
-                className={`${pointsClass}`}
+                data-toc className={`${pointsClass}`}
               >
                 Hyperlinking to our Content
               </strong>
@@ -201,7 +159,7 @@ export default async function TermsConditions() {
             <p>
               <strong
                 data-text="iFrames"
-                className={`${pointsClass}`}
+                data-toc className={`${pointsClass}`}
               >
                 iFrames
               </strong>
@@ -215,7 +173,7 @@ export default async function TermsConditions() {
             <p>
               <strong
                 data-text="Content Liability"
-                className={`${pointsClass}`}
+                data-toc className={`${pointsClass}`}
               >
                 Content Liability
               </strong>
@@ -227,7 +185,7 @@ export default async function TermsConditions() {
           {/* 8 */}
           <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="Reservation of Rights" className={`${pointsClass}`}>
+              <strong data-text="Reservation of Rights" data-toc className={`${pointsClass}`}>
                 Reservation of Rights
               </strong>
             </p>
@@ -238,7 +196,7 @@ export default async function TermsConditions() {
           {/* 9 */}
            <div className="flex flex-col gap-2">
             <p>
-              <strong data-text="Removal of links from our website" className={`${pointsClass}`}>
+              <strong data-text="Removal of links from our website" data-toc className={`${pointsClass}`}>
                 Removal of links from our website
               </strong>
             </p>
@@ -249,8 +207,9 @@ export default async function TermsConditions() {
               We do not ensure that the information on this website is correct. We do not warrant its completeness or accuracy; nor do we promise to ensure that the website remains available or that the material on the website is kept up to date.
             </p>
           </div>
+        </article>
         </div>
-      </Section>
+      </section>
     </main>
   );
 }

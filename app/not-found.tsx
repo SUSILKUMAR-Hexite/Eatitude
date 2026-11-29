@@ -1,20 +1,25 @@
 import { CTA } from "@components";
-import './globals.css';
+import { HeroArt } from "@components/motion/HeroArt";
+import "./(site)/index.css";
 
 export default function NotFound() {
   const CTAProps = {
     attributes: {
       content: '<a href="/"><span>Go to Home Page</span></a>',
     },
-    className:
-      "text-xs lg:text-sm inline-block w-fit text-center whitespace-nowrap self-center",
+    className: "whitespace-nowrap",
   };
 
   return (
-    <main className="min-h-svh flex flex-col justify-center items-center overflow-hidden min-w-[300px] flex-1">
-      <div className="flex flex-col gap-4 md:gap-5 lg:gap-6 min-h-[50vh] items-center justify-center">
-        <h1 data-text="404 Page Not Found" className="font-bold text-2xl md:text-3xl lg:text-4xl policy-heading bg-linear-to-b from-[#E96F24] to-[#E27735] bg-clip-text text-transparent relative">404 Page Not Found</h1>
-        <CTA {...CTAProps} />
+    <main className="flex min-h-svh min-w-[300px] flex-1 flex-col justify-center overflow-hidden bg-bg text-text">
+      <div className="container-x grid items-center gap-12 py-20 lg:grid-cols-12">
+        <div className="page-hero flex flex-col items-start gap-8 lg:col-span-7">
+          <h1 className="page-title font-bold">404 Page Not Found</h1>
+          <CTA {...CTAProps} />
+        </div>
+        <div aria-hidden className="hero-in [--d:0.3s] lg:col-span-5">
+          <HeroArt compact className="max-w-xs lg:max-w-md" />
+        </div>
       </div>
     </main>
   );
