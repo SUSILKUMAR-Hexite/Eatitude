@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { animate, scroll } from "motion";
+import { loadMotion } from "./loadMotion";
 
 /**
  * Stacking cards. Desktop: each card (`[data-card]`) is sticky and the next
@@ -67,9 +67,18 @@ export const StackCards = ({ children, className }: { children: ReactNode; class
       }
     };
 
-    setup();
-    desktop.addEventListener("change", setup);
+    let cancelled = false;
+    let animate: Awaited<ReturnType<typeof loadMotion>>["animate"];
+    let scroll: Awaited<ReturnType<typeof loadMotion>>["scroll"];
+    loadMotion().then((m) => {
+      if (cancelled) return;
+      animate = m.animate;
+      scroll = m.scroll;
+      setup();
+      desktop.addEventListener("change", setup);
+    });
     return () => {
+      cancelled = true;
       desktop.removeEventListener("change", setup);
       reset();
     };

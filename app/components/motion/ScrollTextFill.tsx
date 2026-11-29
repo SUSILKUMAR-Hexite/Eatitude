@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { scroll } from "motion";
+import { loadMotion } from "./loadMotion";
 
 /**
  * Scroll-linked text fill: words go from muted to full text colour as the
@@ -25,12 +25,18 @@ export const ScrollTextFill = ({
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    el.style.setProperty("--p", "0");
-    const stop = scroll(
-      (progress: number) => el.style.setProperty("--p", progress.toFixed(4)),
-      { target: el, offset: ["start 85%", "end 45%"] },
-    );
+    let cancelled = false;
+    let stop = () => {};
+    loadMotion().then(({ scroll }) => {
+      if (cancelled) return;
+      el.style.setProperty("--p", "0");
+      stop = scroll(
+        (progress: number) => el.style.setProperty("--p", progress.toFixed(4)),
+        { target: el, offset: ["start 85%", "end 45%"] },
+      );
+    });
     return () => {
+      cancelled = true;
       stop();
       el.style.removeProperty("--p");
     };

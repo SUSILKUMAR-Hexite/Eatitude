@@ -1,0 +1,120 @@
+
+## /
+  text differs: 3 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+      after "…Restaurants (QSRs) Dark Kitchens Cafés Bistros": - "Food trucks Quick Service Restaurants (QSRs) Dark Kitchens Cafés Bistros" 
+      after "…Pubs Restaurants Hotels Kiosks Five-Star Hotels": - "Bars Pubs Restaurants Hotels Kiosks Five-Star Hotels" 
+  links: -["/career","/career"] +[]
+
+## /about-us
+  text differs: 2 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+      after "…Pubs Restaurants Hotels Kiosks Five-Star Hotels": - "Food trucks Quick Service Restaurants (QSRs) Dark Kitchens Cafés Bistros Bars Pubs Restaurants Hotels Kiosks Five-Star Hotels" 
+  links: -["/career","/career"] +[]
+
+## /contact
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /career
+  text differs: 1 hunk(s)
+      after "…Pubs Restaurants Hotels Kiosks Five-Star Hotels": - "Food trucks Quick Service Restaurants (QSRs) Dark Kitchens Cafés Bistros Bars Pubs Restaurants Hotels Kiosks Five-Star Hotels" 
+
+## /thank-you
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /blog
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /blog/221/step-into-the-big-leagues-industrial-mentorship-for-the-modern-restaurateur
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /services
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /services/restaurant-consulting
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /services/cafe-consulting
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /services/cloud-kitchen-consulting
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /services/qsr-consulting
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /services/food-beverage-business-consulting
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /services/hospitality-consulting
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /menu-innovation-and-strategy
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +[]
+
+## /manpower-consulting
+  text differs: 2 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+      after "…Pubs Restaurants Hotels Kiosks Five-Star Hotels": - "Food trucks Quick Service Restaurants (QSRs) Dark Kitchens Cafés Bistros Bars Pubs Restaurants Hotels Kiosks Five-Star Hotels" 
+  links: -["/career","/career"] +[]
+
+## /material-sourcing
+  text differs: 2 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+      after "…Pubs Restaurants Hotels Kiosks Five-Star Hotels": - "Food trucks Quick Service Restaurants (QSRs) Dark Kitchens Cafés Bistros Bars Pubs Restaurants Hotels Kiosks Five-Star Hotels" 
+  links: -["/career","/career"] +[]
+
+## /machinery-and-equipment
+  text differs: 2 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+      after "…Pubs Restaurants Hotels Kiosks Five-Star Hotels": - "Food trucks Quick Service Restaurants (QSRs) Dark Kitchens Cafés Bistros Bars Pubs Restaurants Hotels Kiosks Five-Star Hotels" 
+  links: -["/career","/career"] +[]
+
+## /management-consulting
+  text differs: 2 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+      after "…Pubs Restaurants Hotels Kiosks Five-Star Hotels": - "Food trucks Quick Service Restaurants (QSRs) Dark Kitchens Cafés Bistros Bars Pubs Restaurants Hotels Kiosks Five-Star Hotels" 
+  links: -["/career","/career"] +[]
+
+## /food-and-beverage-marketing-strategy
+  text differs: 2 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+      after "…Pubs Restaurants Hotels Kiosks Five-Star Hotels": - "Food trucks Quick Service Restaurants (QSRs) Dark Kitchens Cafés Bistros Bars Pubs Restaurants Hotels Kiosks Five-Star Hotels" 
+  links: -["/career","/career"] +[]
+
+## /privacy-policy
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +["#1-introduction","#2-information-we-collect","#3-use-of-your-information","#4-disclosure-of-your-information","#5-security-of-your-information","#6-policy-for-children","#7-changes-to-this-privacy-policy","#8-contact-us"]
+
+## /terms-conditions
+  text differs: 1 hunk(s)
+      after "…our team? visit our Careers Page": - "For job application visit our Careers Page Willing to Join our team? visit our Careers Page" 
+  links: -["/career","/career"] +["#introduction","#cookies","#license","#user-comments","#hyperlinking-to-our-content","#iframes","#content-liability","#reservation-of-rights","#removal-of-links-from-our-website"]
+✓ /this-page-does-not-exist
+
+1/23 routes identical

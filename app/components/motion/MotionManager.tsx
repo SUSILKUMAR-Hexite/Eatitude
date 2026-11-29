@@ -2,7 +2,10 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { animate, inView, stagger } from "motion";
+import { loadMotion } from "./loadMotion";
+
+type MotionModule = Awaited<ReturnType<typeof loadMotion>>;
+let M: MotionModule | null = null;
 
 /*
  * One observer drives every scroll reveal on the site, so pages can stay
@@ -38,6 +41,8 @@ const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const run = (el: HTMLElement) => {
+  if (!M) return;
+  const { animate, stagger } = M;
   const delay = Number(el.dataset.delay || 0);
 
   if (el.hasAttribute("data-stagger")) {
@@ -116,6 +121,8 @@ const run = (el: HTMLElement) => {
 };
 
 const scan = () => {
+  if (!M) return;
+  const { inView } = M;
   const root = document.documentElement;
   const elements = document.querySelectorAll<HTMLElement>(SELECTOR);
   const reduced = prefersReducedMotion() || !root.classList.contains("js");
@@ -150,7 +157,10 @@ export const MotionManager = () => {
 
   useEffect(() => {
     let frame = 0;
-    const start = () => {
+    let cancelled = false;
+    const start = async () => {
+      M = await loadMotion();
+      if (cancelled) return;
       frame = requestAnimationFrame(scan);
       observer.observe(document.body, { childList: true, subtree: true });
     };
@@ -167,6 +177,7 @@ export const MotionManager = () => {
     });
 
     return () => {
+      cancelled = true;
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
       cancelAnimationFrame(frame);
