@@ -52,6 +52,9 @@ export const viewport: Viewport = {
 
 const GTM_ID = "GTM-M94BPDVR";
 
+// Content-freshness signal for crawlers: when this build was deployed.
+const UPDATED_AT = new Date().toISOString();
+
 // Runs before first paint: enables the scroll-reveal styles. If the motion
 // runtime has not started after 4s (script blocked/failed), the class is
 // removed again so no content can stay hidden.
@@ -66,6 +69,7 @@ export default function RootLayout({
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
+        <meta property="og:updated_time" content={UPDATED_AT} />
       </head>
       <body
         className={`${montserrat.variable} ${poppins.variable} antialiased`}

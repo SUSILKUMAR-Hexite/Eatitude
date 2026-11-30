@@ -130,11 +130,10 @@ main p em,
 }
 
 /* Hero entrance: pure CSS so it never waits for JS (and never hides the LCP text). */
+/* No clipping mask: the headline is fully legible in every frame (and in
+   crawler/SEO-tool snapshots that capture mid-animation). */
 .hero-line {
   display: block;
-  overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
 }
 .hero-line > span {
   display: block;
@@ -210,7 +209,7 @@ main p em,
 /* Starts partly visible so the h1 is painted (and counted as LCP) on the first frame. */
 @keyframes line-up {
   from {
-    transform: translateY(42%);
+    transform: translateY(0.35em);
   }
 }
 @keyframes hero-in {
