@@ -1,39 +1,22 @@
 'use client';
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import clsx from "clsx";
+import { useInView } from "@/utils/useInView";
 
-const cardVariants = {
-  onScreen: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-  offScreen: {
-    opacity: 0,
-    y: '20%',
-  },
-};
-
+// Fades and slides the card in when it enters the viewport (CSS in globals.css).
 export const WhileInViewCard = ({
   className,
   children,
-  variants = cardVariants,
 }: {
   className?: string;
   children: React.ReactNode;
-  variants?: any;
 }) => {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(ref, { once: false, amount: 0 });
+
   return (
-    <motion.div
-      variants={variants}
-      initial="offScreen"
-      whileInView="onScreen"
-      viewport={{ once: false }}
-      className={`card ${className}`}
-    >
+    <div ref={ref} className={clsx("card reveal-card", { "in-view": inView }, className)}>
       {children}
-    </motion.div>
+    </div>
   );
 };

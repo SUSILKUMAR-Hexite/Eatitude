@@ -1,57 +1,55 @@
 import type { MetadataRoute } from "next";
 import { fetchQueryData } from "@/utils/fetchQueryData";
-import { decodeID } from "@/utils/decodeID";
+import { SERVICES, SITE_URL } from "@/utils/site";
 
-const getAllBlogsQuery = `query indexPageData {
-  posts {
-    edges {
-      node {
-        id
-        slug
-        dateGmt
-      }
+const getAllBlogsQuery = `query sitemapPosts {
+  posts(first: 100, where: { status: PUBLISH }) {
+    nodes {
+      databaseId
+      slug
+      dateGmt
+      modifiedGmt
     }
   }
 }`;
 
+// Date the static pages' content last changed. Update it whenever page copy is edited.
+const PAGES_UPDATED = new Date("2026-11-16");
+
+type Route = { url: string; priority: number; lastModified?: Date };
+
+const gmtToDate = (gmt?: string) => (gmt ? new Date(gmt + "Z") : undefined);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const SITE_URL = process.env.SITE_URL || "https://eatitude.com";
-
   const data = await fetchQueryData(getAllBlogsQuery);
+  const posts: any[] = data?.posts?.nodes ?? [];
 
-  const blogs = data?.posts?.edges || [];
+  const postRoutes: Route[] = posts.map((post) => ({
+    url: `/blog/${post.databaseId}/${post.slug}`,
+    priority: 0.7,
+    lastModified: gmtToDate(post.modifiedGmt ?? post.dateGmt),
+  }));
 
-  const routes = [
+  const latestPost = postRoutes
+    .map((r) => r.lastModified?.getTime() ?? 0)
+    .reduce((a, b) => Math.max(a, b), 0);
+
+  const routes: Route[] = [
     { url: "/", priority: 1 },
-    { url: "/blog", priority: 0.8 },
-    ...blogs.map(({ node }: { node: any }) => ({
-      url: `/blog/${decodeID(node.id)}/${node.slug}`,
-      priority: 0.8,
-      modifiedOn: node.dateGmt ? new Date(node.dateGmt + "Z") : undefined,
-    })),
-    { url: "/services", priority: 0.8 },
-    { url: "/services/restaurant-consulting", priority: 0.8 },
-    { url: "/services/cafe-consulting", priority: 0.8 },
-    { url: "/services/cloud-kitchen-consulting", priority: 0.8 },
-    { url: "/services/qsr-consulting", priority: 0.8 },
-    { url: "/services/food-beverage-business-consulting", priority: 0.8 },
-    { url: "/services/hospitality-consulting", priority: 0.8 },
-    { url: "/menu-innovation-and-strategy", priority: 0.8 },
-    { url: "/manpower-consulting", priority: 0.8 },
-    { url: "/material-sourcing", priority: 0.8 },
-    { url: "/machinery-and-equipment", priority: 0.8 },
-    { url: "/management-consulting", priority: 0.8 },
-    { url: "/food-and-beverage-marketing-strategy", priority: 0.8 },
-    { url: "/privacy-policy", priority: 0.8 },
-    { url: "/terms-conditions", priority: 0.8 },
-    { url: "/career", priority: 0.8 },
+    { url: "/services", priority: 0.9 },
+    ...SERVICES.map((s) => ({ url: s.path, priority: 0.9 })),
     { url: "/about-us", priority: 0.8 },
     { url: "/contact", priority: 0.8 },
+    { url: "/blog", priority: 0.7, lastModified: latestPost ? new Date(latestPost) : undefined },
+    ...postRoutes,
+    { url: "/career", priority: 0.5 },
+    { url: "/privacy-policy", priority: 0.2 },
+    { url: "/terms-conditions", priority: 0.2 },
   ];
 
   return routes.map((route) => ({
-    url: SITE_URL + route.url,
+    url: route.url === "/" ? SITE_URL : SITE_URL + route.url,
     priority: route.priority,
-    lastModified: route.modifiedOn,
+    lastModified: route.lastModified ?? PAGES_UPDATED,
   }));
 }

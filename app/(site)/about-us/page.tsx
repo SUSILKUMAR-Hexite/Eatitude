@@ -83,9 +83,8 @@ export default async function AboutUs() {
           <p className="text-center leading-6 max-w-4xl md:leading-7 text-xs md:text-sm lg:text-base text-balance">
             Eatitude began as a Food & Beverage Business Consulting. Serving the
             F&B Industry for over 2 decades, founded on a passion for
-            transforming traditional dining experiences. Today, we stand as
-            global leaders in restaurant consulting, helping clients around the
-            world innovate and thrive in the competitive food and beverage
+            transforming traditional dining experiences. Today, we help
+            restaurants, cafés, cloud kitchens and hospitality brands innovate and thrive in the competitive food and beverage
             industry.
           </p>
         </div>
@@ -96,8 +95,8 @@ export default async function AboutUs() {
         <div className="flex flex-col gap-3 md:gap-5">
           <MixedWords {...anotherTitleProps} />
           <p className="text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base text-balance">
-            Today, we stand as global leaders in restaurant consulting, helping
-            clients around the world innovate and thrive in the competitive food
+            Today, we help restaurants, cafés, cloud kitchens and hospitality
+            brands innovate and thrive in the competitive food
             and beverage industry.
           </p>
           <p className="text-center leading-6 md:leading-7 text-xs md:text-sm lg:text-base text-balance">

@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
 
-const CURRENT_URL = 'terms-conditions';
+const PATH = "/terms-conditions";
+const TITLE = "Terms & Conditions";
+const DESCRIPTION =
+  "The terms and conditions that govern your use of eatitude.com and of Eatitude's food and beverage consulting services, content and enquiry forms.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Terms & Conditions",
-  description: "",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;

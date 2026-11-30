@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: "10mb",
     },
+    // Inline CSS into the HTML so it does not block the first paint.
+    inlineCss: true,
   },
 
   async redirects() {
@@ -23,6 +25,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     unoptimized: isLocal,
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
@@ -34,6 +37,15 @@ const nextConfig: NextConfig = {
 
   async headers() {
     return [
+      {
+        // Private areas must never be indexed, even if linked from elsewhere.
+        source: "/(admin|api|thank-you)/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/(admin|thank-you)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/(.*)",
         headers: [

@@ -1,19 +1,27 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { JsonLd } from "@/components/JsonLd";
+import { webPageSchema } from "@/utils/schema";
 
-const CURRENT_URL = 'contact';
+const PATH = "/contact";
+const TITLE = "Contact Our Restaurant Consultants in Chennai";
+const DESCRIPTION =
+  "Talk to Eatitude's food and beverage consultants. Visit us in Uthandi, Chennai, call +91 96000 46043 or email tandav@eatitude.com to book a consultation.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Contact",
-  description: "",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd data={webPageSchema("ContactPage", { name: TITLE, description: DESCRIPTION, path: PATH })} />
+      {children}
+    </>
+  );
 }

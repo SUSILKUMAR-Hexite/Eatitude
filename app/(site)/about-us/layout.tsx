@@ -1,19 +1,27 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { JsonLd } from "@/components/JsonLd";
+import { webPageSchema } from "@/utils/schema";
 
-const CURRENT_URL = 'about-us';
+const PATH = "/about-us";
+const TITLE = "About Us: Food & Beverage Consultants in Chennai";
+const DESCRIPTION =
+  "Meet Eatitude, a Chennai-based F&B consultancy founded by Chef Koushik S. We help restaurants, cafés and cloud kitchens build profitable, well-run businesses.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | About Us",
-  description: "Eatitude began as a Food & Beverage Business Consulting. Serving the F&B Industry for over 2 decades, founded on a passion for transforming traditional dining experiences. Today, we stand as global leaders in restaurant consulting, helping clients around the world innovate and thrive in the competitive food and beverage industry.",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd data={webPageSchema("AboutPage", { name: TITLE, description: DESCRIPTION, path: PATH })} />
+      {children}
+    </>
+  );
 }

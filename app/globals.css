@@ -718,3 +718,31 @@ body {
   }
 }
 /* Animating Stats CSS ends here */
+
+/* Scroll reveal for WhileInViewCard (replaces the motion library) */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(20%);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.reveal-card.in-view {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Keep in-page anchor targets (e.g. /#our-story-section) clear of the sticky header */
+html {
+  scroll-padding-top: 6rem;
+}
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 8rem;
+  }
+}

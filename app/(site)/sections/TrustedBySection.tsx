@@ -53,8 +53,9 @@ const TrustedByBody = async () => {
                 src={link}
                 alt={`${title}'s Logo`}
                 className="w-full h-full object-contain aspect-square"
-                width={300}
-                height={300}
+                width={160}
+                height={160}
+                sizes="(min-width: 1024px) 160px, 112px"
               />
             </>
           );

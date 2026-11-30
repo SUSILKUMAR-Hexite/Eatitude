@@ -1,7 +1,6 @@
 import { JSX } from "react";
 import { MixedWords } from "./MixedWords";
 import { Card } from "./Card";
-import { div } from "motion/react-client";
 
 export const ListsRenderer = ({ services, label }: { services: any, label?: string }) => {
   return (

@@ -1,3 +1,4 @@
+import { SITE } from "@/utils/site";
 import { ContactForm } from "@/components/ContactForm";
 import { fetchQueryData } from "@/utils/fetchQueryData";
 import groupByParent from "@/utils/groupByParent";
@@ -87,6 +88,28 @@ export default async function Contact() {
           tagMap={extendedTagMap}
           blocks={innerBlocks}
         />
+        <section aria-labelledby="visit-us" className="w-full px-6 flex flex-col gap-4">
+          <h2 id="visit-us" className="font-bold text-xl md:text-2xl text-center">
+            Visit Our Chennai Office
+          </h2>
+          <address className="not-italic text-center text-xs md:text-sm lg:text-base font-light leading-6">
+            {SITE.name} Head Quarters, {SITE.address.streetAddress}, {SITE.address.addressLocality} {SITE.address.postalCode}
+            <br />
+            <a href={`mailto:${SITE.email}`} className="hover:text-[#e27735]">{SITE.email}</a>
+            {" · "}
+            <a href={`tel:${SITE.phone.replace(/-/g, "")}`} className="hover:text-[#e27735]">{SITE.phone.replace(/-/g, " ")}</a>
+          </address>
+          <div className="w-full aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden">
+            <iframe
+              title="Map showing Eatitude's office in Uthandi, Chennai"
+              src={`https://www.google.com/maps?q=${SITE.geo.latitude},${SITE.geo.longitude}&z=16&output=embed`}
+              className="w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </section>
       </div>
     </main>
   );

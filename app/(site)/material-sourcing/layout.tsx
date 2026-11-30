@@ -1,19 +1,29 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { JsonLd } from "@/components/JsonLd";
+import { serviceSchema } from "@/utils/schema";
+import { SERVICES } from "@/utils/site";
 
-const CURRENT_URL = 'material-sourcing';
+const PATH = "/material-sourcing";
+const TITLE = "Food Ingredient & Material Sourcing Consulting";
+const DESCRIPTION =
+  "Source better ingredients and materials for your kitchen. Eatitude guides restaurants on suppliers, quality, cost and sustainability for consistent food.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Material Sourcing",
-  description: "Elevate your culinary creations with our expert consulting services for food items and ingredients. We guide you in sourcing the best materials to enhance flavor, quality, and sustainability in your kitchen.",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  const service = SERVICES.find((s) => s.path === PATH)!;
+  return (
+    <>
+      <JsonLd data={serviceSchema({ ...service, description: DESCRIPTION })} />
+      {children}
+    </>
+  );
 }

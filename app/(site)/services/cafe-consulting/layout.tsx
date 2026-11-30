@@ -1,20 +1,29 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { JsonLd } from "@/components/JsonLd";
+import { serviceSchema } from "@/utils/schema";
+import { SERVICES } from "@/utils/site";
 
-const CURRENT_URL = 'cafe-consulting';
-import { BASE_URL } from "../layout";
+const PATH = "/services/cafe-consulting";
+const TITLE = "Café Consulting Services for New & Existing Cafés";
+const DESCRIPTION =
+  "Café consultants who help you plan, open or revive a café: concept, menu and beverage programme, kitchen setup, staff training and daily operations that profit.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Café Consulting Services",
-  description: "At Eatitude, India's leading food and beverage consultants, we help café owners and entrepreneurs build spaces that are as profitable as they are inviting. No matter where you are—just starting, scaling up, or wanting to revive your business, our expert café consultants bring 25+ years of F&B experience to every cup, counter, and concept.",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${BASE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  const service = SERVICES.find((s) => s.path === PATH)!;
+  return (
+    <>
+      <JsonLd data={serviceSchema({ ...service, description: DESCRIPTION })} />
+      {children}
+    </>
+  );
 }

@@ -1,26 +1,22 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useInView } from "framer-motion";
+import { useInView } from "@/utils/useInView";
 
+// Adds `section-animate` to the parent section once it scrolls into view.
 export const SectionAnimator = ({ once = true }: { once?: boolean }) => {
   const thisRef = useRef<HTMLSpanElement | null>(null);
-  const targetRef = useRef<HTMLSpanElement | null>(null);
+  const targetRef = useRef<HTMLElement | null>(null);
   const animationClass = "section-animate";
 
   useEffect(() => {
     if (!thisRef.current) return;
-
-    targetRef.current = thisRef.current.parentElement as HTMLElement | null;
+    targetRef.current = thisRef.current.parentElement;
   }, []);
 
-  const isInView = useInView(targetRef, {
-    once,
-    amount: 0.2
-    // margin: "0px 0px",
-  });
+  const isInView = useInView(targetRef, { once, amount: 0.2 });
 
-   useEffect(() => {
+  useEffect(() => {
     const target = targetRef.current;
 
     if (!target) return;

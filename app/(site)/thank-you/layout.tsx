@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
 
-const CURRENT_URL = 'thank-you';
+const PATH = "/thank-you";
+const TITLE = "Thank You";
+const DESCRIPTION =
+  "Thank you for contacting Eatitude. Our team will get back to you shortly.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Thank You",
-  description: "",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  noindex: true,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;

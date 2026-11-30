@@ -1,18 +1,19 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
 
-const CURRENT_URL = 'services';
+export const BASE_URL = "services";
 
-export const BASE_URL = 'services';
+export const PATH = "/services";
+export const TITLE = "Restaurant & Food Business Consulting Services";
+export const DESCRIPTION =
+  "Explore Eatitude's restaurant, café, QSR, cloud kitchen and hospitality consulting services: menu, kitchen setup, operations, costing and marketing in India.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Restaurant & Food Business Consulting Services",
-  description: "Your food cost is bleeding profit. Eatitude's F&B consulting fixes that: menu, ops, margins. All of it.",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;

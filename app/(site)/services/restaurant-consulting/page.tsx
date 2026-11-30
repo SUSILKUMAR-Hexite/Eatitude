@@ -91,7 +91,7 @@ export default async function RestaurantConsulting() {
           </h1>
           <MixedWords
             attributes={{
-              content: `Restaurant Consulting Services That <em>Transform Your Business</em>`,
+              content: `Plan, Launch and Grow a <em>Profitable Restaurant</em>`,
             }}
             className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center"
             tag="h2"

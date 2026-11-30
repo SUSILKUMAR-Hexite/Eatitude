@@ -12,7 +12,7 @@ const primaryTextClass =
 export default async function ManPowerConsulting() {
   const titleProps = {
     attributes: {
-      content: `Expert Restaurant Manpower <em>Supplier Services By Eatitude</em><br/> | Enhance Your Dining Experience With Skilled Staff`,
+      content: `Restaurant Manpower <em>Supplier Services</em><br/> for Skilled, Reliable Staff`,
     },
     className:
       "font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center",

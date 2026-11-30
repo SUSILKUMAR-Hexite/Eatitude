@@ -1,20 +1,29 @@
-import type { Metadata } from "next";
-import { BASE_URL } from "../layout";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { JsonLd } from "@/components/JsonLd";
+import { serviceSchema } from "@/utils/schema";
+import { SERVICES } from "@/utils/site";
 
-const CURRENT_URL = "restaurant-consulting";
+const PATH = "/services/restaurant-consulting";
+const TITLE = "Restaurant Consulting Services in India";
+const DESCRIPTION =
+  "Restaurant consulting from concept to launch: menu engineering, kitchen workflow, food cost control, staffing and growth plans for Indian restaurants.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Restaurant Consulting Services",
-  description: "Restaurant Consulting Services That Transform Your Business",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${BASE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  const service = SERVICES.find((s) => s.path === PATH)!;
+  return (
+    <>
+      <JsonLd data={serviceSchema({ ...service, description: DESCRIPTION })} />
+      {children}
+    </>
+  );
 }

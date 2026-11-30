@@ -56,9 +56,9 @@ export default async function PrivacyPolicy() {
       <Section className="py-8">
         <div className="light-ray" />
         <div className="flex flex-col gap-3 md:gap-5">
-          <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
+          <h1 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
             Privacy Policy
-          </h2>
+          </h1>
         </div>
         <div className="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-5xl mx-auto">
           {/* 1 */}

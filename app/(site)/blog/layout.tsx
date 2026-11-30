@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
 
-export const CURRENT_URL = 'blog';
+export const PATH = "/blog";
+export const TITLE = "Restaurant & F&B Business Blog: Tips & Insights";
+export const DESCRIPTION =
+  "Practical advice for restaurant, café and cloud kitchen owners in India: menus, food cost, operations, licences and marketing, from Eatitude's F&B consultants.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Blog",
-  description: "Fresh Insights, Tasty Trends - Explore Our Blog!",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;

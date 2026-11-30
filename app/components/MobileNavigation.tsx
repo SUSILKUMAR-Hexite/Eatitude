@@ -33,7 +33,7 @@ export const MobileNavigation = ({links}: {links: LinkType[]}) => {
         aria-label="Menu Toggler"
       />
       <div
-        className="w-fit h-full fixed z-2 top-0 min-w-[300px] rounded-r-2xl backdrop-blur-lg p-6 md:hidden mobile-menu transition-[3s]"
+        className="w-fit h-full overflow-y-auto fixed z-2 top-0 min-w-[300px] rounded-r-2xl backdrop-blur-lg p-6 md:hidden mobile-menu transition-[3s]"
         style={{
           background: "linear-gradient(#0c0c0ccc, #181a1bcc)",
           boxShadow: "rgb(41, 26, 16) -1px -1px 1px inset",
@@ -49,12 +49,21 @@ export const MobileNavigation = ({links}: {links: LinkType[]}) => {
         <div className="mt-10 flex flex-col">
           <ul className="flex flex-col gap-6">
             {
-              links.map(({url, name}, index: number) => 
+              links.map(({url, name, children}, index: number) =>
               (
                 <li className="relative" key={`header-mobile-nav-link-${index}`}>
                   <a href={url} className="pl-4 w-full inline-block" onClick={closeNavigation}>
-                {name}
-              </a>
+                    {name}
+                  </a>
+                  {children && (
+                    <ul className="mt-3 ml-6 flex flex-col gap-3 text-sm font-light opacity-90">
+                      {children.map((child) => (
+                        <li key={child.url}>
+                          <a href={child.url} onClick={closeNavigation}>{child.name}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               )
               )

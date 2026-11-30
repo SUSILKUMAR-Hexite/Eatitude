@@ -3,14 +3,20 @@ import { CTA } from "@components";
 import { MobileNavigation } from "./MobileNavigation";
 import Link from "next/link";
 import clsx from "clsx";
-import { NavLinksClient } from "./NavLinksClient";
+import { LinkType, NavLinksClient } from "./NavLinksClient";
+import { SERVICES } from "@/utils/site";
 
-const links = [
+const links: LinkType[] = [
   {url: '/', name: 'Home'},
   {url: '/#our-story-section', name: 'Our Story'},
-  {url: '/services', name: 'Our Services'},
+  {
+    url: '/services',
+    name: 'Our Services',
+    children: SERVICES.map(({path, name}) => ({url: path, name})),
+  },
   // {url: '/#testimonials-section', name: 'Testimonials'},
-  // {url: '/blog', name: 'Blogs'}
+  {url: '/about-us', name: 'About Us'},
+  {url: '/blog', name: 'Blog'},
   {url: '/career', name: 'Careers'}
 ]
 
@@ -24,13 +30,17 @@ export const Header = () => {
   }
 
   return (
-    <header
-      className="w-full bg-linear-to-b header from-[#e5a178] to-[#a7653d] rounded-b-2xl"
-      style={{
-        background: "linear-gradient(#0c0c0ccc, #181a1bcc)",
-        boxShadow: "rgb(41, 26, 16) -1px -1px 1px inset",
-      }}
-    >
+    <header className="w-full header rounded-b-2xl sticky top-0 z-40">
+      {/* Background on its own layer: a backdrop-filter on <header> itself would
+          trap the fixed mobile menu inside the header. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 rounded-b-2xl backdrop-blur-xl"
+        style={{
+          background: "linear-gradient(#0c0c0ce6, #181a1be6)",
+          boxShadow: "rgb(41, 26, 16) -1px -1px 1px inset",
+        }}
+      />
       <nav className="max-w-7xl mx-auto px-6 md:px-10 flex gap-4 items-center">
         <div className="w-24 h-20 md:w-32 md:h-28 min-w-24">
           <Link href="/">

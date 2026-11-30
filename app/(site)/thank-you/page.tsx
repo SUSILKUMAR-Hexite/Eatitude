@@ -70,9 +70,9 @@ export default async function ThankYou() {
     <main className="flex justify-center overflow-hidden min-w-[300px] flex-1 min-h-svh">
       <div className="flex flex-col gap-12 w-full max-w-5xl items-center justify-center">
         <div className="flex flex-col gap-3 md:gap-5 w-full">
-          <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
+          <h1 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
             {content.title}
-          </h2>
+          </h1>
           <p className="text-sm md:text-base lg:text-lg text-center font-extralight contact-form-message">
             {content.message}
           </p>

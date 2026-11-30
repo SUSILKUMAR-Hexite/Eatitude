@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
 
-const CURRENT_URL = 'privacy-policy';
+const PATH = "/privacy-policy";
+const TITLE = "Privacy Policy";
+const DESCRIPTION =
+  "How Eatitude collects, uses and protects the personal information you share through eatitude.com, our contact and careers forms, and related communications.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Privacy Policy",
-  description: "",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;

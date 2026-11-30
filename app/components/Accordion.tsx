@@ -1,6 +1,5 @@
 "use client";
 import { useId, useState } from "react";
-import { motion } from "framer-motion";
 import clsx from "clsx";
 import { Card } from "./Card";
 import classNames from "./Accordian.module.css";
@@ -37,43 +36,40 @@ export const Accordion = ({ accordionData }: { accordionData: any[] }) => {
               `pl-6 pr-4 rounded-lg py-2 ${accordionCard}`
             }
           >
-            <label className="py-2 flex items-center gap-2 group cursor-pointer">
-              <span className="flex-1 text-sm md:text-base lg:text-lg xl:text-xl font-semibold">
-                {label}
-              </span>
+            <h3 className="m-0">
               <button
-                className="w-6 h-6 lg:w-7 lg:h-7 xl:w-8 xl:h-8 text-[#00a54c] cursor-pointer"
+                type="button"
+                id={`${addID(index)}-q`}
+                aria-expanded={isOpen}
+                aria-controls={`${addID(index)}-a`}
                 onClick={() => toggle(index)}
+                className="w-full py-2 flex items-center gap-2 cursor-pointer text-left"
               >
-                <div
+                <span className="flex-1 text-sm md:text-base lg:text-lg xl:text-xl font-semibold">
+                  {label}
+                </span>
+                <span
+                  aria-hidden
                   className={clsx(
-                    "w-full h-full transition-transform pointer-events-none",
-                    {
-                      "-rotate-45": isOpen,
-                    }
+                    "shrink-0 w-6 h-6 lg:w-7 lg:h-7 xl:w-8 xl:h-8 transition-transform",
+                    { "-rotate-45": isOpen }
                   )}
                   style={{ color: "#E96F24" }}
-                  dangerouslySetInnerHTML={{
-                    __html: accordionIcon
-                  }}
+                  dangerouslySetInnerHTML={{ __html: accordionIcon }}
                 />
               </button>
-            </label>
-            <motion.div
-              initial={false}
-              animate={{
-                height: isOpen ? "auto" : 0,
-                opacity: isOpen ? 1 : 0,
-              }}
-              transition={{
-                height: { duration: 0.3 },
-                opacity: { duration: 0.2 },
-              }}
-              style={{
-                overflow: "hidden",
-                pointerEvents: isOpen ? "auto" : "none",
-              }}
+            </h3>
+            {/* Answers stay in the HTML (collapsed with CSS) so search engines can read them. */}
+            <div
+              id={`${addID(index)}-a`}
+              role="region"
+              aria-labelledby={`${addID(index)}-q`}
+              className={clsx(
+                "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+              )}
             >
+            <div className="overflow-hidden">
               {desc && (
                 <p className={`text-xs md:text-sm lg:text-base mb-3 leading-6 ${content} pl-4 text-pretty`} dangerouslySetInnerHTML={{__html: desc}}/>
               )}
@@ -116,7 +112,8 @@ export const Accordion = ({ accordionData }: { accordionData: any[] }) => {
                   })}
                 </ul>
               )}
-            </motion.div>
+            </div>
+            </div>
           </Card>
         );
       })}

@@ -846,3 +846,8 @@ div:has(> .no-scrollbar) {
     }
   }
 }
+
+/* Keep the services dropdown fully opaque while it is open */
+.header-links li.is-open {
+  opacity: 1;
+}

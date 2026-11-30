@@ -7,34 +7,60 @@ import { BlogInfoStrip } from "./components/BlogInfoStrip";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap, tagMap } from "./pageUtils";
 import { Metadata } from "next";
+import { notFound, permanentRedirect } from "next/navigation";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { blogPostingSchema } from "@/utils/schema";
+import { SITE } from "@/utils/site";
+import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
+const getPost = async (id: string) => {
+  if (!/^\d+$/.test(id)) return null;
+  try {
+    const data = await fetchQueryData(QUERY, { id: Number(id) });
+    return data?.post ?? null;
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+
+const postPath = (id: string, slug: string) => `/blog/${id}/${slug}`;
+
+const toIso = (gmt?: string) => (gmt ? new Date(gmt + "Z").toISOString() : undefined);
 
 export async function generateMetadata(props: {
   params: Promise<{ id: string; slug: string }>;
 }): Promise<Metadata> {
   const params = await props.params;
-  const id = Number(params.id);
+  const postData = await getPost(params.id);
 
-  let postData: any = null;
+  if (!postData) return { title: "Blog post not found", robots: { index: false } };
 
-  try {
-    const data = await fetchQueryData(QUERY, { id });
-    postData = data?.post ?? null;
-  } catch (error) {
-    console.log(error);
-  }
-
-  const seoTitle = postData?.seo?.title ?? postData?.title ?? undefined;
+  const seoTitle = postData?.seo?.title || postData?.title || "Blog";
   const seoMetaDesc =
-    postData?.seo?.metaDesc ?? postData?.seo?.metaDescription ?? undefined;
+    postData?.seo?.metaDesc ||
+    "Practical advice for restaurant, café and cloud kitchen owners from Eatitude's food and beverage consultants.";
+  const image = postData?.featuredImage?.node;
 
-  const canonical = `${process.env.SITE_URL}/blogs/${params.id}/${params.slug}`;
+  const base = pageMetadata({
+    title: seoTitle,
+    description: seoMetaDesc,
+    // Canonical always uses the post's real slug, never the requested one.
+    path: postPath(params.id, postData.slug),
+    image: image?.sourceUrl
+      ? { url: image.sourceUrl, alt: image.altText || seoTitle }
+      : undefined,
+  });
 
   return {
-    title: seoTitle ? `Eatitude | ${seoTitle}` : "Eatitude | Blog",
-    description:
-      seoMetaDesc ?? "Fresh Insights, Tasty Trends - Explore Our Blog!",
-    alternates: {
-      canonical,
+    ...base,
+    openGraph: {
+      ...base.openGraph,
+      type: "article",
+      publishedTime: toIso(postData.dateGmt),
+      modifiedTime: toIso(postData.modifiedGmt ?? postData.dateGmt),
+      authors: [SITE.founder.name],
     },
   };
 }
@@ -42,7 +68,9 @@ export async function generateMetadata(props: {
 const QUERY: string = `query getPostData($id: ID!) {
   post(id: $id, idType: DATABASE_ID) {
     id
+    title
     dateGmt
+    modifiedGmt
     slug
     featuredImage {
         node {
@@ -105,27 +133,26 @@ const QUERY: string = `query getPostData($id: ID!) {
   }
 }`;
 
-export default async function Blog({ params }: any) {
-  const searchParams = await params;
+export default async function Blog({
+  params,
+}: {
+  params: Promise<{ id: string; slug: string }>;
+}) {
+  const { id, slug } = await params;
 
-  const id = await searchParams?.id;
-  const slug = await searchParams?.slug;
+  const post = await getPost(id);
 
-  if (!id || !slug) return null;
+  if (!post) notFound();
 
-  const data = await fetchQueryData(QUERY, { id });
-
-  if (!data) return null;
-
-  const post = data?.post;
-
-  if (!post) return null;
+  // A wrong or outdated slug redirects to the one true URL instead of
+  // serving a duplicate copy of the post.
+  if (post.slug && slug !== post.slug) permanentRedirect(postPath(id, post.slug));
 
   const blocks = groupByParent(post?.editorBlocks ?? []);
 
   const postedOn = post.dateGmt;
 
-  const { title: blogTitle, metaDesc, readingTime } = post.seo;
+  const { title: blogTitle, metaDesc, readingTime } = post.seo ?? {};
 
   const metaDescProps = {
     attributes: {
@@ -146,7 +173,28 @@ export default async function Blog({ params }: any) {
     categories: post?.categories?.edges,
   };
 
+  const path = postPath(id, post.slug);
+  const title = blogTitle || post.title;
+
   return (
+    <>
+    <Breadcrumbs
+      items={[
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+        { name: title, path },
+      ]}
+    />
+    <JsonLd
+      data={blogPostingSchema({
+        title,
+        description: metaDesc,
+        path,
+        image: post?.featuredImage?.node?.sourceUrl,
+        datePublished: toIso(post.dateGmt),
+        dateModified: toIso(post.modifiedGmt ?? post.dateGmt),
+      })}
+    />
     <main className="flex justify-center overflow-hidden min-w-[300px] flex-1">
       <div className="w-full max-w-5xl px-6 md:px-10 flex flex-col gap-4 items-center">
         <div className="flex flex-col gap-3 md:gap-5 items-center w-full mt-10 mb-5 blog-body">
@@ -165,5 +213,6 @@ export default async function Blog({ params }: any) {
         <div></div>
       </div>
     </main>
+    </>
   );
 }

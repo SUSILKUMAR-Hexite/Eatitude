@@ -1,19 +1,29 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { JsonLd } from "@/components/JsonLd";
+import { serviceSchema } from "@/utils/schema";
+import { SERVICES } from "@/utils/site";
 
-const CURRENT_URL = 'food-and-beverage-marketing-strategy';
+const PATH = "/food-and-beverage-marketing-strategy";
+const TITLE = "Food & Beverage Marketing Strategy Services";
+const DESCRIPTION =
+  "Food and beverage marketing strategy for restaurants and food brands: positioning, digital campaigns and launch plans that bring guests through the door.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Food & Beverage Marketing Strategy",
-  description: "Innovative F&B Marketing Tactics To Spice Up Your Business",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  const service = SERVICES.find((s) => s.path === PATH)!;
+  return (
+    <>
+      <JsonLd data={serviceSchema({ ...service, description: DESCRIPTION })} />
+      {children}
+    </>
+  );
 }

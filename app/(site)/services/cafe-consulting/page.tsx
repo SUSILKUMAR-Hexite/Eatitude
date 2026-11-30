@@ -1,4 +1,6 @@
 import { MixedWords, Section, CTA, Accordion } from "@/components";
+import { JsonLd } from "@/components/JsonLd";
+import { faqSchema } from "@/utils/schema";
 import { ServicesRenderer } from "../page";
 import { WhileInViewCard } from "@/components/WhileInViewCard";
 
@@ -195,6 +197,7 @@ export default async function CafeConsulting() {
           <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
             Frequently Asked Questions (FAQs)
           </h2>
+          <JsonLd data={faqSchema(accordionData)} />
           <Accordion accordionData={accordionData} />
         </div>
       </Section>

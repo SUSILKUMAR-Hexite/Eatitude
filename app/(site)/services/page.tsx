@@ -1,4 +1,8 @@
+import { webPageSchema } from "@/utils/schema";
+import { DESCRIPTION, PATH, TITLE } from "./layout";
 import { Accordion, Card, MixedWords, Section } from "@/components";
+import { JsonLd } from "@/components/JsonLd";
+import { faqSchema } from "@/utils/schema";
 import { WhileInViewCard } from "@/components/WhileInViewCard";
 import { JSX } from "react";
 
@@ -111,6 +115,7 @@ const accordionData = [
 export default async function Services() {
   return (
     <main className="flex flex-col justify-center overflow-hidden min-w-[300px] flex-1 min-h-svh">
+      <JsonLd data={webPageSchema("CollectionPage", { name: TITLE, description: DESCRIPTION, path: PATH })} />
       <Section className="py-8">
         <div className="light-ray" />
         <div className="flex flex-col gap-3 md:gap-5">
@@ -347,6 +352,7 @@ export default async function Services() {
           <h2 className="font-bold text-xl md:text-2xl lg:text-3xl leading-8 md:leading-10 text-center">
             FAQ
           </h2>
+          <JsonLd data={faqSchema(accordionData)} />
           <Accordion accordionData={accordionData}/>
         </div>
       </Section>

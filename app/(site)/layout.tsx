@@ -1,30 +1,52 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Montserrat, Poppins } from "next/font/google";
 import "./index.css";
 import Script from "next/script";
 import { Footer, Header } from "../components";
 import { Notice } from "../components/Notice";
+import { Breadcrumbs } from "../components/Breadcrumbs";
+import { JsonLd } from "../components/JsonLd";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { organizationSchema } from "@/utils/schema";
+import { SITE, SITE_URL } from "@/utils/site";
 
+// Montserrat is a variable font: one file covers every weight.
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-montserrat",
   display: "swap",
 });
 
+// Poppins is only used for the `.secondary` class, at these weights.
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "700"],
   variable: "--font-poppins",
   display: "swap",
 });
 
+const home = pageMetadata({
+  title: "Restaurant & F&B Consultants in Chennai, India | Eatitude",
+  absoluteTitle: true,
+  description:
+    "Eatitude is a Chennai food and beverage consultancy helping restaurants, cafés, QSRs and cloud kitchens across India plan, launch and grow profitably.",
+  path: "/",
+});
+
 export const metadata: Metadata = {
-  title: "Eatitude | Leading Food and Beverage Consultants in India",
-  description: "Eatitude is a modern food brand redefining everyday meals with bold flavours, quality ingredients, and thoughtfully crafted dining experiences.",
-  alternates: {
-    canonical: process.env.SITE_URL || "",
+  ...home,
+  metadataBase: new URL(SITE_URL),
+  // Child pages set a keyword-first title; the brand is appended here.
+  title: {
+    default: "Restaurant & F&B Consultants in Chennai, India | Eatitude",
+    template: `%s | ${SITE.name}`,
   },
+  applicationName: SITE.name,
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0c0c0c",
 };
 
 const GTM_ID = "GTM-M94BPDVR";
@@ -35,24 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <Script
-        dangerouslySetInnerHTML={{
-          __html: `(
-          function(w,d,s,l,i){
-            w[l]=w[l]||[];
-            w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
-            var f=d.getElementsByTagName(s)[0], 
-            j=d.createElement(s), 
-            dl=l!='dataLayer'?'&l='+l:'';
-            j.async=true;
-            j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-            f.parentNode.insertBefore(j,f);
-          }
-        )(window,document,'script','dataLayer','${GTM_ID}');`,
-        }}
-      />
-      <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
+    <html lang="en-IN">
       <body
         className={`${montserrat.variable} ${poppins.variable} antialiased`}
       >
@@ -64,16 +69,18 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
+        <JsonLd data={organizationSchema()} />
         <div className="flex flex-col min-h-full">
           <Notice/>
           <Header />
+          <Breadcrumbs />
           {children}
           <Footer />
         </div>
-        <Script
-          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-          strategy="afterInteractive"
-        />
+        {/* Loads after the page is interactive so it does not block rendering. */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
       </body>
     </html>
   );

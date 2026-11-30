@@ -1,21 +1,29 @@
-import type { Metadata } from "next";
-import { BASE_URL } from "../layout";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { JsonLd } from "@/components/JsonLd";
+import { serviceSchema } from "@/utils/schema";
+import { SERVICES } from "@/utils/site";
 
-const CURRENT_URL = "qsr-consulting";
+const PATH = "/services/qsr-consulting";
+const TITLE = "QSR Consulting for Fast, Scalable Food Brands";
+const DESCRIPTION =
+  "QSR consulting to design fast, efficient and profitable quick service restaurants, with menus, kitchen workflows and cost systems built to scale across outlets.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | QSR Consulting – Build Fast & Scalable Food Brands",
-  description:
-    "QSR consulting services to design fast, efficient, and profitable quick service restaurants | Expert menu, workflow, and cost optimization",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${BASE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  const service = SERVICES.find((s) => s.path === PATH)!;
+  return (
+    <>
+      <JsonLd data={serviceSchema({ ...service, description: DESCRIPTION })} />
+      {children}
+    </>
+  );
 }

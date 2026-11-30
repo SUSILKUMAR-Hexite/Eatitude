@@ -1,18 +1,22 @@
 import { Montserrat, Poppins } from "next/font/google";
 import "./index.css";
-import Head from "next/head";
+import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Eatitude Admin",
+  robots: { index: false, follow: false, nocache: true },
+};
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-montserrat",
   display: "swap",
 });
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "700"],
   variable: "--font-poppins",
   display: "swap",
 });
@@ -23,10 +27,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <Head>
-        <meta name="robots" content="noindex" />
-      </Head>
       <html lang="en" data-scroll-behavior="smooth">
         <body
           className={`${montserrat.variable} ${poppins.variable} antialiased`}
@@ -36,6 +36,5 @@ export default function RootLayout({
             </div>
         </body>
       </html>
-    </>
   );
 }

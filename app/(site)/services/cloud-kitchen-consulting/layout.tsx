@@ -1,20 +1,29 @@
-import type { Metadata } from "next";
-import { BASE_URL } from "../layout";
+import { pageMetadata } from "@/utils/pageMetadata";
+import { JsonLd } from "@/components/JsonLd";
+import { serviceSchema } from "@/utils/schema";
+import { SERVICES } from "@/utils/site";
 
-const CURRENT_URL = 'cloud-kitchen-consulting';
+const PATH = "/services/cloud-kitchen-consulting";
+const TITLE = "Cloud Kitchen Consulting for Delivery Brands";
+const DESCRIPTION =
+  "Cloud kitchen consulting to build profitable delivery brands: menu engineering, kitchen workflow, aggregator optimisation and cost strategy from Eatitude.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Cloud Kitchen Consulting – Build Profitable Delivery Kitchens",
-  description: "Cloud kitchen consulting services to build scalable, profitable food businesses | Expert menu, workflow & cost strategies for delivery success",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${BASE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  const service = SERVICES.find((s) => s.path === PATH)!;
+  return (
+    <>
+      <JsonLd data={serviceSchema({ ...service, description: DESCRIPTION })} />
+      {children}
+    </>
+  );
 }

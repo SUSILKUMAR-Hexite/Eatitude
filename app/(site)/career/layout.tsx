@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/utils/pageMetadata";
 
-const CURRENT_URL = 'career';
+const PATH = "/career";
+const TITLE = "Careers in Food & Beverage Consulting, Chennai";
+const DESCRIPTION =
+  "Join Eatitude's food and beverage consulting team in Chennai. Browse open roles for chefs, consultants and F&B professionals and apply online today.";
 
-export const metadata: Metadata = {
-  title: "Eatitude | Career",
-  description: "Explore exciting career opportunities with us! Browse our latest job openings and find a role that fuels your passion and advances your career in the dynamic food and beverage industry.",
-  alternates: {
-    canonical: `${process.env.SITE_URL}/${CURRENT_URL}`,
-  },
-};
+export const metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
-export default function RootLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;

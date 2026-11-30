@@ -13,7 +13,8 @@ export const FeaturedImage = (props: any) => {
         <Image
           alt={altText}
           src={sourceUrl}
-          loading="eager"
+          priority
+          sizes="(max-width: 1024px) 100vw, 1024px"
           width="1024"
           height="420"
           className="w-full h-full object-cover"

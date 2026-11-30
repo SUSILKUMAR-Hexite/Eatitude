@@ -19,6 +19,7 @@ const OurStoryCoverImage = ({ block }: { block: any }) => {
         style={{ filter: "drop-shadow(2px 4px 6px rgba(0,0,0,.25)" }}
         width={400}
         height={400}
+        sizes="(min-width: 768px) 400px, 90vw"
       />
     </figure>
   );

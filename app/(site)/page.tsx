@@ -5,6 +5,8 @@ import groupByParent from "@/utils/groupByParent";
 import { SectionObjType } from "@/utils/types";
 import React from "react";
 import { pageRenderer } from "@/utils/pageRenderer";
+import { JsonLd } from "@/components/JsonLd";
+import { websiteSchema } from "@/utils/schema";
 
 const BLOCK_NAME = "EatitudeLandingPageLandingPageBlock";
 
@@ -77,6 +79,7 @@ export default async function Home() {
 
   return (
       <main className="flex flex-col justify-center items-center overflow-hidden min-w-[300px]">
+        <JsonLd data={websiteSchema()} />
         {sectionsArray.map((sectionObj: SectionObjType) => {
           const { id, component } = sectionObj;
 

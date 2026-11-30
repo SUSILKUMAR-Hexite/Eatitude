@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SERVICES } from "@/utils/site";
 
 const LAT = "12.870640737543928";
 const LONG = "80.2469331244857";
@@ -114,9 +115,6 @@ export const Footer = () => {
                   <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/about-us">About us</a>
                   </li>
-                  {/* <li className="font-light text-xs md:text-sm pl-6">
-                  <a href="#">Blog</a>
-                </li> */}
                   <li className="font-light text-xs md:text-sm pl-6">
                     <a href="/contact">Contact Us</a>
                   </li>
@@ -125,31 +123,23 @@ export const Footer = () => {
                   </li>
                 </ul>
               </div>
-              <div className="footer-group w-[200px] min-w-[200px] flex-1">
-                <h4 className="font-medium mb-4 secondary text-base md:text-lg">
-                  Services
-                </h4>
-                <ul className="flex flex-col gap-2 links-group">
-                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
-                    <a href="/menu-innovation-and-strategy">Menu Innovation and Strategy</a>
-                  </li>
-                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
-                    <a href="/manpower-consulting">Manpower consulting</a>
-                  </li>
-                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
-                    <a href="/material-sourcing">Materials Sourcing</a>
-                  </li>
-                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
-                    <a href="/machinery-and-equipment">Machinery and Equipment</a>
-                  </li>
-                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
-                    <a href="/management-consulting">Management Consulting</a>
-                  </li>
-                  <li className="font-light text-xs md:text-sm pl-6 leading-5">
-                    <a href="/food-and-beverage-marketing-strategy">F&B Marketing Strategy</a>
-                  </li>
-                </ul>
-              </div>
+              {[
+                { title: "Consulting", items: SERVICES.slice(0, 6) },
+                { title: "Services", items: SERVICES.slice(6) },
+              ].map((group) => (
+                <div key={group.title} className="footer-group w-[200px] min-w-[200px] flex-1">
+                  <h4 className="font-medium mb-4 secondary text-base md:text-lg">
+                    {group.title}
+                  </h4>
+                  <ul className="flex flex-col gap-2 links-group">
+                    {group.items.map((service) => (
+                      <li key={service.path} className="font-light text-xs md:text-sm pl-6 leading-5">
+                        <a href={service.path}>{service.name}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
               <div className="footer-group w-[200px] min-w-[200px] flex-1">
                 <h4 className="font-medium mb-4 secondary text-lg">
                   Legal & Info
