@@ -34,19 +34,16 @@ const HeroTitle = ({
   );
 };
 
-// Layout: a full-width display headline, then a ruled row with the
-// description (left) and the CTA (right of it), over editorial column rules
-// and a soft warm glow.
+// Layout: a centred, symmetric composition (headline, description, CTA) over
+// editorial column rules at 25 / 50 / 75 % and a soft warm glow.
 const extendedClassMap: ClassMapType = {
   ...classMap,
-  leading: "hero-head lg:col-span-12 lg:col-start-1 lg:row-start-1",
-  title: "hero-title font-bold",
-  titleCnt: "hero-title font-bold",
-  descriptionContainer:
-    "hero-in [--d:0.45s] max-w-xl lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:pt-8",
+  leading: "hero-head w-full",
+  title: "hero-title mx-auto text-center font-bold",
+  titleCnt: "hero-title mx-auto text-center font-bold",
+  descriptionContainer: "hero-in [--d:0.45s] mx-auto max-w-4xl text-center",
   description: "text-base font-light leading-relaxed text-muted md:text-lg md:leading-8",
-  fancyCTA:
-    "hero-in [--d:0.6s] self-start justify-self-start lg:col-span-4 lg:col-start-7 lg:row-start-2 lg:mt-8",
+  fancyCTA: "hero-in [--d:0.6s] self-center",
 };
 
 const extendedComponentMap = {
@@ -70,31 +67,31 @@ export const HeroSection = ({ blocks }: { blocks: GroupedEditorBlock[] }) => {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
         <div className="container-x grid h-full grid-cols-4 lg:grid-cols-12">
           {/* One cell per column so the rules land on real column lines:
-              every column on mobile (4 cols), every third column on desktop (12 cols). */}
+              mobile (4 cols): cells 1 and 3; desktop (12 cols): cells 3 and 9. */}
           {Array.from({ length: 12 }, (_, i) => (
             <span
               key={i}
               className={clsx(
                 "hero-rule h-full border-l",
-                i === 0 && "border-transparent",
-                (i === 1 || i === 2) && "border-line/40 lg:border-transparent",
+                // Rules at 25 % and 75 % only, so nothing cuts through the centred copy.
+                (i === 0 || i === 2) && "border-transparent",
+                i === 1 && "border-line/40 lg:border-transparent",
                 i === 3 && "border-line/40",
                 i > 3 && "max-lg:hidden",
-                i > 3 && (i % 3 === 0 ? "border-line/40" : "border-transparent"),
+                i > 3 && (i === 9 ? "border-line/40" : "border-transparent"),
               )}
             />
           ))}
         </div>
       </div>
 
-      <div className="container-x relative flex min-h-[100svh] flex-col justify-center gap-8 pb-14 pt-[calc(var(--header-h)+2rem)] lg:gap-10 lg:pb-16 lg:pt-[calc(var(--header-h-lg)+1rem)]">
-        <span aria-hidden className="hero-in [--d:0.15s] flex items-center gap-3">
-          <span className="h-px w-10 bg-brand" />
+      <div className="container-x relative flex min-h-[100svh] flex-col items-center justify-center gap-7 pb-14 pt-[calc(var(--header-h)+2rem)] lg:gap-8 lg:pb-16 lg:pt-[calc(var(--header-h-lg)+1rem)]">
+        <span aria-hidden className="hero-in [--d:0.15s] flex items-center justify-center gap-3">
+          <span className="h-px w-16 bg-line" />
           <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-          <span className="h-px w-24 bg-line" />
+          <span className="h-px w-16 bg-line" />
         </span>
-        <div className="relative grid gap-y-8 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
-          <span aria-hidden className="hero-in [--d:0.4s] hidden h-px self-start bg-line lg:col-span-12 lg:col-start-1 lg:row-start-2 lg:block" />
+        <div className="relative flex flex-col items-center gap-7 lg:gap-8">
           <BlockRenderer
             classMap={extendedClassMap}
             componentMap={extendedComponentMap}
@@ -107,11 +104,11 @@ export const HeroSection = ({ blocks }: { blocks: GroupedEditorBlock[] }) => {
       {/* Soft warm glow for depth (decorative, static) */}
       <div
         aria-hidden
-        className="hero-in [--d:0.3s] pointer-events-none absolute -bottom-1/3 -right-1/4 -z-10 aspect-square w-[min(90vw,60rem)] rounded-full bg-[radial-gradient(closest-side,rgb(233_111_36/0.16),rgb(233_111_36/0.05)_55%,transparent)]"
+        className="hero-in [--d:0.3s] pointer-events-none absolute -bottom-1/2 left-1/2 -z-10 aspect-square w-[min(120vw,72rem)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(233_111_36/0.16),rgb(233_111_36/0.05)_55%,transparent)]"
       />
 
       {/* Scroll cue */}
-      <div aria-hidden className="hero-in [--d:0.8s] pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:block">
+      <div aria-hidden className="hero-in [--d:0.8s] pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:block [@media(max-height:820px)]:hidden">
         <span className="hero-cue block h-12 w-px overflow-hidden bg-line">
           <span className="block h-1/2 w-full bg-brand" />
         </span>
