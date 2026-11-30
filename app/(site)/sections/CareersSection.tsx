@@ -30,7 +30,7 @@ type Career = { careerTitle: string; careerDescription: string; careerIcon: stri
 const CareerBadge = ({ className }: { className?: string }) => {
   return (
     <div className={clsx("relative grid h-24 w-24 place-items-center", className)}>
-      <span aria-hidden className="absolute inset-0 animate-[ha-spin_24s_linear_infinite] rounded-full border border-dashed border-copper/60 motion-reduce:animate-none" />
+      <span aria-hidden className="absolute inset-0 animate-[spin_24s_linear_infinite] rounded-full border border-dashed border-copper/60 motion-reduce:animate-none" />
       <div
         className="grid h-[4.5rem] w-[4.5rem] place-items-center rounded-full bg-copper-gradient"
         style={{ color: "#181A1B" }}

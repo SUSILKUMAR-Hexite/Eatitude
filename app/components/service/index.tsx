@@ -1,32 +1,36 @@
 import clsx from "clsx";
 import { JSX, type ReactNode } from "react";
 import { MixedWords } from "../MixedWords";
-import { HeroArt } from "../motion/HeroArt";
 import { Odometer } from "../motion/Odometer";
 import { Stagger } from "../motion/Stagger";
 
 /* Shared building blocks for the inner pages (service template, about, …). */
 
-/** Split page hero: copy on the left (CSS entrance, never waits for JS), abstract art on the right. */
+/**
+ * Page hero: a centred, symmetric composition (same system as the home hero)
+ * with a soft warm glow behind. CSS entrance only, never waits for JS.
+ */
 export const PageHero = ({
   children,
   className,
-  art = true,
 }: {
   children: ReactNode;
   className?: string;
-  art?: boolean;
 }) => (
-  <section className={clsx("relative w-full", className)}>
-    <div className="container-x grid items-center gap-x-10 gap-y-12 pb-20 pt-10 md:pb-28 md:pt-14 lg:min-h-[78svh] lg:grid-cols-12">
-      <div className="page-hero relative z-10 flex flex-col items-start gap-6 lg:col-span-8 lg:col-start-1 lg:row-start-1 md:gap-8">
+  <section className={clsx("relative isolate w-full overflow-hidden", className)}>
+    <div
+      aria-hidden
+      className="hero-in [--d:0.3s] pointer-events-none absolute -bottom-2/3 left-1/2 -z-10 aspect-square w-[min(120vw,64rem)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(233_111_36/0.14),rgb(233_111_36/0.04)_55%,transparent)]"
+    />
+    <div className="container-x flex flex-col items-center pb-20 pt-12 md:pb-28 md:pt-16 lg:min-h-[60svh] lg:justify-center">
+      <span aria-hidden className="hero-in [--d:0.15s] mb-8 flex items-center justify-center gap-3">
+        <span className="h-px w-16 bg-line" />
+        <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+        <span className="h-px w-16 bg-line" />
+      </span>
+      <div className="page-hero relative z-10 flex max-w-5xl flex-col items-center gap-6 text-center md:gap-8">
         {children}
       </div>
-      {art && (
-        <div className="hero-in [--d:0.3s] lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:-mr-10">
-          <HeroArt compact className="max-w-[18rem] opacity-80 sm:max-w-sm lg:max-w-none lg:opacity-100" />
-        </div>
-      )}
     </div>
   </section>
 );

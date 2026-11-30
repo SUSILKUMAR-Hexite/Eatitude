@@ -9,4 +9,3 @@ export * from "./StickySteps";
 export * from "./StackCards";
 export * from "./SpotlightTiles";
 export * from "./splitWords";
-export * from "./HeroArt";
