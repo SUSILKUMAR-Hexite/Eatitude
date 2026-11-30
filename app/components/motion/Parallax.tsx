@@ -11,11 +11,14 @@ export const Parallax = ({
   children,
   className,
   distance = 48,
+  scale = 1.08,
 }: {
   children: ReactNode;
   className?: string;
   /** Pixels travelled in each direction. */
   distance?: number;
+  /** Scale applied while moving (above 1 hides the edges as it travels). */
+  scale?: number;
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
 
@@ -29,7 +32,7 @@ export const Parallax = ({
       if (cancelled) return;
       const animation = animate(
         el,
-        { transform: [`translateY(${-distance}px) scale(1.08)`, `translateY(${distance}px) scale(1.08)`] },
+        { transform: [`translateY(${-distance}px) scale(${scale})`, `translateY(${distance}px) scale(${scale})`] },
         { ease: "linear" },
       );
       const stop = scroll(animation, {
@@ -47,7 +50,7 @@ export const Parallax = ({
       cancelled = true;
       cleanup();
     };
-  }, [distance]);
+  }, [distance, scale]);
 
   return (
     <div ref={ref} className={className}>

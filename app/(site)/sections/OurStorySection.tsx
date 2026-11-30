@@ -5,7 +5,10 @@ import { classMap, componentMap } from "@/pageUtils";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { Parallax } from "@/components/motion/Parallax";
 
-/** Founder portrait in a tall framed panel: clip-path reveal + scroll parallax. */
+/**
+ * Founder portrait: an uncropped cut-out on a framed panel with an offset
+ * outline behind it. Sticky on desktop so it travels alongside the story.
+ */
 const OurStoryCoverImage = ({ block, className }: { block: GroupedEditorBlock; className?: string }) => {
   const attributes = block.innerBlocks[0]?.attributes ?? {};
 
@@ -13,37 +16,49 @@ const OurStoryCoverImage = ({ block, className }: { block: GroupedEditorBlock; c
 
   return (
     <figure className={className}>
-      <div data-reveal="clip" className="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
-        <div aria-hidden className="absolute left-1/2 top-[12%] aspect-square w-[78%] -translate-x-1/2 rounded-full border border-brand/40" />
-        <div aria-hidden className="absolute left-1/2 top-[20%] aspect-square w-[58%] -translate-x-1/2 rounded-full border border-line" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ember to-transparent" />
-        <Parallax className="absolute inset-0 flex items-end justify-center" distance={36}>
-          <Image
-            src={url}
-            alt={title}
-            title={title}
-            className="h-[94%] w-auto max-w-none object-contain"
-            style={{ filter: "drop-shadow(0 30px 40px rgba(0,0,0,.45))" }}
-            width={859}
-            height={1024}
-            sizes="(min-width: 1024px) 34vw, 90vw"
-          />
-        </Parallax>
-        <div aria-hidden className="absolute bottom-0 left-0 h-px w-1/3 bg-brand" />
+      <div className="relative">
+        {/* Offset outline frame */}
+        <div aria-hidden className="absolute inset-0 translate-x-2.5 translate-y-2.5 border border-brand/40 md:translate-x-6 md:translate-y-6" />
+        <div data-reveal="clip" className="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_38%,rgb(233_111_36/0.22),transparent_70%)]" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ember/80 to-transparent" />
+          <Parallax className="absolute inset-x-0 bottom-0 top-[6%] flex items-end justify-center" distance={14} scale={1}>
+            <Image
+              src={url}
+              alt={title}
+              title={title}
+              className="h-full w-auto max-w-full object-contain object-bottom"
+              style={{ filter: "drop-shadow(0 30px 40px rgba(0,0,0,.45))" }}
+              width={859}
+              height={1024}
+              sizes="(min-width: 1024px) 34vw, 90vw"
+            />
+          </Parallax>
+          {/* Corner marks */}
+          <span aria-hidden className="absolute left-4 top-4 h-5 w-5 border-l border-t border-brand" />
+          <span aria-hidden className="absolute bottom-4 right-4 h-5 w-5 border-b border-r border-brand" />
+        </div>
       </div>
     </figure>
   );
 };
 
+// Desktop layout: the article is display:contents so the portrait (cols 1-5,
+// sticky, spanning both text rows) and the story column (cols 7-12) share one
+// grid with the closing paragraphs.
+const pullQuote =
+  "[&>p:nth-child(2)]:my-2 [&>p:nth-child(2)]:border-l-2 [&>p:nth-child(2)]:border-brand [&>p:nth-child(2)]:pl-6 [&>p:nth-child(2)]:text-display-sm [&>p:nth-child(2)]:font-medium [&>p:nth-child(2)]:leading-snug [&>p:nth-child(2)]:text-text";
+
 const extendedClassMap: ClassMapType = {
   ...classMap,
-  leading: "section-head reveal lg:col-span-8",
-  ourStoryTertiaryWrapper: "reveal flex flex-col gap-6 lg:col-span-6 lg:col-start-7",
-  ourStoryArticle: "grid items-start gap-12 lg:col-span-12 lg:grid-cols-12 lg:gap-x-10",
-  description: "text-lead font-light text-text/80",
+  leading: "section-head section-head--split reveal lg:col-span-12 lg:row-start-1",
+  ourStoryArticle: "grid gap-12 lg:contents",
+  ourStoryFigure: "lg:sticky lg:top-28 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:self-start",
+  ourStoryFigureCaption: `dropcap-first reveal flex flex-col gap-7 lg:col-span-6 lg:col-start-7 lg:row-start-2 ${pullQuote}`,
+  ourStoryTertiaryWrapper:
+    "reveal flex flex-col gap-6 border-t border-line pt-10 lg:col-span-6 lg:col-start-7 lg:row-start-3",
+  description: "text-lead font-light text-text/75",
   descriptionCnt: "text-lead font-light text-text/80",
-  ourStoryFigure: "lg:sticky lg:top-32 lg:col-span-5",
-  ourStoryFigureCaption: "dropcap-first reveal flex flex-col gap-6 lg:col-span-6 lg:col-start-7 lg:pt-8",
 };
 
 const tagMap = {
@@ -63,7 +78,7 @@ export const OurStorySection = ({
 }) => {
   return (
     <Section className="py-24 md:py-32 lg:py-40" id="our-story-section">
-      <div className="container-x grid gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-20">
+      <div className="container-x grid gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-16">
         <BlockRenderer
           classMap={extendedClassMap}
           componentMap={extendedComponentMap}
