@@ -38,6 +38,7 @@ const OurServicesBody = async ({ className }: { className?: string }) => {
   return (
     <SnapSlider
       label="Our services"
+      pin
       className={className}
       scrollClassName="-mr-4 sm:-mr-6 lg:mr-[calc(50%-50vw)]"
       trackClassName="pr-4 sm:pr-6 lg:pr-[max(2.5rem,calc(50vw-40rem+2.5rem))]"
