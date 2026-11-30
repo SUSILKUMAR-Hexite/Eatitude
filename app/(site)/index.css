@@ -1041,6 +1041,14 @@ a .em {
   }
 }
 
+/* Snap slider: thin scrollbar */
+.snap-slider {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Services index: brush stroke under the title draws in on hover only. */
 @media (hover: hover) {
   .svc-row .mark[data-anim]::after {
