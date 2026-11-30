@@ -43,8 +43,10 @@ export const SnapSlider = ({
   const listRef = useRef<HTMLUListElement | null>(null);
   const barRef = useRef<HTMLSpanElement | null>(null);
   const distanceRef = useRef(0);
-  const [pinned, setPinned] = useState(false);
+  const [pinMatches, setPinMatches] = useState(false);
   const [distance, setDistance] = useState(0);
+  // Only pin when the cards overflow; a track that already fits needs no scroll space.
+  const pinned = pinMatches && distance > 0;
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -60,7 +62,7 @@ export const SnapSlider = ({
   useEffect(() => {
     if (!pin) return;
     const mq = window.matchMedia(PIN_QUERY);
-    const apply = () => setPinned(mq.matches);
+    const apply = () => setPinMatches(mq.matches);
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);

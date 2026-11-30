@@ -2,8 +2,7 @@ import { MixedWords, CTA, Accordion, SectionHeading, FramedPanel } from "@/compo
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema } from "@/utils/schema";
 import { ServicesRenderer } from "../page";
-import { Stagger } from "@/components/motion/Stagger";
-import { Block, PageHero, bodyText, titleXL } from "@/components/service";
+import { Block, PageHero, StepTrack, bodyText, titleXL } from "@/components/service";
 
 const primaryTextClass = bodyText;
 
@@ -15,37 +14,6 @@ const STEPS = [
   "<mark>&nbsp;Proven 8 M Framework&nbsp;</mark> built for café profitability",
 ];
 
-const CafeSteps = () => (
-  <div
-    className="step-track -mx-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
-    tabIndex={0}
-    role="region"
-    aria-label="Steps"
-  >
-    <Stagger
-      as="ol"
-      className="relative flex flex-col border-l border-line pl-8 lg:flex-row lg:gap-4 lg:border-l-0 lg:pl-0"
-    >
-      {STEPS.map((content, index) => (
-        <li
-          key={`cafe-step-${index}`}
-          className="relative pb-10 last:pb-0 lg:w-[min(22rem,80vw)] lg:shrink-0 lg:snap-start lg:pb-0"
-        >
-          <div className="absolute -left-[calc(2rem+0.45rem)] top-1 h-3.5 w-3.5 rounded-full border border-brand bg-bg lg:hidden" />
-          <div className="flex h-full flex-col gap-6 lg:border lg:border-line lg:bg-surface lg:p-8">
-            <span className="text-[clamp(2.5rem,2rem+2vw,4rem)] font-bold leading-none tracking-[-0.05em] text-brand">
-              {index + 1}
-            </span>
-            <MixedWords
-              className="text-lg font-medium leading-snug md:text-xl"
-              attributes={{ content }}
-            />
-          </div>
-        </li>
-      ))}
-    </Stagger>
-  </div>
-);
 
   const accordionData = [
   {
@@ -129,7 +97,7 @@ export default async function CafeConsulting() {
             Why Choose Eatitude?
           </h2>
         </SectionHeading>
-        <CafeSteps />
+        <StepTrack steps={STEPS.map((html) => ({ html }))} />
       </Block>
       <section className="relative w-full py-20 md:py-28">
         <div className="container-x">

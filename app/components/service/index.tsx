@@ -3,6 +3,7 @@ import { JSX, type ReactNode } from "react";
 import { MixedWords } from "../MixedWords";
 import { Odometer } from "../motion/Odometer";
 import { Stagger } from "../motion/Stagger";
+import { SnapSlider } from "../motion/SnapSlider";
 
 /* Shared building blocks for the inner pages (service template, about, …). */
 
@@ -163,45 +164,44 @@ export const NumberedRows = ({
   </div>
 );
 
-export type Step = { title: string; description?: string };
+/** A step: plain `title`, or `html` (inline WordPress-style markup rendered via MixedWords). */
+export type Step = { title?: string; html?: string; description?: string };
 
 /**
- * "Thinks like an owner" steps: a horizontal scroll-snap track on desktop and
- * a vertical stepper on mobile. Step numbers stay as page text.
+ * Steps as a horizontal card slider (same behaviour as the home Our Services
+ * slider): pinned scroll-driven movement on desktop, swipe on mobile, hidden
+ * scrollbar, prev/next buttons and a progress bar. Step numbers stay as text.
  */
-export const StepTrack = ({ steps }: { steps: Step[] }) => (
-  <div
-    className="step-track -mx-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
-    tabIndex={0}
-    role="region"
-    aria-label="Steps"
+export const StepTrack = ({ steps, label = "Steps" }: { steps: Step[]; label?: string }) => (
+  <SnapSlider
+    label={label}
+    pin
+    className="w-full min-w-0"
+    scrollClassName="-mr-4 sm:-mr-6 lg:mr-[calc(50%-50vw)]"
+    trackClassName="pr-4 sm:pr-6 lg:pr-[max(2.5rem,calc(50vw-40rem+2.5rem))]"
   >
-    <Stagger
-      as="ol"
-      className="relative flex flex-col gap-0 border-l border-line pl-8 lg:flex-row lg:gap-4 lg:border-l-0 lg:pl-0"
-    >
-      {steps.map((step, index) => (
-        <li
-          key={`step-${index}`}
-          className="relative pb-10 last:pb-0 lg:w-[min(26rem,80vw)] lg:shrink-0 lg:snap-start lg:pb-0"
-        >
-          <div className="absolute -left-[calc(2rem+0.45rem)] top-1 h-3.5 w-3.5 rounded-full border border-brand bg-bg lg:hidden" />
-          <div className="flex h-full flex-col gap-4 lg:border lg:border-line lg:bg-surface lg:p-8">
-            <div className="hidden items-center gap-4 lg:flex" aria-hidden>
-              <span className="h-px flex-1 bg-line" />
-            </div>
-            <span className="text-[clamp(2.5rem,2rem+2vw,4rem)] font-bold leading-none tracking-[-0.05em] text-brand">
-              {index + 1}
-            </span>
+    {steps.map((step, index) => (
+      <li
+        key={`step-${index}`}
+        className="group w-[82vw] max-w-[26rem] shrink-0 snap-start sm:w-[24rem] lg:w-[26rem]"
+      >
+        <div className="relative flex h-full min-h-[18rem] flex-col gap-4 overflow-hidden border border-line bg-surface p-7 transition-[transform,border-color] duration-300 ease-[var(--ease-out-expo)] group-hover:-translate-y-1.5 group-hover:border-brand md:p-8">
+          <span className="text-[clamp(2.75rem,2rem+2.4vw,4.25rem)] font-bold leading-none tracking-[-0.05em] text-brand">
+            {index + 1}
+          </span>
+          <span aria-hidden className="h-px w-12 bg-line transition-colors duration-300 group-hover:bg-brand" />
+          {step.html ? (
+            <MixedWords className="text-lg font-medium leading-snug md:text-xl" attributes={{ content: step.html }} />
+          ) : (
             <p className="text-lg font-semibold leading-snug md:text-xl">{step.title}</p>
-            {step.description && (
-              <p className="text-sm font-light leading-6 text-muted md:text-base md:leading-7">{step.description}</p>
-            )}
-          </div>
-        </li>
-      ))}
-    </Stagger>
-  </div>
+          )}
+          {step.description && (
+            <p className="text-sm font-light leading-6 text-muted md:text-base md:leading-7">{step.description}</p>
+          )}
+        </div>
+      </li>
+    ))}
+  </SnapSlider>
 );
 
 /** Two-column editorial block: heading column + copy column. */
