@@ -2,7 +2,6 @@ import { JSX } from "react";
 import clsx from "clsx";
 import { Section } from "@components";
 import { renderInline } from "@/components/MixedWords";
-import { HeroArt } from "@/components/motion/HeroArt";
 import { AttrsType, ClassMapType, GroupedEditorBlock } from "@/utils/types";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
@@ -36,8 +35,8 @@ const HeroTitle = ({
 };
 
 // Layout: a full-width display headline, then a ruled row with the
-// description (left) and the CTA (right of it). The art sits behind,
-// bleeding off the bottom-right corner.
+// description (left) and the CTA (right of it), over editorial column rules
+// and a soft warm glow.
 const extendedClassMap: ClassMapType = {
   ...classMap,
   leading: "hero-head lg:col-span-12 lg:col-start-1 lg:row-start-1",
@@ -103,20 +102,13 @@ export const HeroSection = ({ blocks }: { blocks: GroupedEditorBlock[] }) => {
             tagMap={extendedTagMap}
           />
         </div>
-
-        {/* Mobile / tablet: art in the flow, below the copy */}
-        <div aria-hidden className="hero-in [--d:0.3s] mx-auto mt-4 w-[min(78vw,24rem)] lg:hidden">
-          <HeroArt />
-        </div>
       </div>
 
-      {/* Desktop: oversized art bleeding off the bottom-right corner, behind the type */}
+      {/* Soft warm glow for depth (decorative, static) */}
       <div
         aria-hidden
-        className="hero-in [--d:0.3s] pointer-events-none absolute -bottom-[16%] -right-[10%] -z-10 hidden w-[min(50vw,48rem)] lg:block"
-      >
-        <HeroArt className="!max-w-none" />
-      </div>
+        className="hero-in [--d:0.3s] pointer-events-none absolute -bottom-1/3 -right-1/4 -z-10 aspect-square w-[min(90vw,60rem)] rounded-full bg-[radial-gradient(closest-side,rgb(233_111_36/0.16),rgb(233_111_36/0.05)_55%,transparent)]"
+      />
 
       {/* Scroll cue */}
       <div aria-hidden className="hero-in [--d:0.8s] pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:block">
