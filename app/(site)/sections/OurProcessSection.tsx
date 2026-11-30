@@ -22,8 +22,8 @@ const OUR_PROCESS_QUERY = `query indexPageData {
 type ProcessStep = { title: string; description: string; icon: string };
 
 /**
- * Process steps as stacking cards (desktop: each card pins and the next one
- * slides over it) / a vertical stepper with a filling progress line (mobile).
+ * Process steps as a card deck (desktop: a pinned pile, the top card flies away
+ * as you scroll) / a vertical stepper with a filling progress line (mobile).
  */
 export const ProcessCards = ({ infos, className }: { infos: ProcessStep[]; className?: string }) => (
   <StackCards className={clsx("flex w-full flex-col gap-8 lg:gap-0", className)}>
@@ -43,7 +43,7 @@ export const ProcessCards = ({ infos, className }: { infos: ProcessStep[]; class
         <li
           key={`process-${index}`}
           data-card=""
-          className="stack-card relative pl-14 lg:pb-[14vh] lg:pl-0 lg:last:pb-0"
+          className="stack-card relative pl-14 lg:pl-0"
           style={{ "--i": index } as React.CSSProperties}
         >
           <span
@@ -53,7 +53,7 @@ export const ProcessCards = ({ infos, className }: { infos: ProcessStep[]; class
           />
           <article
             data-card-inner=""
-            className="stack-card-inner relative overflow-hidden border border-line bg-surface p-6 md:p-10 lg:grid lg:min-h-[24rem] lg:grid-cols-12 lg:gap-10 lg:p-12"
+            className="relative overflow-hidden border border-line bg-surface p-6 md:p-10 lg:grid lg:min-h-[22rem] lg:grid-cols-12 lg:gap-8 lg:p-10"
           >
             <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 hidden aspect-square w-80 rounded-full border border-line lg:block" />
             <div className="flex items-start justify-between gap-6 lg:col-span-4 lg:flex-col">
@@ -63,7 +63,7 @@ export const ProcessCards = ({ infos, className }: { infos: ProcessStep[]; class
                 dangerouslySetInnerHTML={{ __html: icon }}
               />
             </div>
-            <div className="mt-8 flex flex-col justify-end gap-4 lg:col-span-7 lg:col-start-6 lg:mt-0">
+            <div className="mt-8 flex flex-col justify-end gap-4 lg:col-span-8 lg:col-start-5 lg:mt-0">
               <MixedWords {...infoTitleProps} />
               <span className="max-w-xl text-lead font-light text-muted">
                 {description}

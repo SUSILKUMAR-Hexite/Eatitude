@@ -1158,14 +1158,27 @@ a .em {
    Stacking cards (Our Process)
    ====================================================================== */
 
-.stack-card {
-  @media (min-width: 1024px) {
-    position: sticky;
-    top: calc(var(--header-h-lg) + 2rem + var(--i, 0) * 1.5rem);
-  }
-}
-.stack-card-inner {
+/* Deck mode (desktop): every card occupies the same spot; JS fans them into a pile. */
+.deck[data-deck="pinned"] > [data-card] {
+  /* !important: beats the cards' own utility classes (relative, pl-14) in deck mode */
+  position: absolute !important;
+  inset: 0;
+  padding: 0 !important;
   transform-origin: center top;
+  will-change: transform, opacity;
+}
+.deck[data-deck="pinned"] [data-card-inner] {
+  height: 100%;
+  box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.9);
+}
+/* Static desktop list (reduced motion / no JS): spacing between cards. */
+@media (min-width: 1024px) {
+  .stack-card + .stack-card {
+    margin-top: 1.5rem;
+  }
+  .deck[data-deck="pinned"] > .stack-card + .stack-card {
+    margin-top: 0;
+  }
 }
 .stepper-progress {
   transform-origin: top;
