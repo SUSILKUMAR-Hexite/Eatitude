@@ -111,7 +111,7 @@ export const AchievementsSection = ({
 }) => {
   return (
     <Section className="border-y border-line bg-surface/40 py-24 md:py-32">
-      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+      <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-10">
         <BlockRenderer
           classMap={extendedClassMap}
           componentMap={extendedComponentMap}

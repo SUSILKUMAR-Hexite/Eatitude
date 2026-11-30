@@ -16,7 +16,7 @@ export default async function PrivacyPolicy() {
         </div>
       </section>
       <section className="relative w-full py-16 md:py-24">
-        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-10">
           <aside className="lg:col-span-3">
             <PolicyToc />
           </aside>

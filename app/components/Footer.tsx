@@ -84,7 +84,7 @@ export const Footer = () => {
           </div>
         </aside>
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-12 pt-14 min-[480px]:grid-cols-2 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 pt-14 sm:gap-x-8 md:grid-cols-4">
           <div className="md:col-start-1 md:row-start-1">
             <h4 className={headingClass}>Quick Links</h4>
             <ul className="flex flex-col gap-3">
@@ -142,7 +142,7 @@ export const Footer = () => {
               </li>
             </ul>
           </div>
-          <div className="md:col-start-4 md:row-start-1 md:row-span-2">
+          <div className="col-span-2 md:col-span-1 md:col-start-4 md:row-start-1 md:row-span-2">
             <h4 className={headingClass}>Contact</h4>
             <ul className="flex flex-col gap-5">
               <li className={linkItemClass}>

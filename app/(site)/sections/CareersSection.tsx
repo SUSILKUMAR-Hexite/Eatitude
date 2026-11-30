@@ -121,7 +121,7 @@ export const CareersSection = ({
 }) => {
   return (
     <Section id="careers-section" className="py-24 md:py-32 lg:py-40">
-      <div className="container-x grid gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] lg:gap-x-10 lg:gap-y-10">
+      <div className="container-x grid grid-cols-1 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] lg:gap-x-10 lg:gap-y-10">
         <BlockRenderer
           classMap={extendedClassMap}
           componentMap={extendedComponentMap}

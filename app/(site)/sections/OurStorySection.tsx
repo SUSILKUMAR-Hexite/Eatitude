@@ -53,7 +53,7 @@ const extendedClassMap: ClassMapType = {
   ...classMap,
   leading: "section-head section-head--split reveal lg:col-span-12 lg:row-start-1",
   ourStoryArticle: "grid gap-12 lg:contents",
-  ourStoryFigure: "lg:sticky lg:top-28 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:self-start",
+  ourStoryFigure: "mx-auto w-full max-w-[26rem] lg:max-w-none lg:sticky lg:top-28 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:self-start",
   ourStoryFigureCaption: `dropcap-first reveal flex flex-col gap-7 lg:col-span-6 lg:col-start-7 lg:row-start-2 ${pullQuote}`,
   ourStoryTertiaryWrapper:
     "reveal flex flex-col gap-6 border-t border-line pt-10 lg:col-span-6 lg:col-start-7 lg:row-start-3",
@@ -78,7 +78,7 @@ export const OurStorySection = ({
 }) => {
   return (
     <Section className="py-24 md:py-32 lg:py-40" id="our-story-section">
-      <div className="container-x grid gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-16">
+      <div className="container-x grid grid-cols-1 gap-y-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-16">
         <BlockRenderer
           classMap={extendedClassMap}
           componentMap={extendedComponentMap}

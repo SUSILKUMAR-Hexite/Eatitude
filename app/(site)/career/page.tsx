@@ -97,7 +97,7 @@ export default async function Career() {
         <MixedWords {...titleProps} />
       </PageHero>
       <section className="relative w-full border-t border-line py-20 md:py-28">
-        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-10">
           <SectionHeading className="lg:col-span-5 lg:self-start lg:sticky lg:top-32">
             <h2>
               <strong data-text="Our Job Openings" className={`${headingClass}`}>

@@ -86,7 +86,7 @@ export default async function Contact() {
   return (
     <main className="flex min-w-[300px] flex-1 flex-col">
       <section className="relative w-full pb-20 pt-10 md:pb-28 md:pt-14">
-        <div className="container-x grid items-start gap-x-10 gap-y-12 lg:grid-cols-12">
+        <div className="container-x grid grid-cols-1 items-start gap-x-10 gap-y-12 lg:grid-cols-12">
           <BlockRenderer
             classMap={extendedClassMap}
             componentMap={extendedComponentMap}
@@ -96,7 +96,7 @@ export default async function Contact() {
         </div>
       </section>
       <section aria-labelledby="visit-us" className="relative w-full border-t border-line py-20 md:py-28">
-        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+        <div className="container-x grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-10">
           <div className="reveal flex flex-col gap-6 lg:col-span-4">
             <h2 id="visit-us" className="text-display-md font-bold">
               Visit Our Chennai Office

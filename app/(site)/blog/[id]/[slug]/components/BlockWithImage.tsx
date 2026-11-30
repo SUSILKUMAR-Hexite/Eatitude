@@ -9,7 +9,7 @@ export const BlockWithImage =({block}: {block: GroupedEditorBlock}) => {
   const url = attributes?.url ?? "/blog-featured-image.svg";
 
   return (
-    <div className="block-with-image my-6 flex flex-col md:-mx-16">
+    <div className="block-with-image my-6 flex flex-col lg:-mx-16">
       <div data-reveal="clip" className="blog-section-image aspect-[2/1] w-full overflow-hidden border border-line">
         <Image
           alt={alt}

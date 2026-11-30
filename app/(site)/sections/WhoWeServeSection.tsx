@@ -76,7 +76,7 @@ export const WhoWeServeSection = ({
 }) => {
   return (
     <Section className="py-24 md:py-32 lg:py-40">
-      <div className="container-x grid gap-y-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-12">
+      <div className="container-x grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-12">
         <BlockRenderer
           classMap={extendedClassMap}
           componentMap={extendedComponentMap}

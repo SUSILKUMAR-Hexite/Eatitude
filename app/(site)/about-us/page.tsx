@@ -69,7 +69,7 @@ export default async function AboutUs() {
         </p>
       </PageHero>
       <section className="relative w-full border-t border-line py-20 md:py-28">
-        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+        <div className="container-x grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-10">
           <SectionHeading className="lg:col-span-5">
             <MixedWords {...anotherTitleProps} />
           </SectionHeading>

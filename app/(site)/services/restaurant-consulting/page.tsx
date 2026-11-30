@@ -43,7 +43,7 @@ export default async function RestaurantConsulting() {
         </div>
       </section>
       <section className="relative w-full py-20 md:py-28">
-        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-10">
           <div className="flex flex-col gap-6 lg:col-span-5">
             <SectionHeading>
               <MixedWords

@@ -366,6 +366,21 @@ main p em,
     transition: none;
   }
 }
+/* Phones: long highlights wrap; the stroke repeats under each line instead. */
+@media (max-width: 639px) {
+  .mark[data-anim] {
+    white-space: normal;
+    padding-bottom: 0.18em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9.5C28 5.2 52 4.1 78 5.6c22 1.3 40 3.6 62 3.1 19-.4 36-3 57-5.2' fill='none' stroke='%23e96f24' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      no-repeat left bottom / 100% 0.42em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+
+    &::after {
+      display: none;
+    }
+  }
+}
 /* Static variant (form error messages): wraps, no stroke. */
 .mark.no-anim {
   white-space: normal;
