@@ -4,10 +4,8 @@ import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
 import { fetchQueryData } from "@/utils/fetchQueryData";
 import { MixedWords } from "@/components/MixedWords";
-import { SpotlightTiles } from "@/components/motion/SpotlightTiles";
 import { Stagger } from "@/components/motion/Stagger";
 import { JSX } from "react";
-import clsx from "clsx";
 
 const OUR_SERVICES_QUERY = `query indexPageData {
   acfOptionsOurServices {
@@ -24,17 +22,11 @@ const OUR_SERVICES_QUERY = `query indexPageData {
 
 type OurService = { serviceTitle: string; serviceIcon: string; serviceDescription: string };
 
-// Bento placement: one large featured tile, smaller tiles around it.
-const placement = [
-  "md:col-span-2 lg:col-span-2 lg:row-span-2",
-  "",
-  "",
-  "",
-  "",
-  "lg:col-span-2",
-  "lg:col-span-2",
-];
-
+/**
+ * The framework as an editorial index: one full-width hairline row per "M"
+ * with a large index, icon, display title and description. On hover the row
+ * gets an orange edge, the icon nudges and the title's brush stroke draws in.
+ */
 const OurServicesBody = async ({ className }: { className?: string }) => {
   const data = await fetchQueryData(OUR_SERVICES_QUERY);
 
@@ -45,47 +37,47 @@ const OurServicesBody = async ({ className }: { className?: string }) => {
   if (!ourServices) return null;
 
   return (
-    <SpotlightTiles className={className}>
-      <Stagger
-        as="ul"
-        className="grid auto-rows-[minmax(15rem,auto)] gap-3 md:grid-cols-2 lg:grid-cols-4"
-      >
+    <div className={className}>
+      <Stagger as="ul" className="svc-list border-t border-line">
         {(ourServices as OurService[]).map((ourService, index: number) => {
           const { serviceTitle, serviceIcon, serviceDescription } = ourService;
-          const featured = index === 0;
 
           const serviceTitleProps = {
             attributes : {
-              content: `<mark>&nbsp;${serviceTitle}&nbsp;</mark>`
+              // Titles are trimmed: the old &nbsp; padding only existed for the previous
+              // highlight block and made titles sit off the column line.
+              content: `<mark>${serviceTitle.trim()}</mark>`
             },
-            className: featured
-              ? "text-display-md font-semibold"
-              : "text-display-sm font-semibold",
+            className: "text-[clamp(1.75rem,1.2rem+2.2vw,3.25rem)] font-semibold leading-none tracking-[-0.03em]",
             tag: 'h3' as keyof JSX.IntrinsicElements
           }
 
           return (
-            <li key={`service-card-${index}`} className={placement[index] ?? ""}>
-              <article data-tile="" className="tile flex h-full flex-col p-6 lg:p-8">
-                <div className="flex items-start justify-between gap-4">
+            <li key={`service-card-${index}`} className="svc-row hover-row group border-b border-line">
+              <article className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-4 py-7 md:py-9 lg:grid-cols-12 lg:gap-x-10">
+                <span
+                  aria-hidden
+                  data-num={String(index + 1).padStart(2, "0")}
+                  className="hidden text-sm font-semibold tabular-nums tracking-[0.2em] text-line-strong transition-colors duration-200 before:content-[attr(data-num)] group-hover:text-brand lg:col-span-1 lg:block"
+                />
+                <div className="grid h-12 w-12 place-items-center rounded-full border border-line text-brand transition-[transform,border-color] duration-300 group-hover:-translate-y-1 group-hover:border-brand md:h-14 md:w-14 lg:col-span-1">
                   <div
-                    className={clsx("tile-icon text-brand", featured ? "h-14 w-14" : "h-10 w-10")}
+                    className="h-6 w-6 md:h-7 md:w-7"
                     dangerouslySetInnerHTML={{ __html: serviceIcon }}
                   />
-                  <span aria-hidden className="tile-index" data-num={String(index + 1).padStart(2, "0")} />
                 </div>
-                <div className="mt-auto flex flex-col gap-3 pt-12">
+                <div className="lg:col-span-4">
                   <MixedWords {...serviceTitleProps}/>
-                  <p className={clsx("font-light text-muted", featured ? "max-w-md text-base leading-7" : "text-sm leading-6")}>
-                    {serviceDescription}
-                  </p>
                 </div>
+                <p className="col-span-2 max-w-xl text-sm font-light leading-6 text-muted md:text-base md:leading-7 lg:col-span-6 lg:col-start-7">
+                  {serviceDescription}
+                </p>
               </article>
             </li>
           );
         })}
       </Stagger>
-    </SpotlightTiles>
+    </div>
   );
 };
 
