@@ -40,6 +40,11 @@ body {
   overflow-x: clip;
 }
 
+/* Keep brand colours exact; never let the UA force or tint them. */
+html {
+  forced-color-adjust: none;
+}
+
 main {
   counter-reset: sec;
 }

@@ -48,6 +48,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0c0c0c",
+  // The site is natively dark: stops phone browsers (Samsung Internet, Chrome
+  // "dark mode for web pages") from re-colouring it, which turned the orange red.
+  colorScheme: "dark",
 };
 
 const GTM_ID = "GTM-M94BPDVR";

@@ -120,6 +120,8 @@ html {
 }
 
 :root {
+  /* Natively dark site: browsers must not apply their own dark-mode recolouring. */
+  color-scheme: dark;
   --font-montserrat: "Montserrat", sans-serif;
   --font-poppins: "Poppins", sans-serif;
   --textColor: #e4e6e7;
