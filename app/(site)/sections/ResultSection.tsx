@@ -5,6 +5,17 @@ import { AttrsType, GroupedEditorBlock } from "@/utils/types";
 import { Section } from "@components";
 import { ScrollTextFill } from "@/components/motion/ScrollTextFill";
 import { splitWords } from "@/components/motion/splitWords";
+import { MixedWords } from "@/components/MixedWords";
+import { JSX } from "react";
+
+/** Heading: the framework now has 8 M's, so "7th M" reads "8th M" (no-op once updated in WordPress). */
+const EighthMTitle = ({ attributes, className, tag }: { attributes: AttrsType; className?: string; tag?: keyof JSX.IntrinsicElements }) => (
+  <MixedWords
+    attributes={{ ...attributes, content: (attributes?.content ?? "").replace(/\b7th\b/i, "8th") }}
+    className={className}
+    tag={tag}
+  />
+);
 
 /** Statement paragraph whose words fill from muted to full colour as you scroll. */
 const ScrollFillParagraph = ({ attributes, className }: { attributes: AttrsType; className?: string }) => {
@@ -38,6 +49,7 @@ const extendedClassMap = {
 const extendedComponentMap = {
   ...componentMap,
   description: ScrollFillParagraph,
+  titleCnt: EighthMTitle,
 };
 
 const extendedTagMap = {

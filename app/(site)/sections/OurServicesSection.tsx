@@ -22,6 +22,18 @@ const OUR_SERVICES_QUERY = `query indexPageData {
 
 type OurService = { serviceTitle: string; serviceIcon: string; serviceDescription: string };
 
+// The 8th M. Shown after the WordPress services until it is added in WordPress
+// (then the WordPress entry is used and this one is skipped).
+const MONEY_ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M8.5 7.5h7M8.5 10.5h7M10 7.5c2.6 0 4 1.2 4 3s-1.4 3-4 3H8.5l5.5 4"/></svg>`;
+const LEAD_TO_MONEY: OurService = {
+  serviceTitle: "Lead to Money",
+  serviceIcon: MONEY_ICON,
+  serviceDescription:
+    "Because every idea deserves to make money, our strategies help your business grow with measurable results.",
+};
+const withEighthM = (services: OurService[]) =>
+  services.some((s) => /money/i.test(s.serviceTitle)) ? services : [...services, LEAD_TO_MONEY];
+
 /**
  * The framework as a horizontal slider of large cards (scroll-snap, swipe,
  * prev/next buttons). The track bleeds off the right edge on desktop.
@@ -43,7 +55,7 @@ const OurServicesBody = async ({ className }: { className?: string }) => {
       scrollClassName="-mr-4 sm:-mr-6 lg:mr-[calc(50%-50vw)]"
       trackClassName="pr-4 sm:pr-6 lg:pr-[max(2.5rem,calc(50vw-40rem+2.5rem))]"
     >
-      {(ourServices as OurService[]).map((ourService, index: number) => {
+      {withEighthM(ourServices as OurService[]).map((ourService, index: number) => {
         const { serviceTitle, serviceIcon, serviceDescription } = ourService;
 
         const serviceTitleProps = {
