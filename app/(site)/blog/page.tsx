@@ -2,45 +2,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { webPageSchema } from "@/utils/schema";
 import { DESCRIPTION, PATH, TITLE } from "./layout";
 import { BlogCard } from "@/components/BlogCard";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getPosts } from "@/lib/cms/content";
 import { Stagger } from "@/components/motion/Stagger";
 
-const QUERY: string = `query indexPageData {
-  posts {
-    edges {
-      node {
-        id
-        slug
-        featuredImage {
-          node {
-            title
-            sourceUrl
-            id
-            altText
-          }
-        }
-        seo {
-          metaDesc
-          metaKeywords
-          title
-          readingTime
-        }
-        dateGmt
-        categories {
-          edges {
-            node {
-              id
-              name
-            }
-          }
-        }
-      }
-    }
-  }
-}`;
-
 export default async function Blogs() {
-  const data = await fetchQueryData(QUERY);
+  const data = { posts: { edges: (await getPosts()).map((node) => ({ node })) } };
 
   const blogInfos = data?.posts?.edges;
 

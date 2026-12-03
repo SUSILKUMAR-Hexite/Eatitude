@@ -1,6 +1,6 @@
 import { AchievementsSection, CareersSection, ContactUsSection, HeroSection, OurProcessSection, OurServicesSection, OurStorySection, ResultSection, TrustedBySection, WhatWeDoSection, WhoWeServeSection } from "@/(site)/sections";
 
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getPage } from "@/lib/cms/content";
 import groupByParent from "@/utils/groupByParent";
 import { SectionObjType } from "@/utils/types";
 import React from "react";
@@ -12,45 +12,6 @@ const BLOCK_NAME = "EatitudeLandingPageLandingPageBlock";
 
 export const googleFormLink =
   "https://docs.google.com/forms/d/e/1FAIpQLSf1zbLrA0TDDG-_mf11kFEQZ3fteDRZbMzQb1u-zXtd_ccv7w/viewform?usp=header";
-
-const QUERY: string = `query indexPageData {
-  nodeByUri(uri: "/") {
-    ... on Page {
-      id
-      editorBlocks {
-        clientId
-        type
-        parentClientId
-        ... on CoreParagraph {
-          anchor
-          attributes {
-            content
-            anchor
-          }
-        }
-        ... on CoreGroup {
-          anchor
-        }
-        ... on CoreHeading {
-          anchor
-          attributes {
-            content
-            level
-            anchor
-          }
-        }
-        ... on CoreImage {
-          anchor
-          attributes {
-            alt
-            url
-            title
-          }
-        }
-      }
-    }
-  }
-}`;
 
 const sectionMapper = {
   heroSection: HeroSection,
@@ -67,7 +28,7 @@ const sectionMapper = {
 }
 
 export default async function Home() {
-  const data = await fetchQueryData(QUERY);
+  const data = { nodeByUri: await getPage("/") };
 
   const blocks = groupByParent(data?.nodeByUri?.editorBlocks ?? []);
 

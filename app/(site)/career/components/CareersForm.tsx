@@ -1,6 +1,6 @@
 "use client";
 
-import { MixedWords } from "@/components";
+import { MixedWords } from "@/components/MixedWords";
 import clsx from "clsx";
 import { useCallback, useState, useEffect, JSX } from "react";
 import React from "react";

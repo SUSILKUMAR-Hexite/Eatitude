@@ -1,7 +1,10 @@
 import { Card } from "@/components";
+import { redirect } from "next/navigation";
 import AdminLogin from "./components/AdminLogin";
+import { currentUser } from "@/lib/cms/auth";
 
 export default async function Admin() {
+  if (await currentUser()) redirect("/admin/dashboard");
   return (
     <section className="flex items-center justify-center min-h-svh overflow-hidden relative section-animate">
       <div className="light-ray"></div>

@@ -5,26 +5,13 @@ import clsx from "clsx";
 import { MixedWords } from "@/components/MixedWords";
 
 export type Track = "internal" | "external";
-export type Opening = { careerTitle: string; careerDescription: string; careerIcon?: string };
+export type Opening = { careerTitle: string; careerDescription: string; careerIcon?: string; careerType?: "internal" | "external" };
 
 /** Labels sent with the application so the team can tell the two apart in the email. */
 export const TRACK_LABEL: Record<Track, string> = {
   internal: "Internal – Eatitude",
   external: "External – Restaurant",
 };
-
-/**
- * Roles in Eatitude's own team. Restaurant (external) roles come from
- * WordPress (Careers options); edit this list to change the internal ones.
- */
-export const INTERNAL_OPENINGS: Opening[] = [
-  { careerTitle: "F&B Business Consultant", careerDescription: "Shape restaurant concepts from feasibility to launch." },
-  { careerTitle: "Operations Consultant", careerDescription: "Build the systems and SOPs that keep kitchens profitable." },
-  { careerTitle: "Culinary R&D Chef", careerDescription: "Develop menus and recipes for brands across India." },
-  { careerTitle: "Business Development Executive", careerDescription: "Bring new restaurant partners to Eatitude." },
-  { careerTitle: "Digital Marketing Executive", careerDescription: "Grow food brands online, from launch campaigns to reviews." },
-  { careerTitle: "HR & Recruitment Executive", careerDescription: "Find and place the right talent for our restaurant partners." },
-];
 
 const PATHS: Record<Track, { tag: string; title: string; text: string }> = {
   internal: {
@@ -121,16 +108,21 @@ const DotIcon = () => (
 );
 
 /** Openings for the selected job type; clicking a role pre-fills the form below. */
-export const CareerOpenings = ({ external }: { external: Opening[] }) => {
+export const CareerOpenings = ({ internal, external }: { internal: Opening[]; external: Opening[] }) => {
   const ctx = useCareerTrack();
   if (!ctx) return null;
   const { track, choose } = ctx;
-  const list = track === "internal" ? INTERNAL_OPENINGS : external;
+  const list = track === "internal" ? internal : external;
 
   return (
     <div id="career-openings" role="tabpanel" className="flex flex-col gap-6">
       <p className="text-sm font-light leading-6 text-muted sm:hidden">{PATHS[track].text}</p>
-      <ul key={track} className="grid w-full grid-cols-1 border-t border-line lg:grid-cols-2 lg:gap-x-12 lg:border-t-0">
+      {list.length === 0 && (
+        <p className="border-y border-line py-10 text-lead font-light text-muted">
+          No openings right now. You can still apply below and we will contact you when a role opens.
+        </p>
+      )}
+      <ul hidden={list.length === 0} key={track} className="grid w-full grid-cols-1 border-t border-line lg:grid-cols-2 lg:gap-x-12 lg:border-t-0">
 
         {list.map((job, i) => (
           <li key={`${track}-${i}`} className="hover-row w-full border-b border-line lg:[&:nth-child(-n+2)]:border-t">

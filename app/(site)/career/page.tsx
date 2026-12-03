@@ -3,61 +3,10 @@ import { PageHero, titleXL } from "@/components/service";
 import { JSX } from "react";
 import { CareersForm } from "./components/CareersForm";
 import { CareerOpenings, CareerTrackProvider, TrackSwitch, type Opening } from "./components/CareerTrack";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getOptions, getPage } from "@/lib/cms/content";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import groupByParent from "@/utils/groupByParent";
-
-const OPENINGS_QUERY = `query careerOpenings {
-  acfOptionsCareers { careers { career { careerTitle careerDescription careerIcon } } }
-}`;
-
-const QUERY: string = `query indexPageData {
-  nodeByUri(uri: "/career") {
-    ... on Page {
-      id
-      editorBlocks {
-        clientId
-        type
-        parentClientId
-        ... on CoreParagraph {
-          anchor
-          attributes {
-            content
-            anchor
-          }
-        }
-        ... on CoreGroup {
-          anchor
-        }
-        ... on CoreHeading {
-          anchor
-          attributes {
-            content
-            level
-            anchor
-          }
-        }
-        ... on CoreImage {
-          anchor
-          attributes {
-            alt
-            url
-            title
-          }
-        }
-        ... on ContactForm7ContactFormSelector {
-          apiVersion
-          attributes {
-            id
-            hash
-          }
-          clientId
-        }
-      }
-    }
-  }
-}`;
 
 const extendedTagMap = {
   ...tagMap,
@@ -79,8 +28,10 @@ const headingClass = "text-display-md font-bold";
 const primaryTextClass = "text-lead font-light text-muted";
 
 export default async function Career() {
-  const [data, openings] = await Promise.all([fetchQueryData(QUERY), fetchQueryData(OPENINGS_QUERY)]);
-  const external: Opening[] = openings?.acfOptionsCareers?.careers?.career ?? [];
+  const [data, openings] = await Promise.all([getPage("/career").then((nodeByUri) => ({ nodeByUri })), getOptions("careers")]);
+  const roles: Opening[] = openings?.acfOptionsCareers?.careers?.career ?? [];
+  const internal = roles.filter((r) => r.careerType === "internal");
+  const external = roles.filter((r) => r.careerType !== "internal");
 
   const blocks = groupByParent(data?.nodeByUri?.editorBlocks ?? []);
 
@@ -117,7 +68,7 @@ export default async function Career() {
             </p>
           </SectionHeading>
           <TrackSwitch />
-          <CareerOpenings external={external} />
+          <CareerOpenings internal={internal} external={external} />
         </div>
       </section>
       <section id="apply" className="relative w-full scroll-mt-24 border-t border-line py-20 md:py-28">

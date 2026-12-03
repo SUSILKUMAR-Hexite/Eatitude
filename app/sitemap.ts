@@ -1,17 +1,6 @@
 import type { MetadataRoute } from "next";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getPosts } from "@/lib/cms/content";
 import { SERVICES, SITE_URL } from "@/utils/site";
-
-const getAllBlogsQuery = `query sitemapPosts {
-  posts(first: 100, where: { status: PUBLISH }) {
-    nodes {
-      databaseId
-      slug
-      dateGmt
-      modifiedGmt
-    }
-  }
-}`;
 
 // Date the static pages' content last changed. Update it whenever page copy is edited.
 const PAGES_UPDATED = new Date("2026-11-16");
@@ -21,7 +10,7 @@ type Route = { url: string; priority: number; lastModified?: Date };
 const gmtToDate = (gmt?: string) => (gmt ? new Date(gmt + "Z") : undefined);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const data = await fetchQueryData(getAllBlogsQuery);
+  const data = { posts: { nodes: await getPosts() } };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
   const posts: any[] = data?.posts?.nodes ?? [];
 

@@ -4,12 +4,16 @@ export const dynamic = "force-dynamic";
 import fs from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
+import { apiUser } from "@/lib/cms/auth";
 import { getBrowser } from "lib/browser";
 
 const templatePath = path.join(process.cwd(), "templates/topSheet.html");
 const templateHTML = fs.readFileSync(templatePath, "utf-8");
 
 export async function POST(req: Request) {
+  const user = await apiUser();
+  if (user instanceof Response) return user;
+
   try {
     const data = await req.formData();
 

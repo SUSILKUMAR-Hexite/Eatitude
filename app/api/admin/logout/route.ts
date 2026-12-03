@@ -1,9 +1,6 @@
-import { cookies } from "next/headers"
+import { logout } from "@/lib/cms/auth";
 
 export async function POST() {
-    const existingCookie = await cookies();
-
-    existingCookie.delete("admin_token")
-
-  return Response.json({ success: true })
+  await logout();
+  return Response.json({ success: true });
 }

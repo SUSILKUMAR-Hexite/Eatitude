@@ -50,3 +50,8 @@ Thumbs.db
 
 # TypeScript incremental build info
 tsconfig.tsbuildinfo
+
+# WordPress backups (data + media; keep a copy somewhere safe)
+/backups/
+# Local uploads when S3 is not configured
+/.data/

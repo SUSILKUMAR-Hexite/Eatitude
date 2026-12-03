@@ -1,23 +1,11 @@
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getOptions } from "@/lib/cms/content";
 import { GroupedEditorBlock } from "@/utils/types";
 import { Section, MixedWords } from "@components";
 import { StackCards } from "@/components/motion/StackCards";
 import { JSX } from "react";
 import clsx from "clsx";
-
-const OUR_PROCESS_QUERY = `query indexPageData {
- acfOptionsOurProcess {
-    ourProcess {
-      ourProcess {
-        ourProcessDescription
-        ourProcessIcon
-        ourProcessTitle
-      }
-    }
-  }
-}`;
 
 type ProcessStep = { title: string; description: string; icon: string };
 
@@ -77,7 +65,7 @@ export const ProcessCards = ({ infos, className }: { infos: ProcessStep[]; class
 );
 
 const OurProcessBody = async ({ className }: { className?: string }) => {
-  const data = await fetchQueryData(OUR_PROCESS_QUERY);
+  const data = await getOptions("ourProcess");
 
   if (!data) return null;
 

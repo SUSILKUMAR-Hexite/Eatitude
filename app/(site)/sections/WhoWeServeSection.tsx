@@ -1,7 +1,7 @@
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { MixedWords } from "@/components";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getOptions } from "@/lib/cms/content";
 import { GroupedEditorBlock } from "@/utils/types";
 import { Section } from "@components";
 import clsx from "clsx";
@@ -12,19 +12,8 @@ const partnerWithSVG = `<svg width="100%" height="100%" viewBox="0 0 74 74" fill
 </svg>
 `;
 
-const WHO_WE_SERVE_QUERY = `query indexPageData {
-   acfOptionsWhoWeServe {
-    whoWeServe {
-      whoWeServe {
-        fieldGroupName
-        weServeFor
-      }
-    }
-  }
-}`;
-
 const WhoWeServeBody = async ({ className }: { className?: string }) => {
-  const data = await fetchQueryData(WHO_WE_SERVE_QUERY);
+  const data = await getOptions("whoWeServe");
 
   if (!data) return null;
 

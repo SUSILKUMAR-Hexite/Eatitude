@@ -140,7 +140,7 @@ export const blogPostingSchema = ({
   description,
   url: absoluteUrl(path),
   mainEntityOfPage: absoluteUrl(path),
-  image: image ? [image] : [absoluteUrl("/og-image.png")],
+  image: image ? [/^https?:/.test(image) ? image : absoluteUrl(image)] : [absoluteUrl("/og-image.png")],
   datePublished,
   dateModified: dateModified ?? datePublished,
   author: founderSchema(),

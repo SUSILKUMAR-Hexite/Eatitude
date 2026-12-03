@@ -1,5 +1,5 @@
 import { MixedWords } from "@/components";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getPost as getCmsPost } from "@/lib/cms/content";
 import groupByParent from "@/utils/groupByParent";
 import { JSX } from "react";
 import { FeaturedImage } from "./components/FeaturedImage";
@@ -17,7 +17,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 const getPost = async (id: string) => {
   if (!/^\d+$/.test(id)) return null;
   try {
-    const data = await fetchQueryData(QUERY, { id: Number(id) });
+    const data = { post: await getCmsPost(Number(id)) };
     return data?.post ?? null;
   } catch (error) {
     console.log(error);
@@ -64,74 +64,6 @@ export async function generateMetadata(props: {
     },
   };
 }
-
-const QUERY: string = `query getPostData($id: ID!) {
-  post(id: $id, idType: DATABASE_ID) {
-    id
-    title
-    dateGmt
-    modifiedGmt
-    slug
-    featuredImage {
-        node {
-          title
-          sourceUrl
-          id
-          altText
-        }
-      }
-    seo {
-      readingTime
-      title
-      metaDesc
-    }
-    categories {
-      edges {
-        node {
-          id
-          name
-        }
-      }
-    }
-    editorBlocks {
-      clientId
-      type
-      parentClientId
-      ... on CoreQuote {
-        anchor
-        attributes {
-          anchor
-        }
-      }
-      ... on CoreParagraph {
-        anchor
-        attributes {
-          content
-          anchor
-        }
-      }
-      ... on CoreGroup {
-        anchor
-      }
-      ... on CoreHeading {
-        anchor
-        attributes {
-          content
-          level
-          anchor
-        }
-      }
-      ... on CoreImage {
-        anchor
-        attributes {
-          alt
-          url
-          title
-        }
-      }
-    }
-  }
-}`;
 
 export default async function Blog({
   params,

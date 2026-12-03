@@ -1,56 +1,9 @@
 import { SITE } from "@/utils/site";
 import { ContactForm } from "@/components/ContactForm";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getPage } from "@/lib/cms/content";
 import groupByParent from "@/utils/groupByParent";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
 import { BlockRenderer } from "@/utils/BlockRenderer";
-
-const QUERY: string = `query indexPageData {
-  nodeByUri(uri: "/contact") {
-    ... on Page {
-      id
-      editorBlocks {
-        clientId
-        type
-        parentClientId
-        ... on CoreParagraph {
-          anchor
-          attributes {
-            content
-            anchor
-          }
-        }
-        ... on CoreGroup {
-          anchor
-        }
-        ... on CoreHeading {
-          anchor
-          attributes {
-            content
-            level
-            anchor
-          }
-        }
-        ... on CoreImage {
-          anchor
-          attributes {
-            alt
-            url
-            title
-          }
-        }
-        ... on ContactForm7ContactFormSelector {
-          apiVersion
-          attributes {
-            id
-            hash
-          }
-          clientId
-        }
-      }
-    }
-  }
-}`;
 
 const extendedTagMap = {
   ...tagMap,
@@ -75,7 +28,7 @@ const extendedComponentMap = {
 };
 
 export default async function Contact() {
-  const data = await fetchQueryData(QUERY);
+  const data = { nodeByUri: await getPage("/contact") };
 
   const blocks = groupByParent(data?.nodeByUri?.editorBlocks ?? []);
 

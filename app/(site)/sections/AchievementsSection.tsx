@@ -2,23 +2,10 @@ import { Section } from "@components";
 import { GroupedEditorBlock } from "@/utils/types";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getOptions } from "@/lib/cms/content";
 import { Odometer } from "@/components/motion/Odometer";
 import { Stagger } from "@/components/motion/Stagger";
 import clsx from "clsx";
-
-const ACHIEVEMENTS_QUERY = `query indexPageData {
-  acfOptionsAchievements {
-    achievements {
-      achievement {
-        achievementStats
-        achievementTitle
-        achievementIcon
-        fieldGroupName
-      }
-    }
-  }
-}`;
 
 type Achievement = { achievementTitle: string; achievementStats: number | string; achievementIcon: string };
 
@@ -27,7 +14,7 @@ type Achievement = { achievementTitle: string; achievementStats: number | string
  * the rest sit in a balanced 2-column grid. Each number rolls like an odometer.
  */
 export const AchievementsBody = async ({ className }: { className?: string } = {}) => {
-  const data = await fetchQueryData(ACHIEVEMENTS_QUERY);
+  const data = await getOptions("achievements");
 
   if(!data) return null;
 

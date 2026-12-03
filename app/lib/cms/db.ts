@@ -1,0 +1,130 @@
+import "server-only";
+import { Pool, type PoolClient, type QueryResultRow } from "pg";
+
+/**
+ * PostgreSQL connection (DATABASE_URL). One pool per server process; the
+ * schema is created on first use, so a fresh database needs no manual setup.
+ */
+const globalForDb = globalThis as unknown as { cmsPool?: Pool; cmsReady?: Promise<void> };
+
+const sslFor = (url: string) =>
+  /localhost|127\.0\.0\.1/.test(url) || /sslmode=disable/.test(url) ? undefined : { rejectUnauthorized: false };
+
+export const pool = (): Pool => {
+  if (!globalForDb.cmsPool) {
+    const url = process.env.DATABASE_URL;
+    if (!url) throw new Error("DATABASE_URL is not set");
+    globalForDb.cmsPool = new Pool({ connectionString: url, ssl: sslFor(url), max: 5 });
+  }
+  return globalForDb.cmsPool;
+};
+
+export const SCHEMA = `
+create table if not exists cms_content (
+  key text primary key,
+  data jsonb not null,
+  updated_at timestamptz not null default now(),
+  updated_by int
+);
+create table if not exists cms_categories (
+  id serial primary key,
+  name text not null,
+  slug text not null unique,
+  description text not null default ''
+);
+create table if not exists cms_posts (
+  id serial primary key,
+  slug text not null,
+  title text not null,
+  status text not null default 'draft',
+  date_gmt timestamptz,
+  modified_gmt timestamptz,
+  excerpt text not null default '',
+  featured_image jsonb,
+  seo jsonb not null default '{}',
+  category_ids int[] not null default '{}',
+  blocks jsonb not null default '[]',
+  created_at timestamptz not null default now()
+);
+create table if not exists cms_media (
+  id serial primary key,
+  key text not null unique,
+  url text not null,
+  alt text not null default '',
+  title text not null default '',
+  mime text,
+  size int,
+  created_at timestamptz not null default now()
+);
+create table if not exists cms_leads (
+  id serial primary key,
+  type text not null,
+  data jsonb not null,
+  files jsonb not null default '[]',
+  status text not null default 'new',
+  notes text not null default '',
+  email_sent boolean not null default false,
+  email_error text,
+  created_at timestamptz not null default now()
+);
+create index if not exists cms_leads_created on cms_leads (created_at desc);
+create table if not exists cms_users (
+  id serial primary key,
+  email text not null unique,
+  name text not null default '',
+  password_hash text not null,
+  role text not null default 'editor',
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  last_login timestamptz
+);
+create table if not exists cms_sessions (
+  token_hash text primary key,
+  user_id int not null references cms_users(id) on delete cascade,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+create table if not exists cms_settings (
+  key text primary key,
+  value jsonb not null
+);
+`;
+
+export const ready = (): Promise<void> => {
+  if (!globalForDb.cmsReady) {
+    globalForDb.cmsReady = pool()
+      .query(SCHEMA)
+      .then(() => undefined)
+      .catch((e) => {
+        globalForDb.cmsReady = undefined;
+        throw e;
+      });
+  }
+  return globalForDb.cmsReady;
+};
+
+export async function query<T extends QueryResultRow = QueryResultRow>(text: string, params: unknown[] = []): Promise<T[]> {
+  await ready();
+  const res = await pool().query<T>(text, params);
+  return res.rows;
+}
+
+export async function one<T extends QueryResultRow = QueryResultRow>(text: string, params: unknown[] = []): Promise<T | null> {
+  return (await query<T>(text, params))[0] ?? null;
+}
+
+export async function tx<T>(fn: (c: PoolClient) => Promise<T>): Promise<T> {
+  await ready();
+  const c = await pool().connect();
+  try {
+    await c.query("begin");
+    const out = await fn(c);
+    await c.query("commit");
+    return out;
+  } catch (e) {
+    await c.query("rollback");
+    throw e;
+  } finally {
+    c.release();
+  }
+}

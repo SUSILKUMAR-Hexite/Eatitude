@@ -2,16 +2,18 @@ import Link from "next/link";
 import Image from "next/image";
 import LogoutButton from "../components/LogOutBtn";
 import { Metadata } from "next";
+import { requireUser } from "@/lib/cms/auth";
 
 export const metadata: Metadata = {
   title: "Eatitude Tools",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await requireUser();
   return (
     <>
       <header
@@ -34,7 +36,10 @@ export default function RootLayout({
               />
             </Link>
           </div>
-          <LogoutButton />
+          <div className="flex items-center gap-3">
+            <Link href="/admin/dashboard" className="text-sm font-semibold text-[#e4e6e7] opacity-80 hover:opacity-100">← Admin panel</Link>
+            <LogoutButton />
+          </div>
         </nav>
       </header>
       <main className="flex flex-1 flex-col justify-center items-center overflow-hidden min-w-[300px]">

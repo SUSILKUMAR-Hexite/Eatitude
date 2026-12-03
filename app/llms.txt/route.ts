@@ -1,4 +1,4 @@
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getPosts } from "@/lib/cms/content";
 import { SERVICES, SITE, absoluteUrl } from "@/utils/site";
 
 // Plain-text summary for AI engines (https://llmstxt.org), built from the same
@@ -6,17 +6,11 @@ import { SERVICES, SITE, absoluteUrl } from "@/utils/site";
 
 export const revalidate = 3600;
 
-const POSTS_QUERY = `query llmsPosts {
-  posts(first: 50, where: { status: PUBLISH }) {
-    nodes { databaseId slug title seo { metaDesc } }
-  }
-}`;
-
 export async function GET() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
   let posts: any[] = [];
   try {
-    const data = await fetchQueryData(POSTS_QUERY);
+    const data = { posts: { nodes: (await getPosts()).slice(0, 50) } };
     posts = data?.posts?.nodes ?? [];
   } catch {
     posts = [];

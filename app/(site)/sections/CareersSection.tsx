@@ -1,6 +1,6 @@
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getOptions } from "@/lib/cms/content";
 import { GroupedEditorBlock } from "@/utils/types";
 import { Section, MixedWords } from "@components";
 import { Stagger } from "@/components/motion/Stagger";
@@ -13,19 +13,7 @@ const careersCoverSVG = `<svg width="100%" height="100%" viewBox="0 0 80 80" fil
 <path d="M28.6143 53.8453L28.5966 58.4783H30.0887L32.0673 55.1807C30.9018 54.7742 29.7501 54.3288 28.6143 53.8453ZM21.0816 51.988C20.9862 52.4281 21.0543 52.8996 21.1974 53.3221C21.3568 53.7417 21.6076 54.1015 21.8801 54.419C22.1758 54.731 22.4606 54.9586 22.6732 55.1957C22.9116 55.4314 23.097 55.6931 23.225 55.9479C23.3395 56.2041 23.3804 56.4643 23.2537 56.7532C23.1392 57.0475 22.8817 57.3214 22.5819 57.5681C22.9996 57.5335 23.391 57.3497 23.6843 57.0503C24.0058 56.73 24.1367 56.17 24.0208 55.7135C23.8287 54.8005 23.101 54.1805 22.6704 53.7118C22.218 53.228 21.9237 52.6843 21.9046 52.0752C21.8896 51.4634 22.1635 50.7807 22.5819 50.1321C21.876 50.4469 21.2601 51.1009 21.0816 51.988ZM25.0319 54.5035C24.9665 54.7992 25.0142 55.1167 25.1096 55.4015C25.2186 55.6849 25.3876 55.9302 25.5715 56.1427C25.7718 56.3567 25.964 56.512 26.1084 56.6701C26.2706 56.8295 26.3946 57.008 26.4818 57.1811C26.5249 57.2642 26.549 57.3559 26.5523 57.4494C26.5556 57.543 26.538 57.6361 26.5009 57.7221C26.4246 57.921 26.2501 58.1077 26.0471 58.2739C26.3294 58.2489 26.5936 58.1243 26.7925 57.9224C26.9008 57.8012 26.9781 57.6556 27.0177 57.498C27.0573 57.3404 27.0581 57.1755 27.02 57.0176C26.8906 56.4003 26.3973 55.9792 26.1071 55.6631C25.7991 55.3361 25.6002 54.9681 25.5892 54.5566C25.5783 54.1396 25.7623 53.6763 26.0485 53.2376C25.7908 53.3528 25.5642 53.5277 25.3874 53.7478C25.2107 53.968 25.0888 54.227 25.0319 54.5035Z" fill="currentColor"/>
 </svg>`;
 
-const CAREERS_QUERY = `query indexPageData {
-   acfOptionsCareers {
-    careers {
-      career {
-        careerDescription
-        careerIcon
-        careerTitle
-      }
-    }
-  }
-}`;
-
-type Career = { careerTitle: string; careerDescription: string; careerIcon: string };
+type Career = { careerTitle: string; careerDescription: string; careerIcon: string; careerType?: string };
 
 const CareerBadge = ({ className }: { className?: string }) => {
   return (
@@ -52,11 +40,12 @@ const ArrowIcon = () => (
 
 /** Open roles as a vertical list with hairline separators and a hover arrow. */
 export const CareerCards = async ({ className }: { className?: string } = {}) => {
-  const data = await fetchQueryData(CAREERS_QUERY);
+  const data = await getOptions("careers");
 
   if (!data) return null;
 
-  const { career: careers } = data?.acfOptionsCareers?.careers;
+  // The home page lists restaurant (external) roles; Eatitude roles are on /career.
+  const careers = (data?.acfOptionsCareers?.careers?.career as Career[] | undefined)?.filter((c) => c.careerType !== "internal");
 
   if (!careers) return null;
 

@@ -2,23 +2,10 @@ import { Section } from "@components";
 import { GroupedEditorBlock } from "@/utils/types";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getOptions } from "@/lib/cms/content";
 import { MixedWords } from "@/components/MixedWords";
 import { SnapSlider } from "@/components/motion/SnapSlider";
 import { JSX } from "react";
-
-const OUR_SERVICES_QUERY = `query indexPageData {
-  acfOptionsOurServices {
-    ourServices {
-      ourService {
-        fieldGroupName
-        serviceDescription
-        serviceIcon
-        serviceTitle
-      }
-    }
-  }
-}`;
 
 type OurService = { serviceTitle: string; serviceIcon: string; serviceDescription: string };
 
@@ -39,7 +26,7 @@ const withEighthM = (services: OurService[]) =>
  * prev/next buttons). The track bleeds off the right edge on desktop.
  */
 const OurServicesBody = async ({ className }: { className?: string }) => {
-  const data = await fetchQueryData(OUR_SERVICES_QUERY);
+  const data = await getOptions("ourServices");
 
   if (!data) return null;
 

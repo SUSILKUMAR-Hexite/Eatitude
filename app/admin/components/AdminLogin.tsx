@@ -1,5 +1,5 @@
 "use client";
-import { MixedWords } from "@/components";
+import { MixedWords } from "@/components/MixedWords";
 import { JSX, useState } from "react";
 
 export default function AdminLogin() {
@@ -31,12 +31,10 @@ export default function AdminLogin() {
 
     const data = await response.json();
 
-    console.log(data);
-
     if (data.success) {
-      window.location.href = "/admin/tools";
+      window.location.href = "/admin/dashboard";
     } else {
-      handleError("Invalid Username or Password");
+      handleError(data.error || "Invalid email or password");
       setLoading(false);
     }
   };
@@ -59,10 +57,11 @@ export default function AdminLogin() {
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <label htmlFor="admin-username" className="mb-1 inline-block">
-            Username
+            Email
           </label>
           <input
-            type="text"
+            type="email"
+            autoComplete="username"
             required={true}
             id="admin-username"
             onChange={(e) => {
@@ -77,6 +76,7 @@ export default function AdminLogin() {
           </label>
           <input
             type="password"
+            autoComplete="current-password"
             required={true}
             id="admin-password"
             onChange={(e) => {

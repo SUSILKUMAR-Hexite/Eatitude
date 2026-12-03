@@ -1,22 +1,11 @@
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getOptions } from "@/lib/cms/content";
 import { CTA } from "@components";
 import { PillCloud } from "./WhoWeServe";
 import { FramedPanel } from "./FramedPanel";
 
-const WHO_WE_SERVE_QUERY = `query indexPageData {
-   acfOptionsWhoWeServe {
-    whoWeServe {
-      whoWeServe {
-        fieldGroupName
-        weServeFor
-      }
-    }
-  }
-}`;
-
 /** Closing CTA panel used on inner pages (same system as the home Contact Us panel). */
 export const OutroSection = async () => {
-  const data = await fetchQueryData(WHO_WE_SERVE_QUERY);
+  const data = await getOptions("whoWeServe");
 
   if (!data) return null;
 

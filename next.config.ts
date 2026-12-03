@@ -4,6 +4,15 @@ const imagePathEnv = process.env.WP_IMAGES_URL || "";
 
 const isLocal = process.env.NODE_ENV === "development";
 
+// Host that serves CMS images (S3 bucket or its CDN), so next/image may optimise them.
+const mediaHost = (() => {
+  try {
+    if (process.env.S3_PUBLIC_URL) return new URL(process.env.S3_PUBLIC_URL).hostname;
+    if (process.env.S3_BUCKET) return `${process.env.S3_BUCKET}.s3.${process.env.S3_REGION || "ap-south-1"}.amazonaws.com`;
+  } catch {}
+  return null;
+})();
+
 // Sent as Last-Modified on pages (content-freshness signal): build/deploy time.
 const DEPLOYED_AT = new Date().toUTCString();
 
@@ -37,6 +46,7 @@ const nextConfig: NextConfig = {
         hostname: "wp-headless-cms.eatitude.com",
         pathname: "/**",
       },
+      ...(mediaHost ? [{ protocol: "https" as const, hostname: mediaHost, pathname: "/**" }] : []),
     ],
   },
 

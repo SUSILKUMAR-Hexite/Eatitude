@@ -1,34 +1,17 @@
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getOptions } from "@/lib/cms/content";
 import { GroupedEditorBlock } from "@/utils/types";
 import { Section } from "@components";
 import { Stagger } from "@/components/motion/Stagger";
 import Image from "next/image";
 import clsx from "clsx";
 
-const TRUSTED_BY_QUERY = `query indexPageData {
-   acfOptionsTrustedBy {
-    trustedBy {
-      trustedBy {
-        fieldGroupName
-        trustedByLink
-        trustedByTitle
-        trustedByLogo {
-          altText
-          title
-          link
-        }
-      }
-    }
-  }
-}`;
-
 type Client = { trustedByTitle: string; trustedByLink: string | null; trustedByLogo: { title: string; link: string } };
 
 /** Logo wall: grayscale logos in a hairline grid, coloured on hover, staggered in. */
 const TrustedByBody = async ({ className }: { className?: string }) => {
-  const data = await fetchQueryData(TRUSTED_BY_QUERY);
+  const data = await getOptions("trustedBy");
 
   if (!data) return null;
 

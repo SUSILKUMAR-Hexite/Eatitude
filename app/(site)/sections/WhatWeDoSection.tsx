@@ -1,23 +1,12 @@
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import { classMap, componentMap } from "@/pageUtils";
-import { fetchQueryData } from "@/utils/fetchQueryData";
+import { getOptions } from "@/lib/cms/content";
 import { GroupedEditorBlock } from "@/utils/types";
 import { Section } from "@components";
 import { JSX } from "react";
 import { MixedWords } from "@/components/MixedWords";
 import { StickySteps } from "@/components/motion/StickySteps";
 import clsx from "clsx";
-
-const WHAT_WE_DO_QUERY = `query indexPageData {
- acfOptionsWhatWeDo {
-    whatWeDo {
-      whatWeDo {
-        whatWeDoDescription
-        whatWeDoTitle
-      }
-    }
-  }
-}`;
 
 type WhatWeDo = { whatWeDoTitle: string; whatWeDoDescription: string };
 
@@ -26,7 +15,7 @@ type WhatWeDo = { whatWeDoTitle: string; whatWeDoDescription: string };
  * and title (desktop); the items scroll on the right. Stacked on mobile.
  */
 export const WhatWeDoBody = async ({ className }: { className?: string } = {}) => {
-  const data = await fetchQueryData(WHAT_WE_DO_QUERY);
+  const data = await getOptions("whatWeDo");
 
   if (!data) return null;
 

@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server"
 
 export function proxy(req: NextRequest) {
 
-  const token = req.cookies.get("admin_token")?.value;
+  const token = req.cookies.get("eat_admin")?.value;
   const path = req.nextUrl.pathname
 
   const isLoginPage = path === "/admin"
@@ -12,9 +12,6 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(new URL("/admin", req.url))
   }
 
-  if (token && isLoginPage) {
-    return NextResponse.redirect(new URL("/admin/tools", req.url))
-  }
 
   const res = NextResponse.next()
 
