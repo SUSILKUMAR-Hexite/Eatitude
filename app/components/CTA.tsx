@@ -4,8 +4,8 @@ import { MagneticButton } from "./motion/MagneticButton";
 
 /**
  * Parses the WordPress CTA markup `<a href="…"><span>Label</span></a>` and
- * renders it as the site button. href/target behaviour is unchanged
- * (always opens in a new tab, as before). Add `cta-outline` to className for
+ * renders it as the site button. Internal links open in the same tab,
+ * external links in a new one. Add `cta-outline` to className for
  * the secondary variant.
  */
 export const CTA = ({
@@ -23,13 +23,14 @@ export const CTA = ({
       const node = domNode as Element;
 
       if (node.name === "a") {
-        const href = node.attribs?.href || "#";
+        // eatitude.com links become site-relative ("/contact") so they stay on this site and tab.
+        const href = (node.attribs?.href || "#").replace(/^https?:\/\/(www\.)?eatitude\.com(?=\/|$)/i, "") || "/";
+        const external = /^https?:\/\//i.test(href);
 
         return (
           <MagneticButton
             href={href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={clsx("cta", className)}
           >
             {domToReact(node.children as DOMNode[], options)}
