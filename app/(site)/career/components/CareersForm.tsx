@@ -9,6 +9,7 @@ import TurnStile from "@components/TurnStile";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { isValidPhoneNumber } from "react-phone-number-input";
+import { TRACK_LABEL, TrackSwitch, useCareerTrack } from "./CareerTrack";
 
 const FILE_RULES = {
   "client-recent-photo": {
@@ -580,6 +581,7 @@ export const CareersForm = ({ block }: { block: CareersFormBlock }) => {
   const { id, hash } = block?.innerBlocks[0]?.attributes ?? {};
 
   const router = useRouter();
+  const trackCtx = useCareerTrack();
 
   const [formValues, setFormValues] = useState<Record<string, FieldValue>>({
     "client-work": "Yes",
@@ -601,6 +603,11 @@ export const CareersForm = ({ block }: { block: CareersFormBlock }) => {
     setCategoryErrors({});
     setFormValues((prev) => ({ ...prev, [name]: value }));
   }, []);
+
+  // A role picked from the openings list pre-fills "Post Applied For".
+  useEffect(() => {
+    if (trackCtx?.post) setFormValues((p) => ({ ...p, "client-applied-for": trackCtx.post }));
+  }, [trackCtx?.post, trackCtx?.track]);
 
   useEffect(() => {
     const dob = formValues["client-dob"];
@@ -664,7 +671,10 @@ export const CareersForm = ({ block }: { block: CareersFormBlock }) => {
     setLoading(true);
 
     const formData = new FormData();
+    const track = trackCtx?.track ?? "internal";
     Object.entries(formValues).forEach(([k, v]) => {
+      // The job type travels inside "Post Applied For" so it appears in the existing email template.
+      if (k === "client-applied-for") v = `[${TRACK_LABEL[track]}] ${String(v ?? "")}`;
       if (Array.isArray(v)) v.forEach((x) => formData.append(k, x));
       else formData.append(k, v instanceof Blob ? v : String(v));
     });
@@ -743,6 +753,10 @@ export const CareersForm = ({ block }: { block: CareersFormBlock }) => {
     <>
       <form className="career-form w-full" onSubmit={handleSubmit}>
         <div className="flex flex-col gap-2 border border-line bg-surface/40 p-6 sm:p-8 md:p-12">
+          <fieldset className="mb-12 border-b border-line pb-10">
+            <legend className="mb-5 text-display-sm font-semibold">I&apos;m applying for</legend>
+            <TrackSwitch compact />
+          </fieldset>
           <div className="career-fields flex flex-col gap-16">
             {fields.map((fieldObj, index: number) => {
               return (

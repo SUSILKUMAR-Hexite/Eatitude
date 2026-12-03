@@ -1,12 +1,16 @@
 import { MixedWords, OutroSection, SectionHeading } from "@/components";
 import { PageHero, titleXL } from "@/components/service";
-import { CareerCards } from "@/(site)/sections";
 import { JSX } from "react";
 import { CareersForm } from "./components/CareersForm";
+import { CareerOpenings, CareerTrackProvider, TrackSwitch, type Opening } from "./components/CareerTrack";
 import { fetchQueryData } from "@/utils/fetchQueryData";
 import { classMap, componentMap, tagMap } from "@/pageUtils";
 import { BlockRenderer } from "@/utils/BlockRenderer";
 import groupByParent from "@/utils/groupByParent";
+
+const OPENINGS_QUERY = `query careerOpenings {
+  acfOptionsCareers { careers { career { careerTitle careerDescription careerIcon } } }
+}`;
 
 const QUERY: string = `query indexPageData {
   nodeByUri(uri: "/career") {
@@ -75,7 +79,8 @@ const headingClass = "text-display-md font-bold";
 const primaryTextClass = "text-lead font-light text-muted";
 
 export default async function Career() {
-  const data = await fetchQueryData(QUERY);
+  const [data, openings] = await Promise.all([fetchQueryData(QUERY), fetchQueryData(OPENINGS_QUERY)]);
+  const external: Opening[] = openings?.acfOptionsCareers?.careers?.career ?? [];
 
   const blocks = groupByParent(data?.nodeByUri?.editorBlocks ?? []);
 
@@ -92,13 +97,14 @@ export default async function Career() {
   };
 
   return (
+    <CareerTrackProvider>
     <main className="flex min-w-[300px] flex-1 flex-col">
       <PageHero>
         <MixedWords {...titleProps} />
       </PageHero>
       <section className="relative w-full border-t border-line py-20 md:py-28">
-        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-10">
-          <SectionHeading className="lg:col-span-5 lg:self-start lg:sticky lg:top-32">
+        <div className="container-x flex flex-col gap-12 lg:gap-16">
+          <SectionHeading className="max-w-3xl">
             <h2>
               <strong data-text="Our Job Openings" className={`${headingClass}`}>
                 Our Job Openings
@@ -110,13 +116,11 @@ export default async function Career() {
               career in the dynamic food and beverage industry.
             </p>
           </SectionHeading>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <CareerCards />
-            {/* <CTA {...CTAProps} /> */}
-          </div>
+          <TrackSwitch />
+          <CareerOpenings external={external} />
         </div>
       </section>
-      <section className="relative w-full border-t border-line py-20 md:py-28">
+      <section id="apply" className="relative w-full scroll-mt-24 border-t border-line py-20 md:py-28">
         <div className="container-x flex flex-col gap-12">
           <BlockRenderer
             classMap={extendedClassMap}
@@ -128,5 +132,6 @@ export default async function Career() {
       </section>
       <OutroSection />
     </main>
+    </CareerTrackProvider>
   );
 }
