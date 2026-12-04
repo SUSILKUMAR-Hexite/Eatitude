@@ -47,7 +47,10 @@ await db.connect();
 
 // Same schema as app/lib/cms/db.ts (single source of truth).
 const dbTs = fs.readFileSync(path.join(ROOT, "app/lib/cms/db.ts"), "utf8");
+await db.query("begin");
+await db.query("select pg_advisory_xact_lock(724119001)"); // same lock as app/lib/cms/db.ts
 await db.query(dbTs.match(/export const SCHEMA = `([\s\S]*?)`;/)[1]);
+await db.query("commit");
 
 /* ---------- media → S3 or .data/uploads ---------- */
 const BUCKET = process.env.S3_BUCKET || "";

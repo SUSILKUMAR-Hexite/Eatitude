@@ -145,11 +145,32 @@ create index if not exists blog_posts_category on blog_posts (category);
 create index if not exists blog_posts_published on blog_posts (is_published, published_at);
 `;
 
+/** Any fixed number; all processes creating tables take the same lock. */
+export const SCHEMA_LOCK = 724_119_001;
+
+/**
+ * Creates missing tables. Runs under a transaction-scoped advisory lock so
+ * that many processes starting at once (the build runs ~50 workers) do not
+ * race on "create table if not exists", which Postgres does not make atomic.
+ */
+async function applySchema() {
+  const c = await pool().connect();
+  try {
+    await c.query("begin");
+    await c.query("select pg_advisory_xact_lock($1)", [SCHEMA_LOCK]);
+    await c.query(SCHEMA);
+    await c.query("commit");
+  } catch (e) {
+    await c.query("rollback").catch(() => {});
+    throw e;
+  } finally {
+    c.release();
+  }
+}
+
 export const ready = (): Promise<void> => {
   if (!globalForDb.cmsReady) {
-    globalForDb.cmsReady = pool()
-      .query(SCHEMA)
-      .then(() => undefined)
+    globalForDb.cmsReady = applySchema()
       .catch((e) => {
         globalForDb.cmsReady = undefined;
         throw e;

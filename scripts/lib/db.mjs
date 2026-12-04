@@ -32,7 +32,10 @@ export async function connect() {
   const db = new pg.Client(dbConfig(url));
   await db.connect();
   const dbTs = fs.readFileSync(path.join(ROOT, "app/lib/cms/db.ts"), "utf8");
+  await db.query("begin");
+  await db.query("select pg_advisory_xact_lock(724119001)"); // same lock as app/lib/cms/db.ts
   await db.query(dbTs.match(/export const SCHEMA = `([\s\S]*?)`;/)[1]);
+  await db.query("commit");
   const host = new URL(url.replace(/^postgres(ql)?:/, "http:")).hostname;
   console.log(`Database: ${host}`);
   return db;
