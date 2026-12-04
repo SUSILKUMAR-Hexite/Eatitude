@@ -21,12 +21,15 @@ const Turnstile = ({ onVerify }: {onVerify: (token: string) => void}) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Cloudflare global has no types
     const w: any = window;
 
-    if (!ready || !w.turnstile || !containerRef.current) return;
-
     if (!sitekey) {
+      // No captcha configured (local development): let the form submit. The server
+      // still rejects submissions in production unless TURNSTILE_SECRET is set.
       console.warn("Turnstile: NEXT_PUBLIC_TURNSTILE_KEY is not set, so the captcha is skipped.");
+      onVerify("no-captcha");
       return;
     }
+
+    if (!ready || !w.turnstile || !containerRef.current) return;
 
     let widget: string | undefined;
     try {

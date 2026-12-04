@@ -97,6 +97,39 @@ the **production** database and bucket in `.env.local`.
 5. Sign in at `https://<site>/admin`. Open **Settings**, add the notification
    emails (up to 10) and press **Send test email**.
 
+## Local PostgreSQL (development)
+
+1. Create a user and database once (psql asks for the `postgres` password):
+
+   ```
+   "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -h localhost -c "CREATE ROLE eatitude LOGIN PASSWORD 'pick-a-password'" -c "CREATE DATABASE eatitude OWNER eatitude"
+   ```
+
+2. In `.env.local`: `DATABASE_URL=postgres://eatitude:pick-a-password@localhost:5432/eatitude`
+3. Run `cms-import` and `cms-user` as in *First-time setup*. Leave `S3_*` unset
+   locally; files then go to `.data/uploads`.
+
+## Moving to AWS RDS PostgreSQL (go-live)
+
+Copy the local database as it is. Do not re-import from WordPress, which would
+lose the edits made in the admin since then.
+
+1. Create an RDS PostgreSQL instance (version 16 or newer), database `eatitude`.
+   Its security group must allow port 5432 from your computer, for the copy,
+   and from the web server.
+2. Copy the data:
+
+   ```
+   pg_dump -Fc --no-owner --no-acl "postgres://eatitude:…@localhost:5432/eatitude" -f eatitude.dump
+   pg_restore --no-owner --no-acl -d "postgres://<user>:<pass>@<rds-endpoint>:5432/eatitude?sslmode=require" eatitude.dump
+   ```
+
+3. Copy the local images to S3 under the same keys:
+   `aws s3 sync .data/uploads/public s3://<bucket>/public` and
+   `aws s3 sync .data/uploads/private s3://<bucket>/private`.
+4. Set the server's `DATABASE_URL` to the RDS URL, plus the `S3_*` variables, and deploy.
+   SSL to RDS is turned on automatically for any non-localhost host.
+
 ## Day-to-day
 
 - Changes appear on the website immediately after **Save**.
