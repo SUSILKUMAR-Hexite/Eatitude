@@ -1,5 +1,4 @@
 export * from './AchievementsSection'
-export * from './BlogsSection'
 export * from './CareersSection'
 export * from './ContactUsSection'
 export * from './HeroSection'

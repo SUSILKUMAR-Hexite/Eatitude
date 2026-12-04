@@ -1,4 +1,4 @@
-import { getPosts } from "@/lib/cms/content";
+import { cachedAllPosts } from "@/lib/blog/store";
 import { SERVICES, SITE, absoluteUrl } from "@/utils/site";
 
 // Plain-text summary for AI engines (https://llmstxt.org), built from the same
@@ -7,11 +7,9 @@ import { SERVICES, SITE, absoluteUrl } from "@/utils/site";
 export const revalidate = 3600;
 
 export async function GET() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
-  let posts: any[] = [];
+  let posts: Awaited<ReturnType<typeof cachedAllPosts>> = [];
   try {
-    const data = { posts: { nodes: (await getPosts()).slice(0, 50) } };
-    posts = data?.posts?.nodes ?? [];
+    posts = (await cachedAllPosts()).slice(0, 50);
   } catch {
     posts = [];
   }
@@ -41,7 +39,7 @@ export async function GET() {
           "",
           ...posts.map(
             (p) =>
-              `- [${p.title}](${absoluteUrl(`/blog/${p.databaseId}/${p.slug}`)})${p.seo?.metaDesc ? `: ${p.seo.metaDesc}` : ""}`
+              `- [${p.title}](${absoluteUrl(p.path ?? "/blogs")})${p.metaDescription || p.excerpt ? `: ${p.metaDescription || p.excerpt}` : ""}`
           ),
           "",
         ]

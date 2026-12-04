@@ -15,8 +15,8 @@ export default async function Dashboard() {
     one<{ leads_new: string; leads_week: string; posts: string; drafts: string; media: string }>(`select
       (select count(*) from cms_leads where status = 'new') leads_new,
       (select count(*) from cms_leads where created_at > now() - interval '7 days') leads_week,
-      (select count(*) from cms_posts where status = 'publish') posts,
-      (select count(*) from cms_posts where status = 'draft') drafts,
+      (select count(*) from blog_posts where is_published) posts,
+      (select count(*) from blog_posts where not is_published) drafts,
       (select count(*) from cms_media) media`),
     query<LeadRow>("select id, type, data, status, created_at, email_sent from cms_leads order by created_at desc limit 6"),
     getSetting<string[]>("notifyEmails", []),
@@ -38,7 +38,7 @@ export default async function Dashboard() {
           <h1>Hello{user.name ? `, ${user.name.split(" ")[0]}` : ""}</h1>
           <p>Edit the website, read new enquiries and manage the blog.</p>
         </div>
-        <Link className="btn p" href="/admin/blog/new">+ New blog post</Link>
+        <Link className="btn p" href="/admin/blogs/new">+ New article</Link>
       </div>
 
       {user.role === "admin" && issues.length > 0 && (
@@ -56,7 +56,7 @@ export default async function Dashboard() {
       <div className="adm-grid">
         <Link className="adm-stat" href="/admin/leads?status=new"><b>{counts?.leads_new ?? 0}</b><span>New leads</span></Link>
         <Link className="adm-stat" href="/admin/leads"><b>{counts?.leads_week ?? 0}</b><span>Leads in the last 7 days</span></Link>
-        <Link className="adm-stat" href="/admin/blog"><b>{counts?.posts ?? 0}</b><span>Published posts{Number(counts?.drafts) ? ` · ${counts?.drafts} draft` : ""}</span></Link>
+        <Link className="adm-stat" href="/admin/blogs"><b>{counts?.posts ?? 0}</b><span>Published posts{Number(counts?.drafts) ? ` · ${counts?.drafts} draft` : ""}</span></Link>
         <Link className="adm-stat" href="/admin/media"><b>{counts?.media ?? 0}</b><span>Images</span></Link>
       </div>
 
@@ -90,7 +90,7 @@ export default async function Dashboard() {
         <Link className="adm-tile" href="/admin/pages"><small>PAGE TEXT</small><b>Home, Contact, Careers</b><span>Headings, paragraphs, buttons and images on these pages.</span></Link>
         <Link className="adm-tile" href="/admin/sections"><small>LISTS</small><b>Services, achievements, process…</b><span>Cards and lists shown on the home page, and job roles.</span></Link>
         <Link className="adm-tile" href="/admin/sections/careers"><small>CAREERS</small><b>Job roles</b><span>Internal (Eatitude) and External (restaurant) openings.</span></Link>
-        <Link className="adm-tile" href="/admin/blog"><small>BLOG</small><b>Posts & SEO</b><span>Write posts, set SEO title, description and categories.</span></Link>
+        <Link className="adm-tile" href="/admin/blogs"><small>BLOG</small><b>Posts & SEO</b><span>Write articles, manage categories and the Enquire Now form.</span></Link>
       </div>
     </>
   );

@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 //
 // POST /api/revalidate
 // Header:  x-revalidate-secret: <REVALIDATE_SECRET>
-// Body:    { "path": "/blog/221/my-post" }   (optional; omit to refresh the whole site)
+// Body:    { "path": "/blog/educational/my-post" }   (optional; omit to refresh the whole site)
 export async function POST(request: NextRequest) {
   const secret = process.env.REVALIDATE_SECRET;
   const provided =
@@ -27,7 +27,8 @@ export async function POST(request: NextRequest) {
   if (path) {
     revalidatePath(path);
     // Listing pages that show posts.
-    revalidatePath("/blog");
+    revalidatePath("/blogs", "layout");
+    revalidatePath("/blog", "layout");
     revalidatePath("/");
     revalidatePath("/sitemap.xml");
   } else {

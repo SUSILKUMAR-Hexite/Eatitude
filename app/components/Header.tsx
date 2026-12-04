@@ -15,7 +15,7 @@ const links: LinkType[] = [
   },
   // {url: '/#testimonials-section', name: 'Testimonials'},
   { url: "/about-us", name: "About Us" },
-  { url: "/blog", name: "Blog" },
+  { url: "/blogs", name: "Blog" },
   { url: "/career", name: "Careers" },
 ];
 

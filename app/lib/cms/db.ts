@@ -103,6 +103,46 @@ create table if not exists cms_settings (
   key text primary key,
   value jsonb not null
 );
+create table if not exists blog_posts (
+  id text primary key default gen_random_uuid()::text,
+  legacy_id int unique,
+  title text not null,
+  slug text not null unique,
+  meta_title text,
+  meta_description text,
+  canonical_url text,
+  og_image text,
+  category text not null default 'General',
+  tags text[] not null default '{}',
+  author_name text not null default 'Chef Koushik S',
+  author_title text,
+  author_avatar text,
+  author_url text,
+  cover_image text,
+  cover_image_alt text,
+  published_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  created_at timestamptz not null default now(),
+  read_time text not null default '~5 min read',
+  word_count int not null default 0,
+  is_published boolean not null default false,
+  is_featured boolean not null default false,
+  excerpt text,
+  content text not null default '',
+  faqs jsonb,
+  comparison_tables jsonb,
+  cta_title text,
+  cta_description text,
+  cta_button_text text,
+  cta_button_url text,
+  show_sidebar_form boolean not null default true,
+  location text default 'Chennai, India',
+  publisher_name text default 'Eatitude',
+  schema_type text not null default 'Article',
+  views int not null default 0
+);
+create index if not exists blog_posts_category on blog_posts (category);
+create index if not exists blog_posts_published on blog_posts (is_published, published_at);
 `;
 
 export const ready = (): Promise<void> => {

@@ -107,7 +107,7 @@ export const Footer = () => {
                 <Link className={linkClass} href="/contact">Contact Us</Link>
               </li>
               <li className={linkItemClass}>
-                <Link className={linkClass} href="/blog">Blogs</Link>
+                <Link className={linkClass} href="/blogs">Blogs</Link>
               </li>
             </ul>
           </div>

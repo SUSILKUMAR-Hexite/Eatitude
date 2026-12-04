@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:api": "node scripts/blog-api-test.mjs",
+    "blog:migrate": "node scripts/blog-migrate.mjs",
+    "blog:seed": "node scripts/blog-seed.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1184.0",

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPosts } from "@/lib/cms/content";
+import { cachedAllPosts, cachedCategories } from "@/lib/blog/store";
 import { SERVICES, SITE_URL } from "@/utils/site";
 
 // Date the static pages' content last changed. Update it whenever page copy is edited.
@@ -7,17 +7,15 @@ const PAGES_UPDATED = new Date("2026-11-16");
 
 type Route = { url: string; priority: number; lastModified?: Date };
 
-const gmtToDate = (gmt?: string) => (gmt ? new Date(gmt + "Z") : undefined);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const data = { posts: { nodes: await getPosts() } };
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped WordPress/GraphQL data (data layer kept unchanged)
-  const posts: any[] = data?.posts?.nodes ?? [];
+  // Generated on request (and cached with the content), so new posts appear without a redeploy.
+  const [posts, categories] = await Promise.all([cachedAllPosts(), cachedCategories()]);
 
   const postRoutes: Route[] = posts.map((post) => ({
-    url: `/blog/${post.databaseId}/${post.slug}`,
+    url: post.path ?? "/blogs",
     priority: 0.7,
-    lastModified: gmtToDate(post.modifiedGmt ?? post.dateGmt),
+    lastModified: new Date(post.updatedAt || post.publishedAt),
   }));
 
   const latestPost = postRoutes
@@ -30,7 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...SERVICES.map((s) => ({ url: s.path, priority: 0.9 })),
     { url: "/about-us", priority: 0.8 },
     { url: "/contact", priority: 0.8 },
-    { url: "/blog", priority: 0.7, lastModified: latestPost ? new Date(latestPost) : undefined },
+    { url: "/blogs", priority: 0.7, lastModified: latestPost ? new Date(latestPost) : undefined },
+    ...categories.map((c) => ({ url: `/blogs/${c.slug}`, priority: 0.6, lastModified: latestPost ? new Date(latestPost) : undefined })),
     ...postRoutes,
     { url: "/career", priority: 0.5 },
     { url: "/privacy-policy", priority: 0.2 },

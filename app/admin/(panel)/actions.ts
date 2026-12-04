@@ -1,6 +1,5 @@
 "use server";
 
-import crypto from "node:crypto";
 import { revalidatePath, updateTag } from "next/cache";
 import { query, one, tx } from "@/lib/cms/db";
 import { CMS_TAG } from "@/lib/cms/content";
@@ -12,9 +11,6 @@ import {
   pageBySlug,
   sanitizeInline,
   sanitizeSvg,
-  sectionsToBlocks,
-  slugify,
-  type PostSection,
 } from "@/lib/cms/schema";
 
 export type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
@@ -133,91 +129,6 @@ export async function savePage(slug: string, edits: BlockEdit[]): Promise<Result
   });
 }
 
-/* ---------- blog ---------- */
-
-export type PostInput = {
-  id?: number;
-  title: string;
-  slug: string;
-  status: "draft" | "publish";
-  date: string; // yyyy-mm-ddThh:mm (local time of the editor)
-  excerpt: string;
-  featuredImage: { sourceUrl: string; altText: string } | null;
-  seo: { title: string; metaDesc: string; metaKeywords: string };
-  categoryIds: number[];
-  sections: PostSection[];
-};
-
-export async function savePost(input: PostInput): Promise<Result<{ id: number; slug: string }>> {
-  return wrap(async () => {
-    await guard();
-    const title = input.title.trim();
-    if (!title) return fail("Add a title");
-    const slug = slugify(input.slug || title);
-    if (!slug) return fail("Add a URL slug");
-    // The editor shows India time (yyyy-mm-ddThh:mm); the server may run in UTC.
-    const date = input.date ? new Date(/[zZ]|[+-]\d\d:\d\d$/.test(input.date) ? input.date : `${input.date}:00+05:30`) : new Date();
-    if (Number.isNaN(date.getTime())) return fail("Invalid publish date");
-    const blocks = sectionsToBlocks(input.sections ?? [], () => crypto.randomUUID());
-    const seo = {
-      title: input.seo.title.trim().slice(0, 200),
-      metaDesc: input.seo.metaDesc.trim().slice(0, 400),
-      metaKeywords: input.seo.metaKeywords.trim().slice(0, 300),
-    };
-    const fi = input.featuredImage?.sourceUrl ? { sourceUrl: input.featuredImage.sourceUrl, altText: input.featuredImage.altText ?? "", title: "" } : null;
-    const cats = (input.categoryIds ?? []).filter(Number.isInteger);
-    const params = [slug, title, input.status === "publish" ? "publish" : "draft", date, input.excerpt.trim(), fi && JSON.stringify(fi), JSON.stringify(seo), cats, JSON.stringify(blocks)];
-    const row = input.id
-      ? await one<{ id: number }>(
-          `update cms_posts set slug=$1, title=$2, status=$3, date_gmt=$4, modified_gmt=now(), excerpt=$5, featured_image=$6, seo=$7, category_ids=$8, blocks=$9
-           where id = $10 returning id`,
-          [...params, input.id],
-        )
-      : await one<{ id: number }>(
-          `insert into cms_posts (slug, title, status, date_gmt, modified_gmt, excerpt, featured_image, seo, category_ids, blocks)
-           values ($1,$2,$3,$4,now(),$5,$6,$7,$8,$9) returning id`,
-          params,
-        );
-    if (!row) return fail("Post not found");
-    publish();
-    return { ok: true, id: row.id, slug };
-  });
-}
-
-export async function deletePost(id: number): Promise<Result> {
-  return wrap(async () => {
-    await guard();
-    await query("delete from cms_posts where id = $1", [id]);
-    publish();
-    return { ok: true };
-  });
-}
-
-export async function saveCategory(input: { id?: number; name: string; slug?: string }): Promise<Result> {
-  return wrap(async () => {
-    await guard();
-    const name = input.name.trim();
-    if (!name) return fail("Add a name");
-    const slug = slugify(input.slug || name);
-    if (input.id) await query("update cms_categories set name=$1, slug=$2 where id=$3", [name, slug, input.id]);
-    else await query("insert into cms_categories (name, slug) values ($1, $2)", [name, slug]);
-    publish();
-    return { ok: true };
-  });
-}
-
-export async function deleteCategory(id: number): Promise<Result> {
-  return wrap(async () => {
-    await guard();
-    await tx(async (c) => {
-      await c.query("update cms_posts set category_ids = array_remove(category_ids, $1)", [id]);
-      await c.query("delete from cms_categories where id = $1", [id]);
-    });
-    publish();
-    return { ok: true };
-  });
-}
-
 /* ---------- media ---------- */
 
 const IMAGE_TYPES: Record<string, string> = {
@@ -274,7 +185,7 @@ export async function deleteMedia(id: number): Promise<Result> {
     // Refuse to delete an image that the site still shows.
     const used = await one<{ n: number }>(
       `select (select count(*) from cms_content where data::text like '%' || $1 || '%')
-            + (select count(*) from cms_posts where blocks::text like '%' || $1 || '%' or featured_image::text like '%' || $1 || '%') as n`,
+            + (select count(*) from blog_posts where content like '%' || $1 || '%' or cover_image = $1 or og_image = $1 or author_avatar = $1) as n`,
       [m.url],
     );
     if (Number(used?.n) > 0) return fail("This image is used on the site. Replace it there first.");

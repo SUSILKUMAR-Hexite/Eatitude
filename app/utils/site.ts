@@ -120,7 +120,7 @@ export const PAGE_LABELS: Record<string, string> = {
   "/services": "Services",
   "/contact": "Contact",
   "/career": "Careers",
-  "/blog": "Blog",
+  "/blogs": "Blog",
   "/privacy-policy": "Privacy Policy",
   "/terms-conditions": "Terms & Conditions",
   ...Object.fromEntries(SERVICES.map((s) => [s.path, s.name])),

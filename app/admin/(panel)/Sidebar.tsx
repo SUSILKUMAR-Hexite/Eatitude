@@ -52,8 +52,7 @@ export function Sidebar({ user, newLeads }: { user: { name: string; email: strin
           <div className="adm-nav-h">Website</div>
           {nav("/admin/pages", "Page text", "page")}
           {nav("/admin/sections", "Sections & lists", "list")}
-          {nav("/admin/blog", "Blog posts", "blog")}
-          {nav("/admin/categories", "Blog categories", "tag")}
+          {nav("/admin/blogs", "Blog", "blog")}
           {nav("/admin/media", "Media library", "image")}
           <div className="adm-nav-h">Tools</div>
           {nav("/admin/tools", "Top sheet tool", "tool")}

@@ -8,10 +8,10 @@ any S3-compatible storage). Everything is edited at **`/admin`**.
 
 | Admin menu | What it edits |
 |---|---|
-| Leads | Every contact/career form submission: status, notes, files, CSV export |
+| Leads | Every contact, career and blog Enquire Now submission: status, notes, files, CSV export |
 | Page text | Home, Contact and Careers page text, buttons and images |
 | Sections & lists | Services, achievements, process steps, what we do, who we serve, trusted-by logos, job roles (Internal / External) |
-| Blog posts / categories | Write, schedule, publish posts; cover image; SEO title, description, keywords |
+| Blog | Articles (Markdown, schedule, publish, preview), Categories, and the Enquire Now form. See [Blog](#blog) |
 | Media library | Upload images, edit alt text, delete unused images |
 | Settings | Who receives form emails; send a test email; check configuration |
 | Users | Add admins (full access) and editors (content only) |
@@ -38,6 +38,7 @@ Set these on the server (Render → Environment), **never in git**.
 | `SMTP_FROM` | optional | `Eatitude Website <that-gmail-address>` |
 | `NOTIFY_EMAILS` | optional | Fallback recipients, comma-separated. Normally set in Admin → Settings |
 | `TURNSTILE_SECRET`, `NEXT_PUBLIC_TURNSTILE_KEY` | yes in production | Cloudflare Turnstile spam protection for the forms |
+| `BLOG_LEAD_WEBHOOK_URL` | optional | Blog Enquire Now leads are also POSTed here as JSON (`name, email, phone, interest, blogSlug, source, timestamp`), e.g. a Zapier or Google Apps Script hook |
 
 `WP_GRAPHQL_URL` is only needed to run the backup script; the website does not use it.
 
@@ -147,6 +148,47 @@ lose the edits made in the admin since then.
 - After 5 wrong passwords, sign-in is locked for 15 minutes for that email or IP.
 - Sessions last 7 days. Changing a password or removing a user signs them out everywhere.
 
+## Blog
+
+Admin → **Blog** has three tabs: **Articles**, **Categories** (`?tab=categories`)
+and **Enquire Now form** (`?tab=form`). New articles start as drafts.
+
+| Address | Shows |
+|---|---|
+| `/blogs` | Category cards (only active categories with published articles) |
+| `/blogs/<category>` | Articles in a category |
+| `/blog/<category>/<article>` | The article (canonical address) |
+| `/blog/<article>` | Redirects to the canonical address |
+| `/blog/<id>/<slug>` | Old WordPress addresses, redirect (301) |
+| `…?preview=true` | Draft preview, only when signed in to the admin (never indexed) |
+
+Article format (Markdown): 1–3 intro paragraphs, then a `## Quick Answer`
+section, `##` main sections (they become "In this guide"), `###` sub-points,
+pipe tables, `![caption](url)` images, and `## FAQs` with each question as
+`### Question?`. The editor has a cheat-sheet.
+
+Categories are stored by name on each article. Renaming a category renames it on
+its articles; deleting one that still has articles asks where to move them.
+
+The Enquire Now form saves to **Leads** (type "Blog") and emails the usual
+recipients. It has a hidden honeypot field and a limit of 5 enquiries per IP
+per 10 minutes.
+
+Scripts (use the `DATABASE_URL` in `.env.local`/`.env`, or one set in the shell):
+
+```
+npm run blog:migrate               # copy WordPress-era posts/categories into the blog (once; --force to redo)
+npm run blog:seed                  # add a sample article as a draft (--publish, --force)
+npm test                           # unit tests (Markdown parser, categories, form, validation)
+npm run test:api                   # API tests against a running site (BASE_URL, default http://localhost:3000)
+```
+
+To run the migration on the production database from your PC:
+
+```
+DATABASE_URL="<production url>" npm run blog:migrate
+```
+
 ## Backups
 
 RDS automated backups (point-in-time restore) plus S3 versioning on the bucket.
@@ -167,4 +209,7 @@ pg_dump "$DATABASE_URL" > eatitude-$(date +%F).sql
 | `app/lib/cms/leads.ts`, `mail.ts` | Form handling and email |
 | `app/lib/cms/storage.ts` | S3 / local file storage |
 | `app/admin/(panel)/` | Admin screens and server actions |
-| `scripts/` | `wp-backup`, `cms-import`, `cms-user` |
+| `app/lib/blog/` | Blog: store (database), Markdown sections, SEO, API helpers |
+| `app/api/admin/blogs`, `app/api/public/blogs`, `…/blog-categories`, `…/blog-enquiry-form` | Blog API |
+| `app/components/blog/` | Blog page components and styles |
+| `scripts/` | `wp-backup`, `cms-import`, `cms-user`, `blog-migrate`, `blog-seed`, `blog-api-test` |

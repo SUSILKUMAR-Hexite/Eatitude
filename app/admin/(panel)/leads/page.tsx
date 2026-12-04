@@ -11,7 +11,7 @@ const STATUSES = ["new", "contacted", "closed", "spam"];
 export default async function Leads({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   await requireUser();
   const sp = await searchParams;
-  const type = sp.type === "contact" || sp.type === "career" ? sp.type : "";
+  const type = sp.type === "contact" || sp.type === "career" || sp.type === "blog" ? sp.type : "";
   const status = STATUSES.includes(sp.status ?? "") ? sp.status! : "";
   const q = (sp.q ?? "").trim().slice(0, 100);
   const page = Math.max(1, Number(sp.page) || 1);
@@ -40,7 +40,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
       <div className="adm-head">
         <div>
           <h1>Leads</h1>
-          <p>Every contact enquiry and job application from the website.</p>
+          <p>Every contact enquiry, blog enquiry and job application from the website.</p>
         </div>
         <a className="btn" href={`/api/admin/leads/export${qs({})}`}>⬇ Export to Excel (CSV)</a>
       </div>
@@ -51,6 +51,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
           <option value="">All types</option>
           <option value="contact">Enquiries</option>
           <option value="career">Job applications</option>
+          <option value="blog">Blog enquiries</option>
         </select>
         <select name="status" defaultValue={status} style={{ width: 150 }} aria-label="Status">
           <option value="">Any status</option>
@@ -72,9 +73,9 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
                   <tr key={l.id}>
                     <td className="sm muted" style={{ whiteSpace: "nowrap" }}>{new Date(l.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</td>
                     <td><Link href={`/admin/leads/${l.id}`}><b>{who(l)}</b></Link><div className="muted sm">{l.data["client-email"] || l.data["client-phone"] || ""}</div></td>
-                    <td><span className={`chip ${l.type === "career" ? "brand" : ""}`}>{l.type === "career" ? "Job" : "Enquiry"}</span></td>
+                    <td><span className={`chip ${l.type === "career" ? "brand" : ""}`}>{l.type === "career" ? "Job" : l.type === "blog" ? "Blog" : "Enquiry"}</span></td>
                     <td className="sm" style={{ maxWidth: 320 }}>
-                      {l.type === "career" ? l.data["client-applied-for"] : [l.data["client-service"], l.data["client-business"]].filter(Boolean).join(" · ")}
+                      {l.type === "career" ? l.data["client-applied-for"] : l.type === "blog" ? [l.data["client-interest"], l.data["blog-slug"]].filter(Boolean).join(" · ") : [l.data["client-service"], l.data["client-business"]].filter(Boolean).join(" · ")}
                       {l.files?.length ? <span className="muted"> · {l.files.length} file(s)</span> : null}
                     </td>
                     <td>{l.status === "new" ? <span className="chip warn">New</span> : l.status === "spam" ? <span className="chip bad">Spam</span> : <span className="chip">{l.status}</span>}</td>

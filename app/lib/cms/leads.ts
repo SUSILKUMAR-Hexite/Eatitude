@@ -10,7 +10,7 @@ import { escapeHtml, sendMail } from "./mail";
  * (Admin → Settings). The lead is saved even if the email fails, so nothing
  * is lost; the failure shows in Admin → Leads.
  */
-export type LeadType = "contact" | "career";
+export type LeadType = "contact" | "career" | "blog";
 
 const LABELS: Record<string, string> = {
   "client-name": "Name",
@@ -52,6 +52,9 @@ const LABELS: Record<string, string> = {
   "client-reference-name": "Reference name",
   "client-reference-number": "Reference phone",
   "client-reference-designation": "Reference designation",
+  "client-interest": "Interested in",
+  "blog-slug": "Blog article",
+  source: "Source",
 };
 export const labelOf = (name: string) =>
   LABELS[name] ?? name.replace(/^client-/, "").replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
@@ -107,12 +110,27 @@ export async function handleLead(type: LeadType, req: Request): Promise<Response
     attachments.push({ filename: `${labelOf(field)} - ${file.name}`, content: body, contentType: file.type });
   }
 
+  const id = await saveLead(type, data, files, attachments);
+  if (!id) return Response.json({ success: false }, { status: 500 });
+  return Response.json({ success: true, id });
+}
+
+/**
+ * Store a lead, then email it to the notification addresses. Returns the lead id.
+ * The email never blocks the lead: a failure is recorded on the lead instead.
+ */
+export async function saveLead(
+  type: LeadType,
+  data: Record<string, string>,
+  files: { field: string; key: string; name: string; type: string; size: number }[] = [],
+  attachments: { filename: string; content: Buffer; contentType?: string }[] = [],
+): Promise<number | null> {
   const lead = await one<{ id: number }>("insert into cms_leads (type, data, files) values ($1, $2, $3) returning id", [
     type,
     JSON.stringify(data),
     JSON.stringify(files),
   ]);
-  if (!lead) return Response.json({ success: false }, { status: 500 });
+  if (!lead) return null;
 
   // Email (does not block the visitor's success if it fails).
   try {
@@ -125,7 +143,9 @@ export async function handleLead(type: LeadType, req: Request): Promise<Response
     const subject =
       type === "career"
         ? `New job application${data["client-applied-for"] ? `: ${data["client-applied-for"]}` : ""}${who ? ` (${who})` : ""}`
-        : `New enquiry from the website${who ? `: ${who}` : ""}`;
+        : type === "blog"
+          ? `New blog enquiry${who ? `: ${who}` : ""}${data["blog-slug"] ? ` (article: ${data["blog-slug"]})` : ""}`
+          : `New enquiry from the website${who ? `: ${who}` : ""}`;
     const rows = Object.entries(data);
     const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">
       <h2 style="margin:0 0 12px;color:#e96f24">${escapeHtml(subject)}</h2>
@@ -149,5 +169,5 @@ export async function handleLead(type: LeadType, req: Request): Promise<Response
     await query("update cms_leads set email_error = $2 where id = $1", [lead.id, msg.slice(0, 500)]).catch(() => {});
   }
 
-  return Response.json({ success: true, id: lead.id });
+  return lead.id;
 }
