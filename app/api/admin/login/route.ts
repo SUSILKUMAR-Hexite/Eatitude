@@ -14,10 +14,17 @@ export async function POST(req: Request) {
     return Response.json({ success: false, error: "Too many attempts. Try again in 15 minutes." }, { status: 429 });
   }
 
-  const user = await login(userName, passWord).catch((e) => {
+  let user;
+  try {
+    user = await login(userName, passWord);
+  } catch (e) {
+    // Database unreachable or misconfigured: not the user's fault, don't count it.
     console.error("[admin login]", e);
-    return null;
-  });
+    return Response.json(
+      { success: false, error: "The server can't reach the database right now. Check DATABASE_URL on the server." },
+      { status: 503 },
+    );
+  }
   if (!user) {
     keys.forEach(noteFailure);
     return Response.json({ success: false, error: "Invalid email or password." }, { status: 401 });

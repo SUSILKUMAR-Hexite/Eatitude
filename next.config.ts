@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
+import pg from "pg";
 
 const imagePathEnv = process.env.WP_IMAGES_URL || "";
 
@@ -105,4 +107,35 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["puppeteer-core", "@sparticuz/chromium"],
 };
 
-export default nextConfig;
+
+/**
+ * Before a production build, make sure the content database is reachable.
+ * Pages are pre-rendered from it, so building without it would publish empty
+ * pages; failing here keeps the previous deploy live instead.
+ */
+async function checkDatabase() {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("DATABASE_URL is not set. The site reads its content from PostgreSQL; set it before building.");
+  const local = /\/\/([^@/]*@)?(localhost|127\.0\.0\.1)(:|\/|$)/.test(url) || /sslmode=disable/.test(url);
+  const client = new pg.Client({
+    connectionString: url.replace(/([?&])sslmode=[^&]*&?/, "$1").replace(/[?&]$/, ""),
+    ssl: local ? undefined : { rejectUnauthorized: false },
+    connectionTimeoutMillis: 15000,
+  });
+  try {
+    await client.connect();
+    await client.query("select 1");
+  } catch (e) {
+    throw new Error(
+      `Cannot connect to the database in DATABASE_URL (${e instanceof Error ? e.message : e}). ` +
+        "On Render use the External Database URL unless the web service is in the same region as the database.",
+    );
+  } finally {
+    await client.end().catch(() => {});
+  }
+}
+
+export default async function config(phase: string): Promise<NextConfig> {
+  if (phase === PHASE_PRODUCTION_BUILD) await checkDatabase();
+  return nextConfig;
+}
