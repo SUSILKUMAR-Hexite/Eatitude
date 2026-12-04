@@ -24,7 +24,8 @@ Set these on the server (Render → Environment), **never in git**.
 
 | Variable | Required | Example / notes |
 |---|---|---|
-| `DATABASE_URL` | yes | `postgres://user:pass@host:5432/eatitude` (SSL is used unless the host is localhost) |
+| `DATABASE_URL` | yes | Production (AWS RDS): `postgres://user:pass@eatitude.xxxx.ap-south-1.rds.amazonaws.com:5432/eatitude`. Local: `postgres://eatitude:…@localhost:5432/eatitude`. SSL is used automatically for anything but localhost; a `?sslmode=…` in the URL is ignored. If the password has symbols like `@ : / # ?`, URL-encode them (`@` → `%40`) |
+| `DATABASE_CA_FILE` | optional | Path to Amazon's `global-bundle.pem` to also verify the RDS certificate |
 | `S3_BUCKET` | yes in production | `eatitude-media` (without it files go to `.data/uploads` on the server disk, which Render wipes on every deploy) |
 | `S3_REGION` | yes with S3 | `ap-south-1` |
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | yes with S3 | IAM user with `s3:PutObject`, `GetObject`, `DeleteObject` on the bucket |
@@ -114,9 +115,17 @@ the **production** database and bucket in `.env.local`.
 Copy the local database as it is. Do not re-import from WordPress, which would
 lose the edits made in the admin since then.
 
-1. Create an RDS PostgreSQL instance (version 16 or newer), database `eatitude`.
-   Its security group must allow port 5432 from your computer, for the copy,
-   and from the web server.
+1. AWS Console → **RDS → Create database**:
+   - Engine: PostgreSQL 16 or newer. Template: Free tier or Production.
+   - DB instance identifier `eatitude`, master username e.g. `eatitude_admin`, and a password.
+   - Connectivity: **Public access = Yes** (Render connects over the internet).
+   - Additional configuration → **Initial database name = `eatitude`**.
+   - Backups: keep automated backups on (7 days or more).
+
+   Then open the instance's **VPC security group → Inbound rules** and allow
+   PostgreSQL (5432) from your computer's IP, for the copy, and from your Render
+   service's outbound IPs (Render → service → Connect → Outbound). Copy the
+   **Endpoint** from the instance page; that is the host in `DATABASE_URL`.
 2. Copy the data:
 
    ```
@@ -140,8 +149,8 @@ lose the edits made in the admin since then.
 
 ## Backups
 
-Use your database provider's daily backups (Render Postgres and Neon both have
-them) and S3 versioning on the bucket. For a portable copy:
+RDS automated backups (point-in-time restore) plus S3 versioning on the bucket.
+For a portable copy:
 
 ```
 pg_dump "$DATABASE_URL" > eatitude-$(date +%F).sql

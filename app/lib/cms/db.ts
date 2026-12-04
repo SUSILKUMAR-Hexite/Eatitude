@@ -1,4 +1,5 @@
 import "server-only";
+import fs from "node:fs";
 import { Pool, type PoolClient, type QueryResultRow } from "pg";
 
 /**
@@ -7,14 +8,28 @@ import { Pool, type PoolClient, type QueryResultRow } from "pg";
  */
 const globalForDb = globalThis as unknown as { cmsPool?: Pool; cmsReady?: Promise<void> };
 
-const sslFor = (url: string) =>
-  /localhost|127\.0\.0\.1/.test(url) || /sslmode=disable/.test(url) ? undefined : { rejectUnauthorized: false };
+/**
+ * Connection settings for DATABASE_URL (local PostgreSQL or AWS RDS).
+ * - localhost or `sslmode=disable`: no SSL.
+ * - anything else (RDS): encrypted. `sslmode` is removed from the URL because
+ *   `pg` would otherwise turn `sslmode=require` into full certificate checking
+ *   and fail on Amazon's CA. Set DATABASE_CA_FILE to the RDS bundle
+ *   (global-bundle.pem) to verify the certificate as well.
+ */
+export const dbConfig = (url: string) => {
+  const local = /\/\/([^@/]*@)?(localhost|127\.0\.0\.1)(:|\/|$)/.test(url) || /sslmode=disable/.test(url);
+  const connectionString = url.replace(/([?&])sslmode=[^&]*&?/, "$1").replace(/[?&]$/, "");
+  if (local) return { connectionString, ssl: undefined };
+  const caFile = process.env.DATABASE_CA_FILE;
+  const ssl = caFile ? { ca: fs.readFileSync(caFile, "utf8"), rejectUnauthorized: true } : { rejectUnauthorized: false };
+  return { connectionString, ssl };
+};
 
 export const pool = (): Pool => {
   if (!globalForDb.cmsPool) {
     const url = process.env.DATABASE_URL;
     if (!url) throw new Error("DATABASE_URL is not set");
-    globalForDb.cmsPool = new Pool({ connectionString: url, ssl: sslFor(url), max: 5 });
+    globalForDb.cmsPool = new Pool({ ...dbConfig(url), max: 5 });
   }
   return globalForDb.cmsPool;
 };
