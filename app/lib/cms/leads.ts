@@ -1,4 +1,5 @@
 import "server-only";
+import { after } from "next/server";
 import { query, one } from "./db";
 import { getSetting } from "./content";
 import { putFile, newKey } from "./storage";
@@ -132,41 +133,51 @@ export async function saveLead(
   ]);
   if (!lead) return null;
 
-  // Email (does not block the visitor's success if it fails).
+  // Email after the response is sent: a slow or unreachable mail server must
+  // not keep the visitor waiting. The lead is already saved; a failure is
+  // recorded on it and shown in Admin → Leads.
+  const id = lead.id;
+  const notify = async () => {
+    try {
+      const to = await getSetting<string[]>("notifyEmails", []);
+      const fallback = (process.env.NOTIFY_EMAILS || "").split(",").map((s) => s.trim()).filter(Boolean);
+      const who =
+        type === "career"
+          ? [data["client-firstname"], data["client-lastname"]].filter(Boolean).join(" ")
+          : data["client-name"] || "";
+      const subject =
+        type === "career"
+          ? `New job application${data["client-applied-for"] ? `: ${data["client-applied-for"]}` : ""}${who ? ` (${who})` : ""}`
+          : type === "blog"
+            ? `New blog enquiry${who ? `: ${who}` : ""}${data["blog-slug"] ? ` (article: ${data["blog-slug"]})` : ""}`
+            : `New enquiry from the website${who ? `: ${who}` : ""}`;
+      const rows = Object.entries(data);
+      const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">
+        <h2 style="margin:0 0 12px;color:#e96f24">${escapeHtml(subject)}</h2>
+        <table cellpadding="8" style="border-collapse:collapse;width:100%;max-width:680px">
+          ${rows
+            .map(
+              ([k, v]) =>
+                `<tr><td style="border:1px solid #ddd;background:#f7f7f7;font-weight:bold;width:38%;vertical-align:top">${escapeHtml(labelOf(k))}</td><td style="border:1px solid #ddd;white-space:pre-wrap">${escapeHtml(v)}</td></tr>`,
+            )
+            .join("")}
+        </table>
+        ${files.length ? `<p>Attached: ${files.map((f) => escapeHtml(labelOf(f.field))).join(", ")}</p>` : ""}
+        <p style="color:#888;font-size:12px">Lead #${id} · also saved in Admin → Leads</p></div>`;
+      const text = `${subject}\n\n${rows.map(([k, v]) => `${labelOf(k)}: ${v}`).join("\n")}\n\nLead #${id}`;
+      const replyTo = data["client-email"] && /^[^@\s]+@[^@\s]+$/.test(data["client-email"]) ? data["client-email"] : undefined;
+      await sendMail({ to: to.length ? to : fallback, subject, html, text, replyTo, attachments });
+      await query("update cms_leads set email_sent = true, email_error = null where id = $1", [id]);
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      console.error("[lead email]", msg);
+      await query("update cms_leads set email_error = $2 where id = $1", [id, msg.slice(0, 500)]).catch(() => {});
+    }
+  };
   try {
-    const to = await getSetting<string[]>("notifyEmails", []);
-    const fallback = (process.env.NOTIFY_EMAILS || "").split(",").map((s) => s.trim()).filter(Boolean);
-    const who =
-      type === "career"
-        ? [data["client-firstname"], data["client-lastname"]].filter(Boolean).join(" ")
-        : data["client-name"] || "";
-    const subject =
-      type === "career"
-        ? `New job application${data["client-applied-for"] ? `: ${data["client-applied-for"]}` : ""}${who ? ` (${who})` : ""}`
-        : type === "blog"
-          ? `New blog enquiry${who ? `: ${who}` : ""}${data["blog-slug"] ? ` (article: ${data["blog-slug"]})` : ""}`
-          : `New enquiry from the website${who ? `: ${who}` : ""}`;
-    const rows = Object.entries(data);
-    const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">
-      <h2 style="margin:0 0 12px;color:#e96f24">${escapeHtml(subject)}</h2>
-      <table cellpadding="8" style="border-collapse:collapse;width:100%;max-width:680px">
-        ${rows
-          .map(
-            ([k, v]) =>
-              `<tr><td style="border:1px solid #ddd;background:#f7f7f7;font-weight:bold;width:38%;vertical-align:top">${escapeHtml(labelOf(k))}</td><td style="border:1px solid #ddd;white-space:pre-wrap">${escapeHtml(v)}</td></tr>`,
-          )
-          .join("")}
-      </table>
-      ${files.length ? `<p>Attached: ${files.map((f) => escapeHtml(labelOf(f.field))).join(", ")}</p>` : ""}
-      <p style="color:#888;font-size:12px">Lead #${lead.id} · also saved in Admin → Leads</p></div>`;
-    const text = `${subject}\n\n${rows.map(([k, v]) => `${labelOf(k)}: ${v}`).join("\n")}\n\nLead #${lead.id}`;
-    const replyTo = data["client-email"] && /^[^@\s]+@[^@\s]+$/.test(data["client-email"]) ? data["client-email"] : undefined;
-    await sendMail({ to: to.length ? to : fallback, subject, html, text, replyTo, attachments });
-    await query("update cms_leads set email_sent = true, email_error = null where id = $1", [lead.id]);
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
-    console.error("[lead email]", msg);
-    await query("update cms_leads set email_error = $2 where id = $1", [lead.id, msg.slice(0, 500)]).catch(() => {});
+    after(notify);
+  } catch {
+    await notify(); // outside a request (scripts)
   }
 
   return lead.id;
