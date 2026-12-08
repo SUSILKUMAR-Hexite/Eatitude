@@ -157,7 +157,13 @@ async function pushToWebhooks(type: LeadType, id: number, data: Record<string, s
           body: JSON.stringify(payload),
           signal: AbortSignal.timeout(10_000),
         });
-        if (!res.ok) console.error(`[lead webhook] lead #${id}: HTTP ${res.status} ${(await res.text().catch(() => "")).slice(0, 200)}`);
+        const body = (await res.text().catch(() => "")).slice(0, 300);
+        // Some CRMs answer 200 with {"success":false,"message":…} when they refuse a lead.
+        let refused = false;
+        try {
+          refused = (JSON.parse(body) as { success?: unknown }).success === false;
+        } catch {}
+        if (!res.ok || refused) console.error(`[lead webhook] lead #${id}: HTTP ${res.status} ${body}`);
       } catch (e) {
         console.error(`[lead webhook] lead #${id}:`, e instanceof Error ? e.message : e);
       }
