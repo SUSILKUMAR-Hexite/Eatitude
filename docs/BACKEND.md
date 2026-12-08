@@ -38,7 +38,8 @@ Set these on the server (Render → Environment), **never in git**.
 | `SMTP_FROM` | optional | `Eatitude Website <that-gmail-address>` |
 | `NOTIFY_EMAILS` | optional | Fallback recipients, comma-separated. Normally set in Admin → Settings |
 | `TURNSTILE_SECRET`, `NEXT_PUBLIC_TURNSTILE_KEY` | yes in production | Cloudflare Turnstile spam protection for the forms |
-| `BLOG_LEAD_WEBHOOK_URL` | optional | Blog Enquire Now leads are also POSTed here as JSON (`name, email, phone, interest, blogSlug, source, timestamp`), e.g. a Zapier or Google Apps Script hook |
+| `LEAD_WEBHOOK_URL` | optional | CRM capture URL. Every new contact and blog enquiry is POSTed here as JSON (`name, email, phone, company, city, state, country, interest, message, source, formType, blogSlug, leadId, submittedAt, timestamp, fields`). Job applications are not sent. Sent after the visitor gets their reply; failures are logged in the Render logs as `[lead webhook]` |
+| `BLOG_LEAD_WEBHOOK_URL` | optional | A second URL for blog enquiries only (same JSON) |
 
 `WP_GRAPHQL_URL` is only needed to run the backup script; the website does not use it.
 

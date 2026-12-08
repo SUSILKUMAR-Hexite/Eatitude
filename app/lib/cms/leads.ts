@@ -120,6 +120,51 @@ export async function handleLead(type: LeadType, req: Request): Promise<Response
  * Store a lead, then email it to the notification addresses. Returns the lead id.
  * The email never blocks the lead: a failure is recorded on the lead instead.
  */
+/**
+ * Sends an enquiry to the CRM webhook(s): LEAD_WEBHOOK_URL for contact and
+ * blog enquiries, plus BLOG_LEAD_WEBHOOK_URL for blog ones. Job applications
+ * are not sent. Runs after the response; failures are only logged.
+ */
+async function pushToWebhooks(type: LeadType, id: number, data: Record<string, string>) {
+  if (type === "career") return;
+  const urls = [...new Set([process.env.LEAD_WEBHOOK_URL, type === "blog" ? process.env.BLOG_LEAD_WEBHOOK_URL : ""].map((u) => u?.trim()).filter(Boolean))] as string[];
+  if (!urls.length) return;
+  const slug = data["blog-slug"];
+  const payload = {
+    name: data["client-name"] ?? "",
+    email: data["client-email"] ?? "",
+    phone: data["client-phone"] ?? "",
+    company: data["client-business"] ?? "",
+    city: data["client-city"] ?? "",
+    state: data["client-state"] ?? "",
+    country: data["client-country"] ?? "",
+    interest: data["client-interest"] ?? data["client-service"] ?? "",
+    message: data["client-requirement"] ?? "",
+    source: type === "blog" ? `Eatitude website: blog enquiry${slug ? ` (${slug})` : ""}` : "Eatitude website: contact form",
+    formType: type,
+    blogSlug: slug ?? null,
+    leadId: id,
+    submittedAt: new Date().toISOString(),
+    timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+    fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [labelOf(k), v])),
+  };
+  await Promise.all(
+    urls.map(async (url) => {
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!res.ok) console.error(`[lead webhook] lead #${id}: HTTP ${res.status} ${(await res.text().catch(() => "")).slice(0, 200)}`);
+      } catch (e) {
+        console.error(`[lead webhook] lead #${id}:`, e instanceof Error ? e.message : e);
+      }
+    }),
+  );
+}
+
 export async function saveLead(
   type: LeadType,
   data: Record<string, string>,
@@ -133,8 +178,8 @@ export async function saveLead(
   ]);
   if (!lead) return null;
 
-  // Email after the response is sent: a slow or unreachable mail server must
-  // not keep the visitor waiting. The lead is already saved; a failure is
+  // Email and CRM webhook after the response is sent: a slow or unreachable
+  // server must not keep the visitor waiting. The lead is already saved; a failure is
   // recorded on it and shown in Admin → Leads.
   const id = lead.id;
   const notify = async () => {
@@ -174,10 +219,11 @@ export async function saveLead(
       await query("update cms_leads set email_error = $2 where id = $1", [id, msg.slice(0, 500)]).catch(() => {});
     }
   };
+  const background = () => Promise.all([notify(), pushToWebhooks(type, id, data)]);
   try {
-    after(notify);
+    after(background);
   } catch {
-    await notify(); // outside a request (scripts)
+    await background(); // outside a request (scripts)
   }
 
   return lead.id;

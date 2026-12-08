@@ -55,24 +55,6 @@ export const POST = handle(async (req: Request) => {
   const id = await saveLead("blog", data);
   if (!id) return Response.json({ success: false, message: "We couldn't send your enquiry. Please try again." }, { status: 500 });
 
-  // Optional webhook, fire-and-forget.
-  const hook = process.env.BLOG_LEAD_WEBHOOK_URL;
-  if (hook) {
-    fetch(hook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(10_000),
-      body: JSON.stringify({
-        timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-        name: data["client-name"],
-        email: data["client-email"],
-        phone: data["client-phone"],
-        interest: interest || null,
-        blogSlug,
-        source: "blog-sidebar-form",
-      }),
-    }).catch((e) => console.error("[blog lead webhook]", e instanceof Error ? e.message : e));
-  }
-
+  // Email and CRM webhooks (LEAD_WEBHOOK_URL, BLOG_LEAD_WEBHOOK_URL) are sent by saveLead.
   return Response.json(OK, { status: 201 });
 });
