@@ -119,13 +119,13 @@ export default async function ArticlePage(props: { params: Promise<Params>; sear
 
   const article = splitArticle(post.content);
   const faqs = mergeFaqs(article.faqs, post.faqs ?? []);
-  const guide = headingIds(post.content);
+  // "In this guide" lists the main sections only (not Quick Answer or FAQs).
+  const guide = article.sections.map((s) => ({ title: s.title, id: s.id }));
   let faqId = article.faqId;
   if (!faqId && faqs.length) {
-    const used = new Set(guide.map((g) => g.id));
+    const used = new Set(headingIds(post.content).map((g) => g.id));
     faqId = "faqs";
     for (let n = 2; used.has(faqId); n++) faqId = `faqs-${n}`;
-    guide.push({ title: "FAQs", id: faqId });
   }
   const faqTitle = article.faqTitle ?? "Frequently asked questions";
   const showForm = !!form.enabled && post.showSidebarForm !== false;
