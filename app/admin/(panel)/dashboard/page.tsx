@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/cms/auth";
 import { query, one } from "@/lib/cms/db";
-import { smtpConfigured } from "@/lib/cms/mail";
+import { mailConfigured } from "@/lib/cms/mail";
 import { usingS3 } from "@/lib/cms/storage";
 import { getSetting } from "@/lib/cms/content";
 
@@ -23,7 +23,7 @@ export default async function Dashboard() {
   ]);
 
   const issues: string[] = [];
-  if (!smtpConfigured()) issues.push("Email (SMTP) is not set up on the server, so new leads are saved but not emailed. Add SMTP_HOST, SMTP_USER and SMTP_PASS.");
+  if (!mailConfigured()) issues.push("Email is not set up on the server, so new leads are saved but not emailed. Add RESEND_API_KEY and MAIL_FROM (or SMTP_HOST, SMTP_USER and SMTP_PASS).");
   if (!notify.length) issues.push("No notification emails yet: add up to 10 addresses in Settings.");
   if (!usingS3()) issues.push("Images are stored on this server's disk (S3 is not configured). Set the S3_* variables before going live.");
   if (!process.env.TURNSTILE_SECRET) issues.push("Spam protection (Turnstile) is off: set TURNSTILE_SECRET.");
