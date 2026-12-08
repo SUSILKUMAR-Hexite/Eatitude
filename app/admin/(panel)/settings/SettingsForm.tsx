@@ -49,7 +49,7 @@ export function SettingsForm({ initial, smtp }: { initial: string[]; smtp: boole
           type="button"
           className="btn"
           disabled={busy || !smtp || dirty}
-          title={!smtp ? "Email is not set up on the server" : dirty ? "Save first" : ""}
+          title={!smtp ? "SMTP is not configured on the server" : dirty ? "Save first" : ""}
           onClick={async () => {
             setBusy(true);
             const r = await sendTestEmail();

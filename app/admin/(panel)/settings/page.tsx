@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/cms/auth";
 import { getSetting } from "@/lib/cms/content";
-import { mailConfigured, mailDescription } from "@/lib/cms/mail";
+import { smtpConfigured } from "@/lib/cms/mail";
 import { usingS3 } from "@/lib/cms/storage";
 import { SettingsForm } from "./SettingsForm";
 
@@ -12,7 +12,7 @@ export default async function Settings() {
   const env = (k: string) => !!process.env[k];
   const checks: [string, boolean, string][] = [
     ["Database", env("DATABASE_URL"), "DATABASE_URL"],
-    ["Email", mailConfigured(), mailDescription()],
+    ["Email (SMTP)", smtpConfigured(), smtpConfigured() ? `${process.env.SMTP_USER} via ${process.env.SMTP_HOST}` : "SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS"],
     ["Image storage (S3)", usingS3(), usingS3() ? `Bucket ${process.env.S3_BUCKET}` : "S3_BUCKET, S3_REGION, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY"],
     ["Spam protection (Turnstile)", env("TURNSTILE_SECRET") && env("NEXT_PUBLIC_TURNSTILE_KEY"), "NEXT_PUBLIC_TURNSTILE_KEY, TURNSTILE_SECRET"],
   ];
@@ -24,7 +24,7 @@ export default async function Settings() {
           <p>Where leads are emailed, and the status of the server setup.</p>
         </div>
       </div>
-      <SettingsForm initial={emails} smtp={mailConfigured()} />
+      <SettingsForm initial={emails} smtp={smtpConfigured()} />
       <div className="adm-card">
         <h2>Server setup</h2>
         <p className="sub">These are set as environment variables on the hosting (Render → Environment). Passwords are never shown here.</p>

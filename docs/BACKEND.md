@@ -31,12 +31,10 @@ Set these on the server (Render → Environment), **never in git**.
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | yes with S3 | IAM user with `s3:PutObject`, `GetObject`, `DeleteObject` on the bucket |
 | `S3_PUBLIC_URL` | optional | CDN/bucket URL for public images, e.g. `https://eatitude-media.s3.ap-south-1.amazonaws.com`. Without it images are served through `/media/…` |
 | `S3_ENDPOINT` | optional | Only for non-AWS storage (Cloudflare R2, DigitalOcean Spaces, …) |
-| `RESEND_API_KEY` | yes on Render (or SMTP below) | API key from resend.com → API Keys. Email goes over HTTPS, which works on Render's free plan (it blocks SMTP ports). When set, SMTP is not used |
-| `MAIL_FROM` | with Resend | `Eatitude Website <website@eatitude.com>`: an address on a domain verified in Resend → Domains. Without it Resend's test sender is used, which only delivers to your own Resend account address |
-| `SMTP_HOST` | without Resend | `smtp.gmail.com` |
-| `SMTP_PORT` | without Resend | `587` |
-| `SMTP_USER` | without Resend | the Gmail address that sends |
-| `SMTP_PASS` | without Resend | a Gmail **App Password** (not the account password) |
+| `SMTP_HOST` | yes | `smtp.gmail.com` |
+| `SMTP_PORT` | yes | `587` |
+| `SMTP_USER` | yes | the Gmail address that sends |
+| `SMTP_PASS` | yes | a Gmail **App Password** (not the account password) |
 | `SMTP_FROM` | optional | `Eatitude Website <that-gmail-address>` |
 | `NOTIFY_EMAILS` | optional | Fallback recipients, comma-separated. Normally set in Admin → Settings |
 | `TURNSTILE_SECRET`, `NEXT_PUBLIC_TURNSTILE_KEY` | yes in production | Cloudflare Turnstile spam protection for the forms |

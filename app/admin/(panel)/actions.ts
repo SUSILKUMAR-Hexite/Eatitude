@@ -5,7 +5,7 @@ import { query, one, tx } from "@/lib/cms/db";
 import { CMS_TAG } from "@/lib/cms/content";
 import { currentUser, endOtherSessions, hashPassword, passwordProblem, verifyPassword, type Role } from "@/lib/cms/auth";
 import { putFile, newKey, publicUrl, deleteFile } from "@/lib/cms/storage";
-import { sendMail, mailConfigured } from "@/lib/cms/mail";
+import { sendMail, smtpConfigured } from "@/lib/cms/mail";
 import {
   listByKey,
   pageBySlug,
@@ -240,7 +240,7 @@ export async function saveNotifyEmails(emails: string[]): Promise<Result> {
 export async function sendTestEmail(): Promise<Result> {
   return wrap(async () => {
     const user = await guard("admin");
-    if (!mailConfigured()) return fail("Email is not set up on the server (RESEND_API_KEY and MAIL_FROM, or SMTP_HOST, SMTP_USER, SMTP_PASS).");
+    if (!smtpConfigured()) return fail("SMTP is not set up on the server (SMTP_HOST, SMTP_USER, SMTP_PASS).");
     const to = (await one<{ value: string[] }>("select value from cms_settings where key = 'notifyEmails'"))?.value ?? [];
     await sendMail({
       to: to.length ? to : [user.email],
